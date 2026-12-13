@@ -31,7 +31,7 @@ def _unpadded_forward(forward, input_ids, attention_mask, kwargs):
 
 
 def install_unpadded_decoder(model: torch.nn.Module) -> None:
-    """Compact only this policy's training forwards. The stock offline collator supplies one nonempty prompt per row."""
+    """Compact this policy's training rows. The offline collator supplies one nonempty prompt per row."""
     if not isinstance(model, Qwen3ForCausalLM):
         raise ValueError("Unpadded offline GRPO needs dense Qwen3 text. Unset HALO_GRPO_UNPAD for other models.")
     backend = effective_attn_implementation(model.config)
@@ -56,7 +56,7 @@ def install_unpadded_decoder(model: torch.nn.Module) -> None:
             or kwargs.get("output_attentions", model.config.output_attentions)
             or kwargs.get("output_hidden_states", model.config.output_hidden_states)
         ):
-            raise ValueError("Unpadded GRPO requires masked text rows without a cache, custom positions or saved states.")
+            raise ValueError("Unpadded GRPO needs masked rows without a cache, custom positions or saved states.")
         return _unpadded_forward(original, input_ids, attention_mask, kwargs)
 
     forward._halo_unpadded = True

@@ -1,0 +1,15 @@
+{
+  "intersection": 2155,
+  "used": 2048,
+  "updates": 1024,
+  "stale": {
+    "mean_candidate_reward": 0.6075101378964836,
+    "winner_reward": 0.9812324840975019,
+    "distinct_per_group": 4.48095703125
+  },
+  "refreshed": {
+    "mean_candidate_reward": 0.7802644165003895,
+    "winner_reward": 0.9939574244823901,
+    "distinct_per_group": 2.9853515625
+  }
+}

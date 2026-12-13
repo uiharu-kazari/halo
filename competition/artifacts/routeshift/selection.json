@@ -1,0 +1,11 @@
+{
+  "total_groups": 3072,
+  "tied": 269,
+  "noncanonical_nonconstant": 1,
+  "eligible": 2802,
+  "used": 2048,
+  "winner_optimal": 1564,
+  "feasible_candidates": 11225,
+  "optimal_candidates": 4923,
+  "route_tokens_per_arm": 98064
+}

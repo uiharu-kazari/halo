@@ -1,0 +1,23 @@
+{
+  "stale": {
+    "changed_groups": 0,
+    "changed_answers": 0,
+    "unique_failures": 3950,
+    "failures": 5800,
+    "late_stops": 7200
+  },
+  "collapse": {
+    "changed_groups": 1106,
+    "changed_answers": 3042,
+    "unique_failures": 1577,
+    "failures": 5800,
+    "late_stops": 7349
+  },
+  "uniform": {
+    "changed_groups": 1576,
+    "changed_answers": 5784,
+    "unique_failures": 3950,
+    "failures": 5800,
+    "late_stops": 17622
+  }
+}

@@ -10,6 +10,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Team lead: @uiharu-kazari
 - Public branch: ft-mistral
 - [Interactive report and prediction replay](https://huggingface.co/spaces/Iona401/MindChange)
+- [Competition post on X](https://x.com/auracanvas/status/2132088692886085763)
 
 ## What changed and why
 

@@ -1,0 +1,78 @@
+"""Independent exhaustive checks of the solver, intervention and scoring."""
+
+import itertools
+import random
+
+from generate import create_map, examples, fingerprint
+from routing import answer, optimum, read_route, score, verify
+
+
+def brute(times, limits):
+    results = []
+    nodes = range(1, len(times))
+    for order in itertools.permutations(nodes):
+        path = (0, *order, 0)
+        minutes = [times[a][b] for a, b in itertools.pairwise(path)]
+        if all(sum(minutes[:i]) <= limits[k - 1] for i, k in enumerate(order, 1)):
+            results.append((sum(minutes), order))
+    if not results:
+        return None
+    cost, best = min(results)
+    return cost, best, sum(c == cost for c, _ in results)
+
+
+def test_solver_handles_ties_and_infeasible_maps():
+    t = [[0, 3, 3], [3, 0, 4], [3, 4, 0]]
+    assert optimum(t, [3, 3]) is None
+    assert optimum(t, [7, 7]) == (10, (1, 2), 2)
+    assert optimum(t, [3, 7]) == (10, (1, 2), 1)
+    assert verify(t, [3, 7], [1, 2])["cost"] == 10
+
+
+def test_dp_matches_permutation_enumeration():
+    rng = random.Random(888)
+    for n in range(3, 8):
+        for _ in range(7):
+            times = [[rng.randrange(1, 8) if i != j else 0 for i in range(n + 1)] for j in range(n + 1)]
+            due = [rng.randint(3, n * 7) for _ in range(n)]
+            result = optimum(times, due)
+            exact = brute(times, due)
+            if exact is None:
+                assert result is None
+            else:
+                assert result[0] == exact[0] and result[2] == exact[2]
+                assert verify(times, due, result[1])["feasible"]
+
+
+def test_parser_and_negative_examples():
+    row = {"times": [[0, 3, 3], [3, 0, 4], [3, 4, 0]], "due": [3, 7], "best": 10}
+    for text in ["A B", "0 -> A -> B -> 0", '["A","B"]', "Route: A,B"]:
+        assert score(row, text)["reward"] == 1
+    for bad in ["A A", "B A", "A", "A B C", "A B\nB A", "A B 0 0", "A B cost=0", "A B A", "A C", '["A", 5]', ""]:
+        assert score(row, bad)["reward"] == 0
+    assert not verify(row["times"], row["due"], [True, 2])["valid"]
+    assert read_route("0 A B 0") == (1, 2)
+
+
+def test_held_out_counterfactuals():
+    seen = set()
+    records = list(examples("dev", 18, seen))
+    assert len(records) == 54 and len(seen) == 18
+    for i in range(0, len(records), 3):
+        base, renamed, changed = records[i : i + 3]
+        assert {fingerprint(r["times"]) for r in [base, renamed, changed]} == {fingerprint(base["times"])}
+        assert base["best"] == renamed["best"] < changed["best"]
+        assert base["times"] == changed["times"]
+        assert sum(a != b for a, b in zip(base["due"], changed["due"], strict=True)) == 1
+        assert [renamed["old_ids"][v] for v in renamed["target"]] == base["target"]
+        assert not score(changed, answer(base["target"]))["feasible"]
+        for r in (base, renamed, changed):
+            assert score(r, answer(r["target"]))["optimal"]
+
+
+def test_random_interventions_match_brute():
+    rng = random.Random(307)
+    for n in (5, 6, 7):
+        for k in ("radial", "grid", "oneway"):
+            for r in create_map(rng, n, k, "check", set()):
+                assert brute(r["times"], r["due"]) == (r["best"], tuple(r["target"]), 1)

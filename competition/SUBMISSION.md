@@ -1,12 +1,13 @@
 # Variable-length offline GRPO for Qwen3
 
-On one H200, the official offline GRPO benchmark measured a **1.5772×** geometric mean speedup.
+On one H200, we measured a **1.5772×** geometric mean speedup with the official offline GRPO benchmark.
 At batch 8, throughput went from 11.4 to 28.4 samples per second.
 At batch 1 it went from 4.63 to 4.7. This fell within the noise margin and counted as 1.0×.
 
 - Track `opt-hf`, category `other`, public fork branch `opt-hf`
 - Model `Qwen/Qwen3-4B-Instruct-2507`
 - Reference row `qwen3-4b-offline-grpo-1gpu`, seed 42, 3 interleaved repeats per side
+- [Interactive writeup](https://huggingface.co/spaces/Iona401/Unpad-GRPO)
 - Team lead: @uiharu-kazari
 
 ## What changed

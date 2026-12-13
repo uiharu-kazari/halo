@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT. Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -31,10 +31,10 @@ track: "ft-mistral"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "MindChange improves booking state tracking after repeated revisions"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Train Ministral 3 8B on short English booking histories with reversible edits. Score all four fields together on unseen wording, longer histories and a held-out conference room schema."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,10 +54,10 @@ base_commit: "70cd62be9e925056afac9b8fa005bb72573079f8"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash -c 'hf download Iona401/MindChange --repo-type dataset --revision 26992bd458a099067dc07d8fef50f3c89a5ace6f --local-dir /tmp/mc-data && hf download Iona401/MindChange-Ministral-3-8B --revision d9274dbe2af72789b309b4e709a9844bef61b4d7 --local-dir /tmp/mc-adapter && python /tmp/mc-data/reproduce/evaluate.py /tmp/mc-data/test.jsonl /tmp/mc-out --adapter /tmp/mc-adapter --also-base && python /tmp/mc-data/reproduce/report.py /tmp/mc-out'"
+  config: "competition/mindchange/sft.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,28 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Joint goal accuracy"
+  unit: "fraction"
+  baseline: 0.1015625
+  value: 0.7298177083333334
+  repeats: 3
+  seed: 42
+  conditions: "512 transcripts, seeds 42/43/44, batch 32, BF16 SDPA, temperature 0.2, top-p 0.95, 80 new tokens max. One JSON object with exact keys, types and values. Training seed 42."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {"label": "turns 6", "baseline": 0.2552083333333333, "value": 0.9453125}
+    - {"label": "turns 10", "baseline": 0.08333333333333333, "value": 0.7786458333333334}
+    - {"label": "turns 15", "baseline": 0.0625, "value": 0.6901041666666666}
+    - {"label": "turns 20", "baseline": 0.005208333333333333, "value": 0.5052083333333334}
+    - {"label": "domain class", "baseline": 0.09895833333333333, "value": 0.7369791666666666}
+    - {"label": "domain dinner", "baseline": 0.11458333333333333, "value": 0.7552083333333334}
+    - {"label": "domain meeting", "baseline": 0.11197916666666667, "value": 0.734375}
+    - {"label": "domain tour", "baseline": 0.08072916666666667, "value": 0.6927083333333334}
+    - {"label": "24 additional dialogues, seed 42", "baseline": 0.3333333333333333, "value": 0.625}
+    - {"label": "256 MMLU-Pro questions, greedy", "baseline": 0.4375, "value": 0.4296875}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +112,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  checkpoint: "Iona401/MindChange-Ministral-3-8B"
+  recipe: "competition/mindchange/sft.yaml"
+  command: "python competition/mindchange/generate.py ./mindchange-data && python scripts/training/sft.py competition/mindchange/sft.yaml --report_to=none"
+  dataset: "Iona401/MindChange"
+  dataset_code: "competition/mindchange/generate.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "bash -c 'hf download Iona401/MindChange --repo-type dataset --revision 26992bd458a099067dc07d8fef50f3c89a5ace6f --local-dir /tmp/mc-data && hf download Iona401/MindChange-Ministral-3-8B --revision d9274dbe2af72789b309b4e709a9844bef61b4d7 --local-dir /tmp/mc-adapter && python /tmp/mc-data/reproduce/evaluate.py /tmp/mc-data/test.jsonl /tmp/mc-out --adapter /tmp/mc-adapter --also-base && python /tmp/mc-data/reproduce/report.py /tmp/mc-out'"
+  eval_data: "https://huggingface.co/datasets/Iona401/MindChange/blob/26992bd458a099067dc07d8fef50f3c89a5ace6f/test.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -155,10 +164,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/mindchange/results"]
+agents: [{"name": "Codex", "model": "GPT-6"}]
+notes: "The dataset snapshot mirrors the evaluation code for the base checkout. The optional retention check uses TIGER-Lab/MMLU-Pro at b189ec765aa7ed75c8acfea42df31fdae71f97be. Codex wrote the 24 extra cases. The training data used Python rules alone."
+limitations: "Synthetic English transcripts packaged in one prompt. Train and test share a state machine. Performance drops on long transcripts. Small negative change on a general knowledge spot check."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

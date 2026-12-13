@@ -7,36 +7,32 @@ update this file in the same commit as the manifest, and state no number here th
 
 - Track: ft-mistral
 - Model: mistralai/Ministral-3-8B-Instruct-2512-BF16
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
 - Team lead: @uiharu-kazari
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Planned public branch: ft-mistral
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+MindChange tracks the day, time, headcount and location after a customer changes a booking. A Python simulator records each accepted edit on a stack. The model learns to return the final state after revisions, resets, ignored proposals and undo requests. Halo trained a text LoRA on 6,144 histories of 3 to 8 messages.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On one H200, complete state accuracy rose from 0.1015625 to 0.7298177083333334 on 512 held-out transcripts, averaged over seeds 42, 43 and 44. We required exact keys, types and values after extracting one JSON object. The test balances four lengths and four domains. The manifest reports every slice, including the conference room schema absent from training. See competition/mindchange/results for predictions, paired estimates and training metrics.
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
+Run in the Halo hopper-1.3.0 image. The command fetches the pinned evaluation scripts, test data and adapter, then evaluates both models.
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+```bash
+bash -c 'hf download Iona401/MindChange --repo-type dataset --revision 26992bd458a099067dc07d8fef50f3c89a5ace6f --local-dir /tmp/mc-data && hf download Iona401/MindChange-Ministral-3-8B --revision d9274dbe2af72789b309b4e709a9844bef61b4d7 --local-dir /tmp/mc-adapter && python /tmp/mc-data/reproduce/evaluate.py /tmp/mc-data/test.jsonl /tmp/mc-out --adapter /tmp/mc-adapter --also-base && python /tmp/mc-data/reproduce/report.py /tmp/mc-out'
+```
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Ministral 3 8B Instruct 2512 BF16, Halo's Ministral 3 SFT recipes and a separate TIGER-Lab/MMLU-Pro retention check. The simulator generates all training examples.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The input is one numbered English transcript. Train and test use different wording but the same transition rules. Longer sequences still cause errors. On 24 additional conversational examples the model got 15 right versus 8 before. Direct-answer accuracy on 256 MMLU-Pro questions fell from 0.4375 to 0.4296875.
 
 ## Acknowledgment
 

@@ -3,8 +3,11 @@
 import itertools
 import random
 
+import pytest
+from check_labels import certify, validate
 from generate import build_map, examples, fingerprint, matrix
 from preferences import pair_indices
+from prepare import dump
 from routing import answer, optimum, read_route, score, verify
 from scale import schedule
 from street import distances, make_case
@@ -45,6 +48,7 @@ def test_dp_matches_permutation_enumeration():
             else:
                 assert result[0] == exact[0] and result[2] == exact[2]
                 assert verify(times, due, result[1])["feasible"]
+                assert certify(times, due, result[1], result[2]) == result[0]
 
 
 def test_parser_and_negative_examples():
@@ -116,3 +120,27 @@ def test_separate_street_probe_uses_shortest_paths_and_keeps_ties():
         assert (row["best"], tuple(row["target"]), row["optima"]) == brute(row["times"], row["due"])
         ties += row["optima"] > 1
     assert ties
+
+
+def test_independent_certificate_rejects_late_suboptimal_and_wrong_multiplicity():
+    t = [[0, 1, 1], [2, 0, 1], [1, 3, 0]]
+    with pytest.raises(ValueError, match="Faster"):
+        certify(t, [10, 10], (2, 1))
+    with pytest.raises(ValueError, match="deadline"):
+        certify(t, [2, 10], (2, 1))
+    t = [[0, 3, 3], [3, 0, 4], [3, 4, 0]]
+    with pytest.raises(ValueError, match="found 2"):
+        certify(t, [7, 7], (2, 1))
+    assert certify(t, [7, 7], (1, 2), 2) == 10
+
+
+def test_label_scan_reuses_prompts_and_checks_repeated_labels(tmp_path):
+    rows = list(examples("expert", 4, set()))
+    dump(tmp_path / "expert.jsonl", rows)
+    dump(tmp_path / "repeat.jsonl", rows * 3)
+    result = validate(tmp_path, ["expert", "repeat"])
+    assert result["unique_prompts"] == 8 and result["rows"] == 32
+    rows[0]["messages"][-1]["content"] = "A A"
+    dump(tmp_path / "repeat.jsonl", rows)
+    with pytest.raises(ValueError, match="Inconsistent"):
+        validate(tmp_path, ["expert", "repeat"])

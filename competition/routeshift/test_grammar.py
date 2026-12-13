@@ -1,9 +1,12 @@
 """Token-level checks for the shared grammar and the separate optional routing filter."""
 
+import math
+
 import torch
 from generate import examples
 from grammar import Permutation
 from screen import Reachability
+from token_probe import analyze, check_derivative
 
 
 class Symbols:
@@ -58,3 +61,14 @@ def test_hybrid_does_not_hide_an_impossible_deadline():
     grammar = Permutation(Symbols(), [2], 0, "cpu", screen=screen)
     filtered = grammar(torch.zeros(1, 0, dtype=torch.long), torch.zeros(1, 53))
     assert torch.isfinite(filtered[0]).nonzero().flatten().tolist() == [1, 2]
+
+
+def test_token_probe_matches_autograd_including_the_floor():
+    logp = torch.tensor([[-0.02, -0.5, -1.4, -1.5], [-3.0, -2.0, -0.05, -9.0]])
+    check_derivative(logp, torch.tensor([-1.0, -0.8]))
+    result = analyze([{"advantage": -1.0, "logp": [math.log(0.25), math.log(0.75)]}])
+    first = result["floors"]["-0.5"]
+    assert first["active"] == 0.5
+    assert math.isclose(first["abs_d_logp"], 0.75 / 2)
+    assert math.isclose(first["abs_d_selected_logit"], 0.75 * 0.25 / 2)
+    assert math.isclose(result["floors"]["none"]["abs_d_logp"], 0.5)

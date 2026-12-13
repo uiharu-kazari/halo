@@ -6,6 +6,7 @@ import random
 
 import pytest
 from audit_data import near_keys, parse_input
+from choose import choose, plan
 from failures import alternate_failures, describe
 from generate import examples
 from prepare import reweight, select
@@ -99,3 +100,17 @@ def test_near_duplicate_check_survives_a_permutation_and_one_edge_edit():
     other[1][3] += 1
     other[3][1] += 1
     assert set(near_keys(row["times"])) & set(near_keys(other))
+
+
+def test_selection_ignores_intermediates_and_replica_seeds():
+    table = {k: {"overall": {"reward": 0.2}} for k in plan()}
+    with pytest.raises(ValueError, match="complete"):
+        choose({"grpo": table["grpo"]})
+    table["scale.1152"]["overall"]["reward"] = 0.98
+    table["scale-stale.44"]["overall"]["reward"] = 0.99
+    assert choose(table)["selected"] == "expert"
+    table["scale-stale"]["overall"]["reward"] = 0.7
+    result = choose(table)
+    assert result["selected"] == "scale-stale"
+    assert result["supervised"] == "expert"
+    assert "scale.1152" not in result["ranking"] and "scale-stale.44" not in result["ranking"]

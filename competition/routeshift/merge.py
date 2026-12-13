@@ -1,6 +1,7 @@
 """Merge the expert before stage two or export and verify a final ordered adapter stack."""
 
 import argparse
+import logging
 from pathlib import Path
 
 import torch
@@ -26,6 +27,7 @@ def verify_export(source, tokenizer, folder):
 
 
 def main():
+    logging.basicConfig(level=logging.INFO)
     parser = argparse.ArgumentParser()
     parser.add_argument("adapter", type=Path)
     parser.add_argument("output", type=Path)

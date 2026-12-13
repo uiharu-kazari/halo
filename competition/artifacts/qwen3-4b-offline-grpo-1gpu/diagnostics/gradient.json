@@ -1,0 +1,69 @@
+{
+  "flash_vs_sdpa": {
+    "loss": 0.11448150873184204,
+    "reference_loss": 0.11490567028522491,
+    "supervised_tokens": 2624,
+    "logp_max_abs": 0.46083831787109375,
+    "logp_mean_abs": 0.027903694659471512,
+    "gradient_tensors": 398,
+    "gradient_parameters": 4022468096,
+    "gradient_cosine_global": 0.9916854908607453,
+    "gradient_norm_ratio": 0.9887392831838755,
+    "gradient_cosine_min": 0.8430300568977211
+  },
+  "compact_vs_sdpa": {
+    "loss": 0.11448150873184204,
+    "reference_loss": 0.11490567028522491,
+    "supervised_tokens": 2624,
+    "logp_max_abs": 0.46083831787109375,
+    "logp_mean_abs": 0.027903694659471512,
+    "gradient_tensors": 398,
+    "gradient_parameters": 4022468096,
+    "gradient_cosine_global": 0.9916842638701141,
+    "gradient_norm_ratio": 0.9887331498069202,
+    "gradient_cosine_min": 0.844232022196743
+  },
+  "compact_vs_flash": {
+    "loss": 0.11448150873184204,
+    "reference_loss": 0.11448150873184204,
+    "supervised_tokens": 2624,
+    "logp_max_abs": 0.0,
+    "logp_mean_abs": 0.0,
+    "gradient_tensors": 398,
+    "gradient_parameters": 4022468096,
+    "gradient_cosine_global": 0.9999655322253721,
+    "gradient_norm_ratio": 0.9999937967702309,
+    "gradient_cosine_min": 0.9986587612931855
+  },
+  "batch6_forward_backward_ms": {
+    "sdpa": [
+      1164.4665139901917,
+      1163.0079080059659,
+      1165.3304110077443,
+      1166.943126998376,
+      1165.776042995276,
+      1164.0518170024734
+    ],
+    "flash": [
+      822.8508589963894,
+      828.3383049856639,
+      830.5833060003351,
+      829.9959199939622,
+      821.7172330041649,
+      825.3123230097117
+    ],
+    "compact": [
+      438.3113280055113,
+      431.2486929993611,
+      430.67900999449193,
+      435.21200299437623,
+      429.75485599890817,
+      439.043048012536
+    ]
+  },
+  "batch6_median_ms": {
+    "sdpa": 1164.898462498968,
+    "flash": 826.8253139976878,
+    "compact": 433.23034799686866
+  }
+}

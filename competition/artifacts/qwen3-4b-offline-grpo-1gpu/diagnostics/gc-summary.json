@@ -1,0 +1,177 @@
+{
+  "cold": {
+    "commit": "83b91e588097c01260484c7684e8896e1ef89644",
+    "gen2": [
+      {
+        "step": 34,
+        "step_ms": 586.5145970019512,
+        "gc_ms": 363.78540901932865,
+        "gc_fraction": 0.6202495400436188,
+        "collected": 810
+      },
+      {
+        "step": 94,
+        "step_ms": 603.2772890175693,
+        "gc_ms": 288.7052339792717,
+        "gc_fraction": 0.4785614165078635,
+        "collected": 42
+      }
+    ],
+    "compiler_calls_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "cache_writes_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "captured_kernels_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "subprocesses_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ]
+  },
+  "compact": {
+    "commit": "83b91e588097c01260484c7684e8896e1ef89644",
+    "gen2": [
+      {
+        "step": 34,
+        "step_ms": 588.3176060160622,
+        "gc_ms": 373.70209200889803,
+        "gc_fraction": 0.6352046720809768,
+        "collected": 93
+      },
+      {
+        "step": 99,
+        "step_ms": 522.6013929932378,
+        "gc_ms": 296.23849398922175,
+        "gc_fraction": 0.5668536248870177,
+        "collected": 63
+      }
+    ],
+    "compiler_calls_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "cache_writes_after_step_5": [],
+    "captured_kernels_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "subprocesses_after_step_5": []
+  },
+  "compact_again": {
+    "commit": "83b91e588097c01260484c7684e8896e1ef89644",
+    "gen2": [
+      {
+        "step": 34,
+        "step_ms": 600.1341079827398,
+        "gc_ms": 384.2041430179961,
+        "gc_fraction": 0.6401971457836988,
+        "collected": 93
+      },
+      {
+        "step": 99,
+        "step_ms": 526.628786989022,
+        "gc_ms": 301.33291802485473,
+        "gc_fraction": 0.5721922642089374,
+        "collected": 70
+      }
+    ],
+    "compiler_calls_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "cache_writes_after_step_5": [],
+    "captured_kernels_after_step_5": [
+      6,
+      7,
+      15,
+      21,
+      25,
+      33,
+      38,
+      74
+    ],
+    "subprocesses_after_step_5": []
+  },
+  "original": {
+    "commit": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
+    "gen2": [
+      {
+        "step": 36,
+        "step_ms": 1212.3003199812956,
+        "gc_ms": 401.5092799963895,
+        "gc_fraction": 0.3311962171243049,
+        "collected": 616
+      }
+    ],
+    "compiler_calls_after_step_5": [
+      18,
+      21,
+      33,
+      38,
+      63
+    ],
+    "cache_writes_after_step_5": [
+      21,
+      63
+    ],
+    "captured_kernels_after_step_5": [
+      18,
+      21,
+      33,
+      38,
+      63
+    ],
+    "subprocesses_after_step_5": [
+      21,
+      63
+    ]
+  }
+}

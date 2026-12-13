@@ -1,0 +1,7 @@
+[Rank 0] Padded sdpa vs compact flash_attention_3: loss -0.0007365689380094409 vs -0.0007364828488789499, max logp delta 0.003925323486328125, min gradient cosine 0.9998639313364397, norm ratio 1.0001487688830353
+[Rank 0]   PASS: step_sdpa
+[Rank 0] Padded flash_attention_3 vs compact flash_attention_3: loss -0.0007364828488789499 vs -0.0007364828488789499, max logp delta 0.0, min gradient cosine 0.9999998517614235, norm ratio 1.0000005580286202
+[Rank 0]   PASS: step_flash
+[Rank 0]   PASS: isolation
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"step_sdpa": true, "step_flash": true, "isolation": true}, "metrics": {}}

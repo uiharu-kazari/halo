@@ -1,0 +1,38 @@
+{
+  "scope": "Supplemental diagnostics on one H200. Only the official report in the parent directory contributes to the result.",
+  "base_commit": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
+  "measured_commit": "83b91e588097c01260484c7684e8896e1ef89644",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "reproduce": "Run bash competition/artifacts/qwen3-4b-offline-grpo-1gpu/diagnostics/run.sh from the submitted checkout. Pass the path to a separate base checkout as the sole argument to include the SDPA timing probe. Outputs go to a fresh temporary directory.",
+  "batches": {
+    "evidence": "layout.json",
+    "method": "Rebuild the official scored groups, render and tokenize them with Halo, then replay its sampler and collator. Check the content and layout digests and token counts at all 100 steps of both batch sizes against the recorded base.",
+    "batch8_timed_tokens": 368300,
+    "batch8_timed_slots": 840624,
+    "window": "Steps 6 through 100, inclusive."
+  },
+  "gradient_and_timing": {
+    "evidence": "gradient.json",
+    "method": "Load the same pinned full Qwen3 model directly with Transformers in BF16, apply Halo family patches and buffer repairs, and use Halo checkpointing, the offline scorer and the first-step DAPO loss. Compare the supervised log probabilities and gradients for the first batch of eight.",
+    "scope": "This diagnostic uses the model directly. Its losses and wall times need not equal those of the complete Halo trainer. Closeness in aggregate does not guarantee a close match for each parameter or token.",
+    "observation": "Keeping FlashAttention 3 fixed, the supervised log probabilities matched exactly on this batch and gradient directions were close. Switching the backend from SDPA to FlashAttention changed individual log probabilities and some gradients more.",
+    "timing": "Keep weights fixed, warm each path on batch 6, then time gradient clearing, forward and backward for the same eight examples in all six permutations of the three paths. Synchronize CUDA at each boundary. Exclude data loading and the optimizer update.",
+    "timing_medians_ms": {
+      "sdpa": 1164.898462498968,
+      "flash": 826.8253139976878,
+      "compact": 433.23034799686866
+    },
+    "speedups": {
+      "flash_over_sdpa": 1.4088809846262467,
+      "compact_over_flash": 1.9085119909551302
+    }
+  },
+  "timing_outliers": {
+    "evidence": "gc-summary.json and the corresponding *-trace.json and *-record.json files",
+    "official_observation": "At batch 8, the median step time across three launches was slower on the submitted side at steps 34 and 99. All measured steps remain in the official score.",
+    "method": "Run the unmodified recording entry point in separate processes on the same inputs. Observe step ends using Python monitoring, generation-2 garbage collections with gc.callbacks, selected Python compiler entry points, kernel file opens and final cache file modification times.",
+    "stages": "Cold optimized run, two more optimized runs sharing its kernel caches, then a separate run of the original base. The original run can encounter backend-specific cache misses.",
+    "observation": "Both warm optimized replays recorded full Python garbage collection at steps 34 and 99. Neither step triggered the observed compiler entries or kernel file opens. Other steps accessed cached kernels, and the cold run populated caches after step 5.",
+    "scope": "The profiles support a garbage collection explanation for the slow steps. The original benchmark had no probe and cannot assign causes. Python probes need not observe driver-level or native library activity. No measured time was removed."
+  }
+}

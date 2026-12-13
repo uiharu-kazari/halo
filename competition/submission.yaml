@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Variable-length offline GRPO for Qwen3"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Skip padding inside the model while preserving the original offline GRPO batches and loss."
+description: "Run the dense Qwen3 decoder only on attended tokens in a multi-row batch. Preserve row order, rotary positions, the LM head and the offline GRPO objective."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +55,11 @@ base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "HALO_GRPO_UNPAD=1 python scripts/benchmarks/reference/compare.py measure qwen3-4b-offline-grpo-1gpu --point 6144x8"       # ONE command that reproduces your result
+  config: "scripts/benchmarks/reference/configs/qwen3-4b-offline-grpo-1gpu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 3     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,30 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: samples per second per GPU, geometric mean over the reference row's points
+  unit: samples/s/GPU
+  repeats: 3
+  seed: 42
+  baseline: 7.27
+  value: 11.5
+  conditions: 'reference row qwen3-4b-offline-grpo-1gpu (scripts/benchmarks/reference/rows.yaml), 100 steps, one discarded
+    warm-up launch per side per point, 3 interleaved repeats per side, base b9da225f323f6deb8153d9db6b7fc401abca8b73, gain
+    1.5772 (+57.72%): the geometric mean of the speedups of the 2 points both sides fit, a point within noise counted as 1.0
+    (seq 6k, batch 1). Not measured: none. Checks passed on every repeat: finite_loss, batch_digests, step1_loss, loss_mean.
+    Peak allocated GiB, base/head: seq 6k, batch 1 31.5/31.5; seq 6k, batch 8 31.6/31.5. Median seconds from launch to the
+    end of step 1, base/head: seq 6k, batch 1 39.6/40.0; seq 6k, batch 8 40.6/39.8. Median seconds from launch to the start
+    of the measured window, base/head: seq 6k, batch 1 40.7/40.9; seq 6k, batch 8 43.3/41.0. Step-1 gradient norm, the base''s
+    median and range and the head''s median, printed and not judged: seq 6k, batch 1 3.3 (3.3 to 3.3)/3.3; seq 6k, batch 8
+    1.4 (1.4 to 1.4)/1.4. The update record, printed and not judged: the fewest parameters an optimizer step ran over while
+    they held a gradient, base/head, and whether every repeat''s optimizer steps matched the first base repeat''s: seq 6k,
+    batch 1 398/398, as the first base repeat; seq 6k, batch 8 398/398, as the first base repeat.'
+  points:
+  - label: seq 6k, batch 1
+    baseline: 4.63
+    value: 4.7
+  - label: seq 6k, batch 8
+    baseline: 11.4
+    value: 28.4
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -93,9 +105,9 @@ optimization:
   category: "other"
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
+  dataset: "openbmb/UltraFeedback"
+  subset: "train"
+  dataset_reason: "The official row uses the scored response groups in ultrachat.jsonl. Offline GRPO needs several completions and rewards per prompt. FineWeb supplies plain text."
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
@@ -150,16 +162,34 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+builds_on:
+  - "https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73"
+  - "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+  - "https://huggingface.co/datasets/openbmb/UltraFeedback"
+  - "Hugging Face Transformers 5.26.0, including modeling_flash_attention_utils._get_unpad_data and _pad_input"
+  - "https://github.com/Dao-AILab/flash-attention"
+writeup: "https://huggingface.co/spaces/Iona401/Unpad-GRPO"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/artifacts/qwen3-4b-offline-grpo-1gpu"]       # paths with logs, traces or profiles
+agents:
+  - {name: "Codex", model: "GPT-6"}
+  - {name: "Claude Code", model: "claude-opus-5-5"}
+notes: >-
+  Measured on Hugging Face Jobs with public.ecr.aws/whitecircle/halo:hopper-1.3.1.
+  The runtime estimate rounds the slower cold replay up to the next whole minute. The base took 152 seconds and the head took 110 seconds.
+  At batch 8 the decoder processes 368,300 attended tokens across steps 6 to 100 in place of 840,624 padded slots.
+  The measurement includes both decoder compaction and a switch from SDPA to FlashAttention 3.
+  At batch 1 the switch leaves the native SDPA path in place.
+  At batch 8 the median time rose on steps 34 and 99. Separate warm traces recorded Python garbage collection on both.
+  Claude Code assisted with brainstorming only.
+limitations: >-
+  Opt-in for single-GPU full fine-tuning of dense Qwen3 text with FlashAttention.
+  The LM head still processes a padded completion slice. Batches of uniform length may gain little or lose time.
+  No claim for distributed training, PEFT, KL regularization, image data, the chunked scorer or other GPUs.
+  BF16 kernels can differ numerically. The official checks measure the same data and bound loss drift.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

@@ -11,6 +11,7 @@ from grammar import Permutation
 from peft import PeftModel
 from retention import check_retention
 from routing import score
+from screen import Reachability
 from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
 
 MODEL = "Qwen/Qwen3-4B-Instruct-2507"
@@ -35,7 +36,18 @@ def merge(model, adapters):
 
 @torch.inference_mode()
 def generate(
-    model, tokenizer, rows, batch_size, seed, filename, *, group_size=1, temperature=0.25, constrained=False, demos=()
+    model,
+    tokenizer,
+    rows,
+    batch_size,
+    seed,
+    filename,
+    *,
+    group_size=1,
+    temperature=0.25,
+    constrained=False,
+    demos=(),
+    reachability=False,
 ):
     set_seed(seed)
     collected = []
@@ -55,7 +67,13 @@ def generate(
             processors = []
             if constrained:
                 lengths = [len(row["due"]) for row in chunk for _ in range(group_size)]
-                processors.append(Permutation(tokenizer, lengths, tokens.input_ids.size(1), model.device))
+                screen = None
+                if reachability:
+                    problems = [(row["times"], row["due"]) for row in chunk for _ in range(group_size)]
+                    screen = Reachability(problems, model.device)
+                processors.append(
+                    Permutation(tokenizer, lengths, tokens.input_ids.size(1), model.device, screen=screen)
+                )
             generated = model.generate(
                 logits_processor=processors,
                 **tokens,
@@ -110,6 +128,11 @@ def main():
     parser.add_argument("--adapter", nargs="+", default=[])
     parser.add_argument("--also-base", action="store_true")
     parser.add_argument("--permutation", action="store_true")
+    parser.add_argument(
+        "--reachability",
+        action="store_true",
+        help="Additional one-step public-input screen. Optional hybrid diagnostic only.",
+    )
     parser.add_argument("--demos", type=Path, help="Use the first two training examples for both conditions")
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
     parser.add_argument("--batch-size", type=int, default=96)
@@ -139,7 +162,8 @@ def main():
                 args.batch_size,
                 seed,
                 args.output / f"{name}-{seed}.jsonl",
-                constrained=args.permutation,
+                constrained=args.permutation or args.reachability,
+                reachability=args.reachability,
                 demos=demos,
             )
         if args.retention:

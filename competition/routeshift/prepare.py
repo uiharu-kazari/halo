@@ -62,6 +62,17 @@ def select(prompts, candidates, count):
     return groups, chosen, experts, ledger, dict(stats)
 
 
+def reweight(groups, *, exponent, bonus):
+    """Keep all samples and group assignments, alter only the positive score scale."""
+    return [
+        {
+            **g,
+            "rewards": [(1 - bonus) * (r**exponent) + bonus * int(r == 1) for r in g["rewards"]],
+        }
+        for g in groups
+    ]
+
+
 def main():
     logging.basicConfig(level=logging.INFO)
     parser = argparse.ArgumentParser()
@@ -73,6 +84,8 @@ def main():
         read(path / "rollout.jsonl"), read(path / "candidates.jsonl"), args.count
     )
     dump(path / "groups.jsonl", groups)
+    dump(path / "power.jsonl", reweight(groups, exponent=8, bonus=0))
+    dump(path / "bonus.jsonl", reweight(groups, exponent=1, bonus=0.8))
     dump(path / "winners.jsonl", chosen)
     dump(path / "rejection.jsonl", chosen * 8)
     dump(path / "oracle.jsonl", experts * 8)

@@ -8,7 +8,8 @@ import torch
 class Permutation:
     """Generate each available label once, then EOS. No times, deadlines or solutions."""
 
-    def __init__(self, tokenizer, lengths, prompt_width, device):
+    def __init__(self, tokenizer, lengths, prompt_width, device, *, screen=None):
+        self.screen = screen
         maximum = max(lengths)
         if maximum < 1 or maximum > 26:
             raise ValueError("Expected 1–26 stops")
@@ -34,6 +35,10 @@ class Permutation:
             if step > 1:
                 used = (generated[:, 1:, None] == self.rest[None, None, :]).any(dim=1)
                 allowed = allowed & ~used
+        if self.screen is not None:
+            symbols = torch.where(torch.arange(step, device=scores.device)[:, None] == 0, self.first, self.rest)
+            prefix = (generated[:, :, None] == symbols[None, :, :]).long().argmax(dim=-1) + 1
+            allowed = self.screen.filter_choices(allowed, prefix)
         out = torch.full_like(scores, -torch.inf)
         out[:, ids] = scores.index_select(1, ids).masked_fill(~allowed, -torch.inf)
         out[:, self.eos] = torch.where(self.length <= step, 0.0, -torch.inf)

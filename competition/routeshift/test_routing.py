@@ -3,7 +3,7 @@
 import itertools
 import random
 
-from generate import create_map, examples, fingerprint
+from generate import build_map, examples, fingerprint
 from routing import answer, optimum, read_route, score, verify
 
 
@@ -74,5 +74,5 @@ def test_random_interventions_match_brute():
     rng = random.Random(307)
     for n in (5, 6, 7):
         for k in ("radial", "grid", "oneway"):
-            for r in create_map(rng, n, k, "check", set()):
+            for r in build_map(rng, n, k, "check", set()):
                 assert brute(r["times"], r["due"]) == (r["best"], tuple(r["target"]), 1)

@@ -51,7 +51,7 @@ def deadlines_for(rng, times):
     return due
 
 
-def make_case(times, due, solution, kind, group, variant):
+def build_case(times, due, solution, kind, group, variant):
     cost, path, count = solution
     checked = verify(times, due, path)
     if not checked["feasible"] or checked["cost"] != cost or count != 1:
@@ -76,14 +76,14 @@ def rename(rng, original):
     old_ids = [0, *order]
     times = [[original["times"][i][j] for j in old_ids] for i in old_ids]
     due = [original["due"][k - 1] for k in order]
-    result = make_case(times, due, optimum(times, due), original["kind"], original["map"], "rename")
+    result = build_case(times, due, optimum(times, due), original["kind"], original["map"], "rename")
     if [old_ids[i] for i in result["target"]] != original["target"] or result["best"] != original["best"]:
         raise ValueError("Relabeling changed the problem")
     result["old_ids"] = old_ids
     return result
 
 
-def create_map(rng, n, kind, group, seen):
+def build_map(rng, n, kind, group, seen):
     """Find a single deadline whose tightening rules out the initial optimum but permits a unique alternative."""
     for _ in range(2000):
         times = matrix(rng, n, kind)
@@ -106,8 +106,8 @@ def create_map(rng, n, kind, group, seen):
             other = optimum(times, changed)
             if other is None or other[2] != 1 or other[0] <= original[0]:
                 continue
-            base = make_case(times, due, original, kind, group, "original")
-            tight = make_case(times, changed, other, kind, group, "tight")
+            base = build_case(times, due, original, kind, group, "original")
+            tight = build_case(times, changed, other, kind, group, "tight")
             tight["changed"] = node
             seen.add(key)
             return base, tight
@@ -122,7 +122,7 @@ def examples(split, maps, seen):
     for i in range(maps):
         n = lengths[i % len(lengths)]
         kind = kinds[(i // len(lengths)) % len(kinds)]
-        base, tight = create_map(rng, n, kind, f"{split}-{i:05}", seen)
+        base, tight = build_map(rng, n, kind, f"{split}-{i:05}", seen)
         if split == "expert":
             for ex in (base, tight):
                 yield {"messages": [*ex["messages"], {"role": "assistant", "content": answer(ex["target"])}]}

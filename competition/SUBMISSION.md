@@ -8,7 +8,8 @@ update this file in the same commit as the manifest, and state no number here th
 - Track: ft-mistral
 - Model: mistralai/Ministral-3-8B-Instruct-2512-BF16
 - Team lead: @uiharu-kazari
-- Planned public branch: ft-mistral
+- Public branch: ft-mistral
+- [Interactive report and prediction replay](https://huggingface.co/spaces/Iona401/MindChange)
 
 ## What changed and why
 
@@ -20,7 +21,7 @@ On one H200, complete state accuracy rose from 0.1015625 to 0.7298177083333334 o
 
 ## How to reproduce
 
-Run in the Halo hopper-1.3.0 image. The command fetches the pinned evaluation scripts, test data and adapter, then evaluates both models.
+Run in the Halo hopper-1.3.0 image on one H200. The command downloads the pinned scripts, data and adapter, then scores both models. It ran without a token in 158 seconds on the base checkout and 163 seconds on the submission.
 
 ```bash
 bash -c 'hf download Iona401/MindChange --repo-type dataset --revision 26992bd458a099067dc07d8fef50f3c89a5ace6f --local-dir /tmp/mc-data && hf download Iona401/MindChange-Ministral-3-8B --revision d9274dbe2af72789b309b4e709a9844bef61b4d7 --local-dir /tmp/mc-adapter && python /tmp/mc-data/reproduce/evaluate.py /tmp/mc-data/test.jsonl /tmp/mc-out --adapter /tmp/mc-adapter --also-base && python /tmp/mc-data/reproduce/report.py /tmp/mc-out'
@@ -28,7 +29,7 @@ bash -c 'hf download Iona401/MindChange --repo-type dataset --revision 26992bd45
 
 ## What it builds on
 
-Ministral 3 8B Instruct 2512 BF16, Halo's Ministral 3 SFT recipes and a separate TIGER-Lab/MMLU-Pro retention check. The simulator generates all training examples.
+We adapted [Halo's SFT recipes](https://github.com/whitecircle/halo/tree/70cd62be9e925056afac9b8fa005bb72573079f8/examples/sft/ministral3) for [Ministral 3 8B Instruct 2512 BF16](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16/tree/fb3313d27dd71163eb24636a1845883489b542f2). The simulator generates all training examples. [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be) appears only in the separate retention check.
 
 ## Limits
 

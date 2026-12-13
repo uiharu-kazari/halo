@@ -4,7 +4,7 @@ import copy
 
 import pytest
 from generate import examples
-from prepare import select
+from prepare import reweight, select
 from report import RULES, group_outcomes, heuristic, paired, summarize
 from routing import answer, score
 
@@ -54,6 +54,11 @@ def test_selection_checks_trajectory_and_filters_ties():
     assert len(kept) == 3 and winners == oracle and stats["tied"] == 1
     assert stats["route_tokens_per_arm"] == sum(len(r["due"]) * 8 for r in prompts[1:])
     assert all(item["winner"] == 7 for item in ledger)
+    for transformed in (reweight(kept, exponent=8, bonus=0), reweight(kept, exponent=1, bonus=0.8)):
+        for old, new in zip(kept, transformed, strict=True):
+            assert old["prompt"] == new["prompt"] and old["completions"] == new["completions"]
+            assert max(new["rewards"]) == 1
+            assert min(new["rewards"]) <= min(old["rewards"])
     with pytest.raises(ValueError, match="Mismatched"):
         select(prompts, list(reversed(groups)), count=2)
     corrupted = copy.deepcopy(groups)

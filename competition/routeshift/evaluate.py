@@ -9,7 +9,7 @@ from statistics import fmean
 import torch
 from grammar import Permutation
 from peft import PeftModel
-from retention import check_retention
+from retention import check_retention, score_options
 from routing import score
 from screen import Reachability
 from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
@@ -141,6 +141,7 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--export-base", type=Path)
     parser.add_argument("--retention", action="store_true")
+    parser.add_argument("--options", action="store_true", help="Fresh 1,024-question forced-choice diagnostic")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(s) for s in args.data.read_text(encoding="utf-8").splitlines()]
@@ -168,6 +169,8 @@ def main():
             )
         if args.retention:
             check_retention(model, tokenizer, args.output / f"{name}-retention.jsonl", 32)
+        if args.options:
+            score_options(model, tokenizer, args.output / f"{name}-options.jsonl", 32)
 
     if args.also_base or not args.adapter:
         evaluate(model, "base")

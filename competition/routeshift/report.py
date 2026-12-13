@@ -173,7 +173,7 @@ def main():
     if len(set(args.seeds)) != len(args.seeds) or len(set(args.labels)) != len(args.labels):
         parser.error("Use distinct seeds and condition names")
     data = read(args.data)
-    result = {"seeds": args.seeds, "conditions": {}, "paired": {}, "heuristics": {}, "retention": {}}
+    result = {"seeds": args.seeds, "conditions": {}, "paired": {}, "heuristics": {}, "retention": {}, "options": {}}
     runs = {}
     for label in args.labels:
         series = [group_outcomes(data, responses(data, args.outputs / f"{label}-{seed}.jsonl")) for seed in args.seeds]
@@ -185,12 +185,20 @@ def main():
         if retain.is_file():
             records = read(retain)
             result["retention"][label] = {"n": len(records), "correct": sum(r["exact"] for r in records)}
+        options = args.outputs / f"{label}-options.jsonl"
+        if options.is_file():
+            records = read(options)
+            if len({r["id"] for r in records}) != 1024 or len(records) != 1024:
+                raise ValueError("Missing or duplicated retention items")
+            result["options"][label] = {"n": len(records), "correct": sum(r["exact"] for r in records)}
     for rule in RULES:
         result["heuristics"][rule] = summarize([group_outcomes(data, [heuristic(row, rule) for row in data])])
     (args.outputs / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     for name, row in {**result["conditions"], **result["heuristics"]}.items():
         sys.stdout.write(f"{name} {row['overall']}\n")
-    sys.stdout.write(json.dumps({"paired": result["paired"], "retention": result["retention"]}) + "\n")
+    sys.stdout.write(
+        json.dumps({"paired": result["paired"], "retention": result["retention"], "options": result["options"]}) + "\n"
+    )
 
 
 if __name__ == "__main__":

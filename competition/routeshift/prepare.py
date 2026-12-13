@@ -17,7 +17,7 @@ def dump(path, records):
             stream.write(json.dumps(row, separators=(",", ":")) + "\n")
 
 
-def select(prompts, candidates, count):
+def eligible(prompts, candidates):
     stats = Counter()
     kept = []
     for row, group in zip(prompts, candidates, strict=True):
@@ -42,6 +42,11 @@ def select(prompts, candidates, count):
             continue
         kept.append((row, group))
     stats["eligible"] = len(kept)
+    return kept, stats
+
+
+def select(prompts, candidates, count):
+    kept, stats = eligible(prompts, candidates)
     if len(kept) < count or count < 1:
         raise ValueError(f"Requested {count} from {len(kept)} eligible groups")
     random.Random(390).shuffle(kept)

@@ -1,0 +1,39 @@
+# The same frozen, merged expert model for every second stage.
+model_name_or_path: /tmp/route-warm
+dataset:
+- ./routeshift-data/refreshed.jsonl
+advantage_method: z_norm
+loss_type: dapo
+policy_gradient_formulation: prob_weighted
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+min_log_prob: -3.0
+max_prompt_length: 768
+max_completion_length: 64
+remove_unused_columns: false
+dataloader_drop_last: true
+generate_eval_examples: false
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 1
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 40
+seed: 42
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+output_dir: /tmp/route-refreshed

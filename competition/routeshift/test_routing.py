@@ -3,7 +3,7 @@
 import itertools
 import random
 
-from generate import build_map, examples, fingerprint
+from generate import build_map, examples, fingerprint, matrix
 from routing import answer, optimum, read_route, score, verify
 
 
@@ -68,6 +68,7 @@ def test_held_out_counterfactuals():
         assert not score(changed, answer(base["target"]))["feasible"]
         for r in (base, renamed, changed):
             assert score(r, answer(r["target"]))["optimal"]
+            assert matrix(r["points"], r["kind"]) == r["times"]
 
 
 def test_random_interventions_match_brute():

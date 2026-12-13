@@ -15,8 +15,8 @@ SEEDS = {"expert": 15210, "rollout": 15211, "dev": 15212, "test": 15213}
 KINDS = ("grid", "radial", "oneway")
 
 
-def matrix(rng, n, kind):
-    points = rng.sample(range(20 * 20), n + 1)
+def matrix(points, kind):
+    """Compute times from the saved grid indices. These coordinates are for visualization only."""
 
     def cost(a, b):
         dx, dy = (b % 20 - a % 20), (b // 20 - a // 20)
@@ -80,13 +80,16 @@ def rename(rng, original):
     if [old_ids[i] for i in result["target"]] != original["target"] or result["best"] != original["best"]:
         raise ValueError("Relabeling changed the problem")
     result["old_ids"] = old_ids
+    if "points" in original:
+        result["points"] = [original["points"][i] for i in old_ids]
     return result
 
 
 def build_map(rng, n, kind, group, seen):
     """Find a single deadline whose tightening rules out the initial optimum but permits a unique alternative."""
     for _ in range(2000):
-        times = matrix(rng, n, kind)
+        points = rng.sample(range(20 * 20), n + 1)
+        times = matrix(points, kind)
         due = deadlines_for(rng, times)
         original = optimum(times, due)
         if original is None or original[2] != 1:
@@ -109,6 +112,8 @@ def build_map(rng, n, kind, group, seen):
             base = build_case(times, due, original, kind, group, "original")
             tight = build_case(times, changed, other, kind, group, "tight")
             tight["changed"] = node
+            base["points"] = points
+            tight["points"] = points
             seen.add(key)
             return base, tight
     raise RuntimeError(f"No suitable map for {n} stops, {kind}")

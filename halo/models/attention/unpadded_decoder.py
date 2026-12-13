@@ -52,6 +52,7 @@ def install_unpadded_decoder(model: torch.nn.Module) -> None:
             or attention_mask.shape != input_ids.shape
             or kwargs.get("position_ids") is not None
             or kwargs.get("cache") is not None
+            or kwargs.get("past_key_values") is not None
             or kwargs.get("use_cache")
             or kwargs.get("output_attentions", model.config.output_attentions)
             or kwargs.get("output_hidden_states", model.config.output_hidden_states)

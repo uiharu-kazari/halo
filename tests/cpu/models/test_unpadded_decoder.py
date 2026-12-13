@@ -39,5 +39,17 @@ def test_reject_attention_that_cannot_read_flash_offsets():
         install_unpadded_decoder(model.model)
 
 
+def test_reject_cache_and_custom_positions(monkeypatch):
+    model = Qwen3ForCausalLM(Qwen3Config(**TINY_QWEN3_CONFIG, attn_implementation="sdpa")).train()
+    # The refusal runs before the first attention call. No GPU backend is needed.
+    monkeypatch.setattr(model.config, "_attn_implementation", "flash_attention_3")
+    install_unpadded_decoder(model)
+    ids = torch.tensor([[1, 2], [3, 4]])
+    mask = torch.ones_like(ids)
+    for key in ("cache", "past_key_values", "use_cache", "position_ids"):
+        with pytest.raises(ValueError, match="without a cache"):
+            model.model(input_ids=ids, attention_mask=mask, **{key: True})
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

@@ -4,6 +4,7 @@ import itertools
 import random
 
 from generate import build_map, examples, fingerprint, matrix
+from preferences import pair_indices
 from routing import answer, optimum, read_route, score, verify
 from scale import schedule
 
@@ -91,3 +92,12 @@ def test_matched_diversity_schedule():
     assert sum(x == y for x, y in zip(unique, recycled, strict=True)) == len(one)
     for x, y in zip(unique, recycled, strict=True):
         assert len(x["messages"][-1]["content"]) == len(y["messages"][-1]["content"])
+
+
+def test_preference_pairs_stay_strict_when_scores_tie():
+    for rewards, expected in [([1, *([0] * 7)], 3), ([0, 0, 0, 1, 2, 2, 2, 2], 0), (list(range(8)), 0)]:
+        pairs, changes = pair_indices(rewards, random.Random(11))
+        assert len(pairs) == 4 and changes == expected
+        assert all(rewards[i] > rewards[j] for i, j in pairs)
+        if not changes:
+            assert sorted(itertools.chain.from_iterable(pairs)) == list(range(8))

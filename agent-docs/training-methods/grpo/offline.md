@@ -103,6 +103,7 @@ DeepSeek-V4 and the towers that scale queries by position (Mistral 4, Ministral 
 ### Unpadded decoder
 
 On one GPU with dense Qwen3 text, set `HALO_GRPO_UNPAD=1` to send only attended tokens through the decoder.
+With `per_device_train_batch_size: 1`, the collator has no other row to pad to. The switch has no effect.
 The script lets the loader pick FlashAttention unless the config pins an implementation. Other backends, PEFT,
 KL regularization and the chunked scorer are refused. The decoder keeps each row in a separate attention segment
 and preserves its original position ids. It restores the padded hidden states before the LM head, so the scorer

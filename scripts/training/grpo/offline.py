@@ -183,7 +183,9 @@ def main():
     )
 
     # Padded batches: the CP collator right-pads full rows, the non-CP layout left-pads prompts.
-    unpad = env_flag("HALO_GRPO_UNPAD", False)
+    # A singleton has no inter-row padding, so keep the normal backend and skip the gather/scatter.
+    unpad_requested = env_flag("HALO_GRPO_UNPAD", False)
+    unpad = unpad_requested and offline_grpo_config.per_device_train_batch_size > 1
     if unpad:
         reject_unsupported_args(
             "Unpadded offline GRPO (HALO_GRPO_UNPAD)",
@@ -312,11 +314,14 @@ def main():
         is_vlm=is_vlm,
     )
     trainer.export_processing_class = export_processor
+    start_log = [f"modality: {'vlm' if is_vlm else 'text'}"]
+    if unpad_requested:
+        start_log.append(f"unpadded decoder: {unpad}")
     run_trainer(
         trainer,
         context,
         method_name="Offline GRPO",
-        extra_start_log=[f"modality: {'vlm' if is_vlm else 'text'}"],
+        extra_start_log=start_log,
     )
 
 

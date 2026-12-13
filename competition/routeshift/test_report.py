@@ -9,7 +9,8 @@ from audit_data import near_keys, parse_input
 from choose import choose, plan
 from failures import alternate_failures, describe
 from generate import examples
-from prepare import reweight, select
+from prepare import dump, reweight, select
+from replay import options, series
 from report import RULES, group_outcomes, heuristic, paired, summarize
 from routing import answer, score
 
@@ -114,3 +115,35 @@ def test_selection_ignores_intermediates_and_replica_seeds():
     assert result["selected"] == "scale-stale"
     assert result["supervised"] == "expert"
     assert "scale.1152" not in result["ranking"] and "scale-stale.44" not in result["ranking"]
+
+
+def test_replay_rejects_edited_labels_and_missing_rows(tmp_path):
+    rows = list(examples("dev", 3, set()))
+    outputs = []
+    for r in rows:
+        text = answer(r["target"])
+        outputs.append({"map": r["map"], "variant": r["variant"], "text": text, **score(r, text)})
+    for seed in (42, 43, 44):
+        dump(tmp_path / f"model-{seed}.jsonl", outputs)
+    assert summarize(series(rows, tmp_path, "model"))["overall"]["reward"] == 1
+    path = tmp_path / "model-44.jsonl"
+    dump(path, outputs[:-1])
+    with pytest.raises(ValueError):
+        series(rows, tmp_path, "model")
+    outputs[1]["reward"] = 0
+    dump(path, outputs)
+    with pytest.raises(ValueError, match="Score differs"):
+        series(rows, tmp_path, "model")
+
+
+def test_retention_pairs_ids_and_counts_direction(tmp_path):
+    choices = [{"id": j, "category": "test", "exact": j % 2 == 0} for j in range(1024)]
+    dump(tmp_path / "base-options.jsonl", choices)
+    choices[1]["exact"] = True
+    path = tmp_path / "trained-options.jsonl"
+    dump(path, choices)
+    result = options(tmp_path)
+    assert result["paired"] == {"both": 512, "gain": 1, "loss": 0, "neither": 511}
+    dump(path, list(reversed(choices)))
+    with pytest.raises(ValueError, match="misaligned"):
+        options(tmp_path)

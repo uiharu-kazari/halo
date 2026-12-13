@@ -1,0 +1,32 @@
+# Halo 1.3.1, single GPU. Labels start at the Qwen assistant marker.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+dataset:
+- ./routeshift-data/distinct.jsonl
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 1
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 768
+max_length: 640
+packing: false
+seed: 42
+output_dir: /tmp/route-distinct
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 4608
+save_only_model: true
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2

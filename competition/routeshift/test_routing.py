@@ -5,6 +5,7 @@ import random
 
 from generate import build_map, examples, fingerprint, matrix
 from routing import answer, optimum, read_route, score, verify
+from scale import schedule
 
 
 def brute(times, limits):
@@ -77,3 +78,16 @@ def test_random_interventions_match_brute():
         for k in ("radial", "grid", "oneway"):
             for r in build_map(rng, n, k, "check", set()):
                 assert brute(r["times"], r["due"]) == (r["best"], tuple(r["target"]), 1)
+
+
+def test_matched_diversity_schedule():
+    block, distinct, repeat = set(), set(), set()
+    one = schedule("scale", block, 12)
+    unique = schedule("distinct", distinct, 12)
+    recycled = schedule("repeat", repeat, 12)
+    assert len(one) * 4 == len(unique) == len(recycled) == 96
+    assert block == repeat < distinct and len(distinct) == 48
+    assert all(recycled.count(x) == 4 for x in one)
+    assert sum(x == y for x, y in zip(unique, recycled, strict=True)) == len(one)
+    for x, y in zip(unique, recycled, strict=True):
+        assert len(x["messages"][-1]["content"]) == len(y["messages"][-1]["content"])

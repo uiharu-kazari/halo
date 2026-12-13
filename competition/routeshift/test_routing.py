@@ -7,6 +7,7 @@ from generate import build_map, examples, fingerprint, matrix
 from preferences import pair_indices
 from routing import answer, optimum, read_route, score, verify
 from scale import schedule
+from street import distances, make_case
 
 
 def brute(times, limits):
@@ -101,3 +102,17 @@ def test_preference_pairs_stay_strict_when_scores_tie():
         assert all(rewards[i] > rewards[j] for i, j in pairs)
         if not changes:
             assert sorted(itertools.chain.from_iterable(pairs)) == list(range(8))
+
+
+def test_separate_street_probe_uses_shortest_paths_and_keeps_ties():
+    edges = [(0, 1, 4), (1, 0, 3), (1, 3, 1), (3, 1, 2), (0, 2, 1), (2, 0, 6), (2, 3, 2), (3, 2, 2)]
+    assert distances(edges, [0, 3], side=2) == [[0, 3], [5, 0]]
+    rng = random.Random(909)
+    ties = 0
+    for j in range(32):
+        row = make_case(rng, 5, j)
+        assert all(d > 0 and d % 20 == 0 for d in row["due"])
+        assert distances(row["edges"], row["points"]) == row["times"]
+        assert (row["best"], tuple(row["target"]), row["optima"]) == brute(row["times"], row["due"])
+        ties += row["optima"] > 1
+    assert ties

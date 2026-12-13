@@ -5,6 +5,7 @@ import itertools
 import random
 
 import pytest
+from audit_data import near_keys, parse_input
 from failures import alternate_failures, describe
 from generate import examples
 from prepare import reweight, select
@@ -89,3 +90,12 @@ def test_constant_advantage_controls_only_change_failed_answers():
         assert result["rewards"] == group["rewards"]
         assert result["completions"][-2:] == group["completions"][-2:]
         assert result["completions"][:3] == result["completions"][3:6]
+
+
+def test_near_duplicate_check_survives_a_permutation_and_one_edge_edit():
+    row, renamed, _ = list(examples("dev", 1, set()))
+    assert parse_input(row["messages"]) == (row["times"], row["due"])
+    other = copy.deepcopy(renamed["times"])
+    other[1][3] += 1
+    other[3][1] += 1
+    assert set(near_keys(row["times"])) & set(near_keys(other))

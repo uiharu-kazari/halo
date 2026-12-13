@@ -1,0 +1,27 @@
+[compare] scratch root /tmp/measure/reference (from REF_ROOT)
+[compare] qwen3-4b-offline-grpo-1gpu: 12 measured launches and 4 discarded warm-up launches, each a model load and 100 steps. A launch an earlier run of the same base, head and kit finished is read back.
+12/13/2026 13:42:00 - WARNING - bitsandbytes.backends.cpu.ops - Failed to load CPU gemm_4bit_forward from kernels-community: A kernel version or revision must be specified. Use `version=<major>` for a stable kernel API version or `revision=<branch/tag/commit>` for an explicit Hub revision. See: https://huggingface.co/docs/kernels/migration. Please make sure you already `pip install kernels` and the kernels >= 0.11.1
+12/13/2026 13:42:01 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[data] qwen3-4b-offline-grpo-1gpu seq 6144: 1 data-parallel ranks, sha256 41fa6a12783ba30cac5276b7bb7eaa9315932d2f5ab6157a51f372f50841f5b5
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/warm-up-head
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/warm-up-base
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/base-1
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/head-1
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/head-2
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/base-2
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/base-3
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 1 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x1/head-3
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/warm-up-base
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/warm-up-head
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/head-1
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/base-1
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/base-2
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/head-2
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 head in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/head-3
+[compare] qwen3-4b-offline-grpo-1gpu seq 6k, batch 8 base in /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/6144x8/base-3
+qwen3-4b-offline-grpo-1gpu: base b9da225f323f, head 83b91e588097
+point                   base samples/s/GPU  head samples/s/GPU  speedup  base GiB  head GiB  checks
+seq 6k, batch 1                       4.63                4.70    1.000      31.5      31.5  finite_loss ok, batch_digests ok, step1_loss ok, loss_mean ok (within noise)
+seq 6k, batch 8                       11.4                28.4    2.488      31.6      31.5  finite_loss ok, batch_digests ok, step1_loss ok, loss_mean ok
+gain (geometric mean over 2 of 2 points): 1.577 (+57.7%, 1 points outside noise)
+[compare] wrote /tmp/measure/reference/results/qwen3-4b-offline-grpo-1gpu/result.json

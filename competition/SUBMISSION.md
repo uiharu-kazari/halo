@@ -4,6 +4,7 @@
 - Model: Qwen/Qwen3-4B-Instruct-2507
 - Team lead: @uiharu-kazari
 - Public branch: ft-hf
+- [Competition post](https://x.com/auracanvas/status/2132190593837305968)
 
 ## What changed
 

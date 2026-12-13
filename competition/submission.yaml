@@ -1137,12 +1137,12 @@ finetune:
   - 'Hugging Face Jobs: Qwen/Qwen3-4B-Instruct-2507 + Iona401/RouteShift-Qwen3-4B/adapters/stage1'
   eval_command: bash -c 'hf download Iona401/RouteShift --repo-type dataset --revision c8efc4d71a94fee734c36305a8a97dba1950c05b --include "test.jsonl" --include "reproduce/*.py" --local-dir /tmp/rs-data && hf download Iona401/RouteShift-Qwen3-4B --revision ac04344bac8baf1b63ad1751dbfcef6876369274 --include "adapters/*" --local-dir /tmp/rs-weights && python /tmp/rs-data/reproduce/evaluate.py /tmp/rs-data/test.jsonl /tmp/rs-out --also-base --adapter /tmp/rs-weights/adapters/stage1 /tmp/rs-weights/adapters/stage2 --permutation && python /tmp/rs-data/reproduce/report.py /tmp/rs-data/test.jsonl /tmp/rs-out'
   eval_data: https://huggingface.co/datasets/Iona401/RouteShift/blob/c8efc4d71a94fee734c36305a8a97dba1950c05b/test.jsonl
-  post: ''
+  post: https://x.com/auracanvas/status/2132190593837305968
 partner:
   used: ''
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
 - https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73

@@ -28,13 +28,13 @@ def _batch():
 
     for index, (prompt, answer) in enumerate(((43, 23), (1, 0), (13, 61), (75, 11))):
         samples.append(
-            dict(
-                prompt_input_ids=ids(prompt),
-                completion_input_ids=ids(answer),
-                group_id=index // 2,
-                group_size=2,
-                advantage=1.0 if index % 2 == 0 else -1.0,
-            )
+            {
+                "prompt_input_ids": ids(prompt),
+                "completion_input_ids": ids(answer),
+                "group_id": index // 2,
+                "group_size": 2,
+                "advantage": 1.0 if index % 2 == 0 else -1.0,
+            }
         )
     return {key: tensor.cuda() for key, tensor in OfflineGRPODataCollatorWithPadding()(samples).items()}
 
@@ -59,24 +59,27 @@ def _step(model, batch):
     return logps.detach()[mask.bool()], loss.item(), gradients, updated
 
 
-def _model():
+def _model(backend=None):
     torch.manual_seed(921)
-    config = Qwen3Config(**TINY_QWEN3_CONFIG, attn_implementation=preferred_flash_impl(), use_cache=False)
+    config = Qwen3Config(**TINY_QWEN3_CONFIG, attn_implementation=backend or preferred_flash_impl(), use_cache=False)
     model = Qwen3ForCausalLM(config).to(device="cuda", dtype=torch.bfloat16).train()
     enable_scoped_gradient_checkpointing(model, gradient_checkpointing_kwargs={"use_reentrant": False})
     return model
 
 
-def check_step():
+def check_step(backend):
     batch = _batch()
-    padded = _model()
+    padded = _model(backend)
     initial = {name: p.detach().float() for name, p in padded.named_parameters()}
     reference, loss, grads, weights = _step(padded, batch)
     compact = _model()
     install_unpadded_decoder(compact)
     actual, value, compact_grads, compact_weights = _step(compact, batch)
     match, direction, scale, cosine, ratio = gradient_agreement(compact_grads, grads)
-    log(f"loss {loss} vs {value}, min gradient cosine {cosine}, norm ratio {ratio}")
+    log(
+        f"Padded {backend} vs compact {preferred_flash_impl()}: loss {loss} vs {value}, "
+        f"max logp delta {(actual - reference).abs().max().item()}, min gradient cosine {cosine}, norm ratio {ratio}"
+    )
     torch.testing.assert_close(actual, reference, atol=TOL.logprob_atol, rtol=0)
     torch.testing.assert_close(value, loss, rtol=0.01, atol=1e-6)
     assert match and direction and scale
@@ -99,7 +102,8 @@ def check_isolation():
 @gpu_test_main(exact_world_size=1, prefix="unpadded_decoder", partial_state=False)
 def run(ctx) -> dict:
     checks = {}
-    record_check(checks, "step", check_step)
+    record_check(checks, "step_sdpa", lambda: check_step("sdpa"))
+    record_check(checks, "step_flash", lambda: check_step(preferred_flash_impl()))
     record_check(checks, "isolation", check_isolation)
     return {"checks": checks}
 

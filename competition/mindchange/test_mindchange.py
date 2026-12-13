@@ -5,10 +5,20 @@ import unittest
 from collections import Counter
 
 from generate import DOMAINS, WORDING, rows
+from report import paired
 from scoring import score
 
 
 class MindChangeTest(unittest.TestCase):
+    def test_seed_pairing(self):
+        wrong = [{"id": 0, "exact": False}]
+        right = [{"id": 0, "exact": True}]
+        comparison = paired([wrong, wrong], [right, wrong])
+        self.assertEqual(comparison["n"], 1)
+        self.assertEqual(comparison["change_ci95"], [0.5, 0.5])
+        with self.assertRaises(ValueError):
+            paired([wrong], [[{"id": 1, "exact": True}]])
+
     def test_replay(self):
         row = list(rows("dev", 6, 409))[-1]
         self.assertEqual(

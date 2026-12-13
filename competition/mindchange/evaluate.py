@@ -7,6 +7,7 @@ from pathlib import Path
 
 import torch
 from peft import PeftModel
+from retention import check_retention
 from scoring import score, summary
 from transformers import AutoModelForImageTextToText, AutoTokenizer, set_seed
 
@@ -59,6 +60,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--adapter")
     parser.add_argument("--also-base", action="store_true")
+    parser.add_argument("--retention", action="store_true")
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args()
@@ -73,10 +75,14 @@ def main():
     if not args.adapter or args.also_base:
         for seed in args.seeds:
             evaluate(model, tokenizer, rows, args.batch_size, args.output / f"base-{seed}.jsonl", seed)
+        if args.retention:
+            check_retention(model, tokenizer, args.output / "base-retention.jsonl", args.batch_size)
     if args.adapter:
         model = PeftModel.from_pretrained(model, args.adapter).merge_and_unload().eval()
         for seed in args.seeds:
             evaluate(model, tokenizer, rows, args.batch_size, args.output / f"trained-{seed}.jsonl", seed)
+        if args.retention:
+            check_retention(model, tokenizer, args.output / "trained-retention.jsonl", args.batch_size)
 
 
 if __name__ == "__main__":

@@ -5,10 +5,13 @@
 - Team lead: @uiharu-kazari
 - Public branch: ft-hf
 - [Competition post](https://x.com/auracanvas/status/2132190593837305968)
+- Best use of Lovable · [Dispatch Lab](https://routeshift-lab.lovable.app/)
 
 ## What changed
 
 We compared supervised scaling, preference learning and offline GRPO on synthetic delivery problems with exact solutions. The best development score came from 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. We tested Qwen3-4B on new maps, changed deadlines, renamed stops and a separate street generator.
+
+In Dispatch Lab, choose a policy using development scores before revealing the test results. Compare mean reward, on-time delivery or shortest tours. You can also try your own runs from a local CSV.
 
 ## Result and reproduction
 

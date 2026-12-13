@@ -22,7 +22,7 @@ packing: false
 seed: 42
 output_dir: /tmp/mindchange-adapter
 eval_strategy: "no"
-save_strategy: "no"
+save_strategy: epoch
 save_only_model: true
 logging_steps: 10
 logging_first_step: true

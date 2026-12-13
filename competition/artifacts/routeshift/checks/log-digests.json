@@ -1,0 +1,11 @@
+{
+  "before_trimming_trailing_whitespace": {
+    "conventions.txt": "67f405d48a4a7c65d6a18cf9569292fa04efb8eacdb65ef7e57644598ac8180e",
+    "format.txt": "19c2e88957b1c3c58a4a7ed24fc196278e5a0541d48dc9f317a488583e59f74e",
+    "head.txt": "8d2b522ee08303b856de096583f3179f6d64a241863bbf197390419934a37335",
+    "lint.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "pin.txt": "ef73ab218e06598a382b921610434848d7d64ee02de47ca500809071890cf34e",
+    "probe-tests.txt": "370091b7f30cd0a1001f84a19f8f7f9b98fb037279ac44804da0e3e42da1b93f",
+    "tests.txt": "18c2fab788576892dbd2e8e2196e9ade0f4dc30f62fe26c0759080c1901ad76e"
+  }
+}

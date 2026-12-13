@@ -42,12 +42,14 @@ from halo.entrypoints.script import (
     run_trainer,
     with_distributed_teardown,
 )
+from halo.env import env_flag
 from halo.model_loading.dtype import resolve_training_dtype
 from halo.model_loading.parallel.frozen_models import load_frozen_reference_model
 from halo.model_loading.parallel.loader import resolve_policy_attn_implementation
 from halo.model_loading.parallel.model_source import probe_checkpoint
 from halo.model_loading.parallel.peft_setup import configure_adapter_training, wraps_in_peft_model
 from halo.models.attention.gpt_oss_sinks import SinksPolicy
+from halo.models.attention.unpadded_decoder import install_unpadded_decoder
 from halo.runtime.collectives import barrier
 from halo.trainers.grpo.offline.offline_rules import (
     forwards_rows_alone,
@@ -181,9 +183,21 @@ def main():
     )
 
     # Padded batches: the CP collator right-pads full rows, the non-CP layout left-pads prompts.
-    requested_attn = default_padded_attn_implementation(
-        model_config, sinks_reset=args.reset_sinks, context_parallel=parallelism_config.is_cp_mode
-    )
+    unpad = env_flag("HALO_GRPO_UNPAD", False)
+    if unpad:
+        reject_unsupported_args(
+            "Unpadded offline GRPO (HALO_GRPO_UNPAD)",
+            distributed=parallelism_config.world_size > 1,
+            image_rows=is_vlm,
+            use_peft=wraps_in_peft_model(model_config),
+            use_chunked_grpo_logprobs=offline_grpo_config.use_chunked_grpo_logprobs,
+            kl_beta=offline_grpo_config.kl_beta,
+        )
+        requested_attn = model_config.attn_implementation
+    else:
+        requested_attn = default_padded_attn_implementation(
+            model_config, sinks_reset=args.reset_sinks, context_parallel=parallelism_config.is_cp_mode
+        )
     if is_vlm:
         _reject_image_batches_cut_per_row(
             args, offline_grpo_config, model_config, dist_args, parallelism_config, requested_attn
@@ -196,6 +210,8 @@ def main():
         model, tokenizer = load_model_and_tokenizer(
             context, offline_grpo_config, model_config, args, attn_default=requested_attn
         )
+        if unpad:
+            install_unpadded_decoder(model)
 
     # Both budgets are truncation caps here, and either may be null ("no cap"), so the tokenizer is
     # pinned only when they jointly bound the sequence.

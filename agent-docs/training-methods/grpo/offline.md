@@ -100,6 +100,15 @@ Each row carries the weight `w = 1/group_size`, and the loss divides by one deno
 
 DeepSeek-V4 and the towers that scale queries by position (Mistral 4, Ministral 3 and Devstral Small 2) read a token's row index in attention. DeepSeek-V4's compressors cut KV windows at fixed indices, and the llama-4 query scale steps at a position. A left-padded row would score as another row, so these models always take the chunked scorer, which forwards each row alone, trimmed to its real tokens. `attention_reads_row_positions` decides it: the family spec's flag, or a nonzero `llama_4_scaling_beta` in the tower's `rope_parameters`. At `per_device_train_batch_size` above 1 that is one forward per row before each backward. PP's stages forward the collated batch whole, so DeepSeek-V4 under PP is refused above one row per batch.
 
+### Unpadded decoder
+
+On one GPU with dense Qwen3 text, set `HALO_GRPO_UNPAD=1` to send only attended tokens through the decoder.
+The script lets the loader pick FlashAttention unless the config pins an implementation. Other backends, PEFT,
+KL regularization and the chunked scorer are refused. The decoder keeps each row in a separate attention segment
+and preserves its original position ids. It restores the padded hidden states before the LM head, so the scorer
+and loss still see their usual shapes. This saves decoder work when prompt or completion lengths vary. The head
+still allocates the full logits plane. Evaluation uses the original padded forward with the selected backend.
+
 ### Memory: chunked log-probs
 
 The default path materializes `[B, T_completion, vocab]` logits, the memory peak on wide vocabularies with long completions (twice per micro-batch where the reference is scored live). `use_chunked_grpo_logprobs: true` computes the same log-probs from `last_hidden_state` with a vocab-chunked softmax. CP always takes this path, as do the [row-position families](#row-positions). Limits: [Chunked log-probs](../async-grpo/performance.md#chunked-log-probs).

@@ -1,0 +1,62 @@
+"""Check the map as sampling unit, data selection and counterfactual measures."""
+
+import copy
+
+import pytest
+from generate import examples
+from prepare import select
+from report import RULES, group_outcomes, heuristic, paired, summarize
+from routing import answer, score
+
+
+def test_paired_unit_and_counterfactual():
+    cases = list(examples("dev", 6, set()))
+    oracle = group_outcomes(cases, [answer(row["target"]) for row in cases])
+    invalid = group_outcomes(cases, [""] * len(cases))
+    summary = summarize([oracle, oracle])
+    assert summary["pair_counts"] == dict.fromkeys(summary["pair_counts"], 12)
+    assert summary["repair_when_forced"] == 1.0
+    assert summary["overall"]["optimal"] == 1.0
+    result = paired([invalid, invalid], [oracle, oracle], 200)
+    assert result["ci95"] == [1.0, 1.0]
+    assert result["maps"] == 6
+    assert result["paired_feasibility"] == {"gain": 36}
+    assert not summarize([invalid])["pair_counts"]["rename_same"]
+    replay = [answer(cases[i - 2]["target"] if i % 3 == 2 else row["target"]) for i, row in enumerate(cases)]
+    stuck = summarize([group_outcomes(cases, replay)])
+    assert stuck["repair_when_forced"] == 0.0
+    with pytest.raises(ValueError, match="triplet"):
+        group_outcomes(cases[:-1], replay[:-1])
+
+
+def test_baselines_do_not_use_solutions():
+    for row in examples("dev", 6, set()):
+        for rule in RULES:
+            text = heuristic({"times": row["times"], "due": row["due"]}, rule)
+            assert score(row, text)["strict"]
+
+
+def test_selection_checks_trajectory_and_filters_ties():
+    prompts = list(examples("rollout", 4, set()))
+    groups = []
+    for i, row in enumerate(prompts):
+        right = answer(row["target"])
+        wrong = answer(reversed(row["target"]))
+        responses = [right] * 8 if i == 0 else [wrong] * 7 + [right]
+        groups.append(
+            {
+                "prompt": row["messages"],
+                "completions": [[{"role": "assistant", "content": text}] for text in responses],
+                "rewards": [score(row, text)["reward"] for text in responses],
+            }
+        )
+    kept, winners, oracle, ledger, stats = select(prompts, groups, count=3)
+    assert len(kept) == 3 and winners == oracle and stats["tied"] == 1
+    assert stats["route_tokens_per_arm"] == sum(len(r["due"]) * 8 for r in prompts[1:])
+    assert all(item["winner"] == 7 for item in ledger)
+    with pytest.raises(ValueError, match="Mismatched"):
+        select(prompts, list(reversed(groups)), count=2)
+    corrupted = copy.deepcopy(groups)
+    corrupted[1]["rewards"][0] = -1
+    with pytest.raises(ValueError, match="Reward"):
+        select(prompts, corrupted, count=3)

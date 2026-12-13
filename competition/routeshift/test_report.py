@@ -1,8 +1,11 @@
 """Check the map as sampling unit, data selection and counterfactual measures."""
 
 import copy
+import itertools
+import random
 
 import pytest
+from failures import alternate_failures, describe
 from generate import examples
 from prepare import reweight, select
 from report import RULES, group_outcomes, heuristic, paired, summarize
@@ -65,3 +68,24 @@ def test_selection_checks_trajectory_and_filters_ties():
     corrupted[1]["rewards"][0] = -1
     with pytest.raises(ValueError, match="Reward"):
         select(prompts, corrupted, count=3)
+
+
+def test_constant_advantage_controls_only_change_failed_answers():
+    row = next(examples("rollout", 1, set()))
+    stops = range(1, len(row["due"]) + 1)
+    candidates = (answer(order) for order in itertools.permutations(stops))
+    errors = [s for s in candidates if score(row, s)["reward"] == 0][:3]
+    texts = [*errors, *errors, answer(row["target"]), answer(row["target"])]
+    group = {
+        "prompt": row["messages"],
+        "completions": [[{"role": "assistant", "content": s}] for s in texts],
+        "rewards": [score(row, s)["reward"] for s in texts],
+    }
+    assert len(texts) == 8
+    for mode, count in [("collapse", 1), ("uniform", 3)]:
+        result = alternate_failures(row, group, mode, random.Random(34))
+        stats = describe([row], [group], [result])
+        assert stats["unique_failures"] == count and stats["failures"] == 6
+        assert result["rewards"] == group["rewards"]
+        assert result["completions"][-2:] == group["completions"][-2:]
+        assert result["completions"][:3] == result["completions"][3:6]

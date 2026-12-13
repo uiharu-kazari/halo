@@ -1,0 +1,13 @@
+{
+  "dataset": "c8efc4d71a94fee734c36305a8a97dba1950c05b",
+  "model": "ac04344bac8baf1b63ad1751dbfcef6876369274",
+  "configs": {
+    "maps": 864,
+    "expert": 9216,
+    "groups": 2048,
+    "street": 384
+  },
+  "model_loads": true,
+  "greedy_example_id": "test-00000",
+  "free_response": "C E A D B"
+}

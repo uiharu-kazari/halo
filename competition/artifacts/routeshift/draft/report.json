@@ -1,0 +1,373 @@
+{
+  "description": "Exploratory two-turn generation. One unscored draft, one scored permutation. No reranking.",
+  "first_limit": 1024,
+  "batch": 96,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "follow_up": "Now give one final delivery order. Output only the letters separated by spaces. Use every stop once. Omit the depot.",
+  "temperature": 0.25,
+  "top_p": 0.98,
+  "top_k": 0,
+  "first_turn": {
+    "base": {
+      "n": 2592,
+      "mean_tokens": 1024.0,
+      "limit_without_eos": 2592,
+      "total_tokens": 2654208
+    },
+    "trained": {
+      "n": 2592,
+      "mean_tokens": 7.494984567901234,
+      "limit_without_eos": 0,
+      "total_tokens": 19427
+    }
+  },
+  "conditions": {
+    "base": {
+      "overall": {
+        "n": 2592,
+        "reward": 0.29515614144932023,
+        "feasible": 0.34375,
+        "optimal": 0.06404320987654322,
+        "valid": 1.0,
+        "strict": 1.0
+      },
+      "by_seed": [
+        {
+          "n": 864,
+          "reward": 0.31129508822901925,
+          "feasible": 0.36226851851851855,
+          "optimal": 0.07060185185185185,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        {
+          "n": 864,
+          "reward": 0.27371611560060155,
+          "feasible": 0.32060185185185186,
+          "optimal": 0.04976851851851852,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        {
+          "n": 864,
+          "reward": 0.3004572205183398,
+          "feasible": 0.34837962962962965,
+          "optimal": 0.07175925925925926,
+          "valid": 1.0,
+          "strict": 1.0
+        }
+      ],
+      "slices": {
+        "10": {
+          "n": 432,
+          "reward": 0.11093622465874331,
+          "feasible": 0.13657407407407407,
+          "optimal": 0.004629629629629629,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "5": {
+          "n": 432,
+          "reward": 0.5101460251267309,
+          "feasible": 0.5578703703703703,
+          "optimal": 0.21296296296296297,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "6": {
+          "n": 432,
+          "reward": 0.4053573077396929,
+          "feasible": 0.47685185185185186,
+          "optimal": 0.06944444444444445,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "7": {
+          "n": 432,
+          "reward": 0.3300642459945146,
+          "feasible": 0.3912037037037037,
+          "optimal": 0.05092592592592592,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "8": {
+          "n": 432,
+          "reward": 0.2326704238063691,
+          "feasible": 0.2800925925925926,
+          "optimal": 0.032407407407407406,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "9": {
+          "n": 432,
+          "reward": 0.18176262136987031,
+          "feasible": 0.2199074074074074,
+          "optimal": 0.013888888888888888,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "grid": {
+          "n": 864,
+          "reward": 0.3116751030450331,
+          "feasible": 0.36689814814814814,
+          "optimal": 0.05787037037037037,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "long": {
+          "n": 1296,
+          "reward": 0.17512308994499423,
+          "feasible": 0.21219135802469136,
+          "optimal": 0.016975308641975308,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "oneway": {
+          "n": 864,
+          "reward": 0.23208435394622734,
+          "feasible": 0.26851851851851855,
+          "optimal": 0.06944444444444445,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "original": {
+          "n": 864,
+          "reward": 0.32504062558669083,
+          "feasible": 0.38310185185185186,
+          "optimal": 0.05555555555555555,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "radial": {
+          "n": 864,
+          "reward": 0.3417089673567002,
+          "feasible": 0.3958333333333333,
+          "optimal": 0.06481481481481481,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "rename": {
+          "n": 864,
+          "reward": 0.3426089269203611,
+          "feasible": 0.4097222222222222,
+          "optimal": 0.04282407407407408,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "short": {
+          "n": 1296,
+          "reward": 0.41518919295364615,
+          "feasible": 0.47530864197530864,
+          "optimal": 0.1111111111111111,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "tight": {
+          "n": 864,
+          "reward": 0.21781887184090873,
+          "feasible": 0.23842592592592593,
+          "optimal": 0.09375,
+          "valid": 1.0,
+          "strict": 1.0
+        }
+      },
+      "pair_counts": {
+        "n": 864,
+        "rename_same": 62,
+        "rename_same_feasible": 53,
+        "both_feasible": 128,
+        "both_optimal": 15,
+        "all_optimal": 3,
+        "forced": 210,
+        "repaired": 65
+      },
+      "repair_when_forced": 0.30952380952380953,
+      "excess_time_when_feasible": 0.1884377705449604
+    },
+    "trained": {
+      "overall": {
+        "n": 2592,
+        "reward": 0.7329293891220159,
+        "feasible": 0.7731481481481481,
+        "optimal": 0.3746141975308642,
+        "valid": 1.0,
+        "strict": 1.0
+      },
+      "by_seed": [
+        {
+          "n": 864,
+          "reward": 0.7315572367694332,
+          "feasible": 0.7719907407407407,
+          "optimal": 0.3726851851851852,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        {
+          "n": 864,
+          "reward": 0.732389427021023,
+          "feasible": 0.7719907407407407,
+          "optimal": 0.3761574074074074,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        {
+          "n": 864,
+          "reward": 0.7348415035755915,
+          "feasible": 0.7754629629629629,
+          "optimal": 0.375,
+          "valid": 1.0,
+          "strict": 1.0
+        }
+      ],
+      "slices": {
+        "10": {
+          "n": 432,
+          "reward": 0.508201706529755,
+          "feasible": 0.5671296296296297,
+          "optimal": 0.1087962962962963,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "5": {
+          "n": 432,
+          "reward": 0.8862347807075643,
+          "feasible": 0.9074074074074074,
+          "optimal": 0.6273148148148148,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "6": {
+          "n": 432,
+          "reward": 0.8297465370066376,
+          "feasible": 0.8680555555555556,
+          "optimal": 0.4930555555555556,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "7": {
+          "n": 432,
+          "reward": 0.7516084268043549,
+          "feasible": 0.7824074074074074,
+          "optimal": 0.4351851851851852,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "8": {
+          "n": 432,
+          "reward": 0.7413531042068243,
+          "feasible": 0.7916666666666666,
+          "optimal": 0.29398148148148145,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "9": {
+          "n": 432,
+          "reward": 0.6804317794769593,
+          "feasible": 0.7222222222222222,
+          "optimal": 0.28935185185185186,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "grid": {
+          "n": 864,
+          "reward": 0.8154139288955483,
+          "feasible": 0.8657407407407407,
+          "optimal": 0.41087962962962965,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "long": {
+          "n": 1296,
+          "reward": 0.6433288634045129,
+          "feasible": 0.6936728395061729,
+          "optimal": 0.23070987654320987,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "oneway": {
+          "n": 864,
+          "reward": 0.5628659476956859,
+          "feasible": 0.59375,
+          "optimal": 0.3148148148148148,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "original": {
+          "n": 864,
+          "reward": 0.8102854788706225,
+          "feasible": 0.8576388888888888,
+          "optimal": 0.3923611111111111,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "radial": {
+          "n": 864,
+          "reward": 0.8205082907748136,
+          "feasible": 0.8599537037037037,
+          "optimal": 0.39814814814814814,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "rename": {
+          "n": 864,
+          "reward": 0.8218782350225203,
+          "feasible": 0.8715277777777778,
+          "optimal": 0.3923611111111111,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "short": {
+          "n": 1296,
+          "reward": 0.822529914839519,
+          "feasible": 0.8526234567901234,
+          "optimal": 0.5185185185185185,
+          "valid": 1.0,
+          "strict": 1.0
+        },
+        "tight": {
+          "n": 864,
+          "reward": 0.5666244534729049,
+          "feasible": 0.5902777777777778,
+          "optimal": 0.33912037037037035,
+          "valid": 1.0,
+          "strict": 1.0
+        }
+      },
+      "pair_counts": {
+        "n": 864,
+        "rename_same": 419,
+        "rename_same_feasible": 408,
+        "both_feasible": 493,
+        "both_optimal": 157,
+        "all_optimal": 121,
+        "forced": 576,
+        "repaired": 340
+      },
+      "repair_when_forced": 0.5902777777777778,
+      "excess_time_when_feasible": 0.0632551699862716
+    }
+  },
+  "paired": {
+    "maps": 288,
+    "mean_delta": 0.4377732476726957,
+    "ci95": [
+      0.4019212668288295,
+      0.4741237792229266
+    ],
+    "paired_feasibility": {
+      "both": 777,
+      "gain": 1227,
+      "neither": 474,
+      "loss": 114
+    },
+    "common_feasible": {
+      "n": 777,
+      "before_minutes": 83.98970398970398,
+      "after_minutes": 74.71685971685972
+    }
+  }
+}

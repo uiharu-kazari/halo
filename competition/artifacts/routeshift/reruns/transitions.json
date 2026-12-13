@@ -1,0 +1,308 @@
+{
+  "scope": "Exploratory paired transitions on already recorded test responses. No further selection.",
+  "rows": "Left condition. Late, feasible but longer, optimal.",
+  "columns": "Right condition, same order. Pair by problem and generation seed.",
+  "interval": "Paired map bootstrap. 5000 resamples, seed 2718, report.py paired.",
+  "comparisons": [
+    {
+      "left": "test_scale",
+      "right": "trained",
+      "before": "Scaled SFT",
+      "after": "Tuned",
+      "delta": 0.0438334226725018,
+      "ci95": [
+        0.023495914850109816,
+        0.06418779361414845
+      ],
+      "matrix": [
+        [
+          513,
+          152,
+          76
+        ],
+        [
+          46,
+          685,
+          67
+        ],
+        [
+          37,
+          189,
+          827
+        ]
+      ],
+      "leftScore": 0.6875981694396782,
+      "rightScore": 0.73143159211218
+    },
+    {
+      "left": "base",
+      "right": "test_scale",
+      "before": "Base",
+      "after": "Scaled SFT",
+      "delta": 0.6620006912503548,
+      "ci95": [
+        0.6275538454396586,
+        0.6944689354927815
+      ],
+      "matrix": [
+        [
+          735,
+          773,
+          1009
+        ],
+        [
+          4,
+          25,
+          35
+        ],
+        [
+          2,
+          0,
+          9
+        ]
+      ],
+      "leftScore": 0.025597478189323432,
+      "rightScore": 0.6875981694396782
+    },
+    {
+      "left": "expert",
+      "right": "trained",
+      "before": "Repeat SFT",
+      "after": "Tuned",
+      "delta": 0.011245689624867196,
+      "ci95": [
+        -0.016860563929284717,
+        0.038191510379942416
+      ],
+      "matrix": [
+        [
+          406,
+          172,
+          96
+        ],
+        [
+          91,
+          460,
+          80
+        ],
+        [
+          99,
+          394,
+          794
+        ]
+      ],
+      "leftScore": 0.7201859024873127,
+      "rightScore": 0.73143159211218
+    },
+    {
+      "left": "trained",
+      "right": "ruleTrained",
+      "before": "Tuned",
+      "after": "Tuned + screen",
+      "delta": 0.13375500584780486,
+      "ci95": [
+        0.10890079375330622,
+        0.1585460112224039
+      ],
+      "matrix": [
+        [
+          215,
+          246,
+          135
+        ],
+        [
+          0,
+          1026,
+          0
+        ],
+        [
+          0,
+          0,
+          970
+        ]
+      ],
+      "leftScore": 0.73143159211218,
+      "rightScore": 0.8651865979599848
+    },
+    {
+      "left": "ahead",
+      "right": "trained",
+      "before": "Lookahead",
+      "after": "Tuned",
+      "delta": -0.03305192184031045,
+      "ci95": [
+        -0.07730498809220027,
+        0.01176981415599954
+      ],
+      "matrix": [
+        [
+          220,
+          172,
+          145
+        ],
+        [
+          144,
+          551,
+          286
+        ],
+        [
+          232,
+          303,
+          539
+        ]
+      ],
+      "leftScore": 0.7644835139524905,
+      "rightScore": 0.73143159211218
+    },
+    {
+      "left": "ahead",
+      "right": "ruleTrained",
+      "before": "Lookahead",
+      "after": "Tuned + screen",
+      "delta": 0.10070308400749439,
+      "ci95": [
+        0.06290615935225811,
+        0.13959509788584873
+      ],
+      "matrix": [
+        [
+          130,
+          232,
+          175
+        ],
+        [
+          29,
+          658,
+          294
+        ],
+        [
+          56,
+          382,
+          636
+        ]
+      ],
+      "leftScore": 0.7644835139524905,
+      "rightScore": 0.8651865979599848
+    },
+    {
+      "left": "test_scale-uniform",
+      "right": "test_scale-stale",
+      "before": "Random negatives",
+      "after": "Unmodified pool",
+      "delta": 0.03186513979865899,
+      "ci95": [
+        0.012081325325433455,
+        0.052217763325946825
+      ],
+      "matrix": [
+        [
+          502,
+          124,
+          56
+        ],
+        [
+          49,
+          774,
+          64
+        ],
+        [
+          25,
+          141,
+          857
+        ]
+      ],
+      "leftScore": 0.7072486360514368,
+      "rightScore": 0.7391137758500959
+    },
+    {
+      "left": "trained",
+      "right": "test_scale-stale",
+      "before": "Tuned",
+      "after": "Unmodified pool",
+      "delta": 0.007682183737915902,
+      "ci95": [
+        -0.0016224030440069126,
+        0.017005464249453126
+      ],
+      "matrix": [
+        [
+          535,
+          41,
+          20
+        ],
+        [
+          30,
+          959,
+          37
+        ],
+        [
+          11,
+          39,
+          920
+        ]
+      ],
+      "leftScore": 0.73143159211218,
+      "rightScore": 0.7391137758500959
+    },
+    {
+      "left": "base",
+      "right": "draftBase",
+      "before": "Base",
+      "after": "Base with draft",
+      "delta": 0.2695586632599968,
+      "ci95": [
+        0.2417081575698419,
+        0.2976864507654607
+      ],
+      "matrix": [
+        [
+          1671,
+          694,
+          152
+        ],
+        [
+          29,
+          28,
+          7
+        ],
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "leftScore": 0.025597478189323432,
+      "rightScore": 0.29515614144932023
+    },
+    {
+      "left": "trained",
+      "right": "draftTuned",
+      "before": "Tuned",
+      "after": "Tuned with draft",
+      "delta": 0.001497797009835942,
+      "ci95": [
+        -0.0065677219057055656,
+        0.009891450508263592
+      ],
+      "matrix": [
+        [
+          565,
+          25,
+          6
+        ],
+        [
+          17,
+          983,
+          26
+        ],
+        [
+          6,
+          25,
+          939
+        ]
+      ],
+      "leftScore": 0.73143159211218,
+      "rightScore": 0.7329293891220159
+    }
+  ]
+}

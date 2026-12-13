@@ -1,0 +1,48 @@
+{
+  "coldbase": {
+    "commit": "b9da225f323f6deb8153d9db6b7fc401abca8b73",
+    "elapsed_seconds": 107,
+    "sha256": {
+      "base-42.jsonl": "e4fb1d972624f4e4e7c423bc4d6cb918393c6e976bb7762d53a5b1fe22a58a7b",
+      "base-43.jsonl": "97f1e625452d697311546aa22a656fc3f9be9080675b14d12f1d795a900d5d4d",
+      "base-44.jsonl": "9f1cd13de81235831fe69bf044cb021cd9f999fdde9d1f5343e51a26e6de15e8",
+      "trained-42.jsonl": "cd29d65c9606d5ab7a07cc0dd4efd0d2254d95af6671803fea5ab2f864fe8fc1",
+      "trained-43.jsonl": "57d623c0747feb29e6e525403211c0c433dd3b9c424683cbc56c1de855e26a9f",
+      "trained-44.jsonl": "fc7b519b4153a2837f852040d93b87833b7dedc2a5b38f60b894b9e1179fcb7d"
+    },
+    "same_as_primary": {
+      "base-42.jsonl": true,
+      "base-43.jsonl": true,
+      "base-44.jsonl": true,
+      "trained-42.jsonl": true,
+      "trained-43.jsonl": true,
+      "trained-44.jsonl": true
+    },
+    "base": 0.025597478189323432,
+    "value": 0.73143159211218,
+    "same_text": true
+  },
+  "coldhead": {
+    "commit": "26a5a43f2ec21c153c8e2010e86cf098ee211dda",
+    "elapsed_seconds": 109,
+    "sha256": {
+      "base-42.jsonl": "e4fb1d972624f4e4e7c423bc4d6cb918393c6e976bb7762d53a5b1fe22a58a7b",
+      "base-43.jsonl": "97f1e625452d697311546aa22a656fc3f9be9080675b14d12f1d795a900d5d4d",
+      "base-44.jsonl": "9f1cd13de81235831fe69bf044cb021cd9f999fdde9d1f5343e51a26e6de15e8",
+      "trained-42.jsonl": "cd29d65c9606d5ab7a07cc0dd4efd0d2254d95af6671803fea5ab2f864fe8fc1",
+      "trained-43.jsonl": "57d623c0747feb29e6e525403211c0c433dd3b9c424683cbc56c1de855e26a9f",
+      "trained-44.jsonl": "fc7b519b4153a2837f852040d93b87833b7dedc2a5b38f60b894b9e1179fcb7d"
+    },
+    "same_as_primary": {
+      "base-42.jsonl": true,
+      "base-43.jsonl": true,
+      "base-44.jsonl": true,
+      "trained-42.jsonl": true,
+      "trained-43.jsonl": true,
+      "trained-44.jsonl": true
+    },
+    "base": 0.025597478189323432,
+    "value": 0.73143159211218,
+    "same_text": true
+  }
+}

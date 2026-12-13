@@ -1,0 +1,208 @@
+{
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.1",
+  "totals": {
+    "h200": {
+      "started": 36,
+      "seconds": 41880.7
+    },
+    "cpu-upgrade": {
+      "started": 1,
+      "seconds": 2682.08
+    }
+  },
+  "jobs": {
+    "draft": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 1137.13
+    },
+    "coldhead": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 121.92
+    },
+    "coldbase": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 120.96
+    },
+    "hubtest": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 2407.89
+    },
+    "confirm": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 511.85
+    },
+    "checks": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 535.58
+    },
+    "holdout": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 197.28
+    },
+    "combine": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 103.38
+    },
+    "audit12": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 364.02
+    },
+    "postdistinct": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 994.67
+    },
+    "postrepeat": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 944.04
+    },
+    "audit35": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 1079.84
+    },
+    "qa3": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 347.69
+    },
+    "qa2": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 177.24
+    },
+    "tokenprobe2": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 217.3
+    },
+    "tokenprobe": {
+      "gpu": "h200",
+      "status": "ERROR",
+      "seconds": 52.24
+    },
+    "cross": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 2832.76
+    },
+    "qa1": {
+      "gpu": "cpu-upgrade",
+      "status": "ERROR",
+      "seconds": 2682.08
+    },
+    "errors-retry": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 2690.86
+    },
+    "errors": {
+      "gpu": "h200",
+      "status": "ERROR"
+    },
+    "recheck": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 1880.68
+    },
+    "dpo1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 694.57
+    },
+    "distinct": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 7471.1
+    },
+    "repeat": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 7320.16
+    },
+    "refresh": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 1223.47
+    },
+    "misalign2": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 214.9
+    },
+    "misalign": {
+      "gpu": "h200",
+      "status": "ERROR"
+    },
+    "guard": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 179.21
+    },
+    "scale": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 2093.66
+    },
+    "shape": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 1003.54
+    },
+    "replica": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 1768.41
+    },
+    "expand1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 939.58
+    },
+    "rejection1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 490.46
+    },
+    "grpo1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 532.95
+    },
+    "oracle1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 477.44
+    },
+    "control1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 151.12
+    },
+    "samples": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 270.51
+    },
+    "pilot1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 77.82
+    },
+    "expert1": {
+      "gpu": "h200",
+      "status": "COMPLETED",
+      "seconds": 254.47
+    }
+  }
+}

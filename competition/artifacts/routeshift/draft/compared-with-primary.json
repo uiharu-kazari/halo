@@ -1,0 +1,40 @@
+{
+  "base": {
+    "maps": 288,
+    "mean_delta": 0.2695586632599968,
+    "ci95": [
+      0.2417081575698419,
+      0.2976864507654607
+    ],
+    "paired_feasibility": {
+      "gain": 846,
+      "both": 45,
+      "neither": 1671,
+      "loss": 30
+    },
+    "common_feasible": {
+      "n": 45,
+      "before_minutes": 72.53333333333333,
+      "after_minutes": 73.35555555555555
+    }
+  },
+  "trained": {
+    "maps": 288,
+    "mean_delta": 0.001497797009835942,
+    "ci95": [
+      -0.0065677219057055656,
+      0.009891450508263592
+    ],
+    "paired_feasibility": {
+      "both": 1973,
+      "loss": 23,
+      "neither": 565,
+      "gain": 31
+    },
+    "common_feasible": {
+      "n": 1973,
+      "before_minutes": 80.863659401926,
+      "after_minutes": 80.9224531170806
+    }
+  }
+}

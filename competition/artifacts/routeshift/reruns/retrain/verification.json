@@ -1,0 +1,50 @@
+{
+  "commit": "26a5a43f2ec21c153c8e2010e86cf098ee211dda",
+  "seconds": 2300,
+  "controls": "Reproducibility check on development only. No reselection.",
+  "stages": {
+    "scale": {
+      "steps": 4608,
+      "logged": 461,
+      "config_sha256": "8cf06f5231570737a3113d84de45c7e5ca26c5b3b03c0efe8813367ea9a8ad2c",
+      "input_sha256": "3ba5f545c9e746614102a3cbd059f886f5f9e82dc6140ee81cd36d51b10d4a93",
+      "schedule_matches": true,
+      "tensors": 504,
+      "identical_tensor_payloads": 0,
+      "identical_loss_values": 1,
+      "max_loss_gap": 0.06286048889160156,
+      "first_loss_gap": 10,
+      "sha256": "c97f60cb3cd184122aebe3dfbc2a720e58dcd5d214e2eeb0b7e4dfb25f536ba2",
+      "original": "5c8cc9e3eba46c279a8eda288ba22be834085aad70154a3b46cdd6cc72917363",
+      "matches": false
+    },
+    "scale-collapse": {
+      "steps": 1024,
+      "logged": 103,
+      "config_sha256": "723694048148fc67faf38cd6d75bc81d05ac1a68ebb3e8d5863dee852ce7f20a",
+      "input_sha256": "c169ae455649951863851cccfbc6f86155e18b292637f79f6b9f39dd74d7ae9a",
+      "schedule_matches": true,
+      "tensors": 504,
+      "identical_tensor_payloads": 0,
+      "identical_loss_values": 0,
+      "max_loss_gap": 0.032261204719543454,
+      "first_loss_gap": 1,
+      "sha256": "21841d4a27c6369dbe03f74a7d15ad7202c2e84df95631eb0acfd037899f79a8",
+      "original": "a1bf39728fd25598836c4ba0bcb89a8248c34d94c08d0ed34ddcdba2dee7fb64",
+      "matches": false
+    }
+  },
+  "base_files_matching_prior_replays": 3,
+  "base": 0.029420984869604077,
+  "retrain": 0.7586603580044072,
+  "original": 0.7854183742599575,
+  "responses": {
+    "n": 1296,
+    "equal": 918,
+    "equal_by_seed": [
+      302,
+      306,
+      310
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+base {'n': 2592, 'reward': 0.025597478189323432, 'feasible': 0.028935185185185185, 'optimal': 0.004243827160493827, 'valid': 1.0, 'strict': 1.0}
+trained {'n': 2592, 'reward': 0.73143159211218, 'feasible': 0.7700617283950617, 'optimal': 0.3742283950617284, 'valid': 1.0, 'strict': 1.0}
+nearest {'n': 864, 'reward': 0.33463297985942025, 'feasible': 0.34375, 'optimal': 0.19444444444444445, 'valid': 1.0, 'strict': 1.0}
+earliest {'n': 864, 'reward': 0.5457538253886322, 'feasible': 0.65625, 'optimal': 0.08333333333333333, 'valid': 1.0, 'strict': 1.0}
+lookahead {'n': 864, 'reward': 0.7644835139524905, 'feasible': 0.7928240740740741, 'optimal': 0.41435185185185186, 'valid': 1.0, 'strict': 1.0}
+{"paired": {"trained": {"maps": 288, "mean_delta": 0.7058341139228566, "ci95": [0.6734649721368902, 0.7375961366234598], "paired_feasibility": {"gain": 1923, "both": 73, "neither": 594, "loss": 2}, "common_feasible": {"n": 73, "before_minutes": 72.3013698630137, "after_minutes": 66.01369863013699}}}, "retention": {}, "options": {}}

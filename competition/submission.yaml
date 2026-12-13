@@ -1,166 +1,1172 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
-
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
 track: "ft-hf"
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
 partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "RouteShift"
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Can post-training teach a model to replan when one delivery deadline changes?"
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
+title: 'RouteShift: can a language model replan when one deadline changes?'
+description: We compared supervised scaling, preference learning and offline GRPO on synthetic delivery problems with exact solutions. The best development score came from 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. We tested Qwen3-4B on new maps, changed deadlines, renamed stops and a separate street generator.
 base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
-# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
-
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
+  command: bash -c 'hf download Iona401/RouteShift --repo-type dataset --revision c8efc4d71a94fee734c36305a8a97dba1950c05b --include "test.jsonl" --include "reproduce/*.py" --local-dir /tmp/rs-data && hf download Iona401/RouteShift-Qwen3-4B --revision ac04344bac8baf1b63ad1751dbfcef6876369274 --include "adapters/*" --local-dir /tmp/rs-weights && python /tmp/rs-data/reproduce/evaluate.py /tmp/rs-data/test.jsonl /tmp/rs-out --also-base --adapter /tmp/rs-weights/adapters/stage1 /tmp/rs-weights/adapters/stage2 --permutation && python /tmp/rs-data/reproduce/report.py /tmp/rs-data/test.jsonl /tmp/rs-out'
+  config: competition/routeshift/collapse.yaml
+  gpus: 1
+  hardware: H200
+  minutes: 2
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
-
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
+  metric: Mean verified tour reward
+  unit: fraction
+  baseline: 0.025597478189323432
+  value: 0.73143159211218
+  repeats: 3
+  seed: 42
+  conditions: Training seed 42. Same-job base and tuned comparison, one H200 per job, Halo 1.3.1, BF16, SDPA, 288 unseen maps with 5-10 stops, three related problems per map (original, relabeled, one tighter deadline). 864 problems per draw. Generation seeds 42, 43, 44, one sample each, batch 96, temperature 0.25, top_p 0.98, top_k disabled. No examples. Same unused-letter grammar on each side with no deadline or feasibility access. One late delivery earns zero, otherwise reward is optimal time divided by actual time including the return leg. Primary estimate averages all 2,592 replies per policy. Secondary screens and free-form checks are separate.
+  points:
+  - label: Primary / all / reward
+    baseline: 0.025597478189323432
+    value: 0.73143159211218
+  - label: Primary / all / feasible
+    baseline: 0.028935185185185185
+    value: 0.7700617283950617
+  - label: Primary / all / optimal
+    baseline: 0.004243827160493827
+    value: 0.3742283950617284
+  - label: Primary / all / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Primary / all / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Primary / draw 42 / reward
+    baseline: 0.029962276864889305
+    value: 0.7303165978523183
+  - label: Primary / draw 42 / feasible
+    baseline: 0.03356481481481482
+    value: 0.7696759259259259
+  - label: Primary / draw 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.3726851851851852
+  - label: Primary / draw 43 / reward
+    baseline: 0.023167454273390217
+    value: 0.7320961677286209
+  - label: Primary / draw 43 / feasible
+    baseline: 0.02662037037037037
+    value: 0.7696759259259259
+  - label: Primary / draw 43 / optimal
+    baseline: 0.0023148148148148147
+    value: 0.3784722222222222
+  - label: Primary / draw 44 / reward
+    baseline: 0.02366270342969077
+    value: 0.7318820107556007
+  - label: Primary / draw 44 / feasible
+    baseline: 0.02662037037037037
+    value: 0.7708333333333334
+  - label: Primary / draw 44 / optimal
+    baseline: 0.003472222222222222
+    value: 0.3715277777777778
+  - label: Primary / 10 / reward
+    baseline: 0.0020009416195856874
+    value: 0.4931896797879084
+  - label: Primary / 10 / feasible
+    baseline: 0.0023148148148148147
+    value: 0.5462962962962963
+  - label: Primary / 10 / optimal
+    baseline: 0.0
+    value: 0.1087962962962963
+  - label: Primary / 5 / reward
+    baseline: 0.07776076687397813
+    value: 0.898598582456794
+  - label: Primary / 5 / feasible
+    baseline: 0.08564814814814815
+    value: 0.9189814814814815
+  - label: Primary / 5 / optimal
+    baseline: 0.018518518518518517
+    value: 0.6412037037037037
+  - label: Primary / 6 / reward
+    baseline: 0.050257885045286596
+    value: 0.8276718436543103
+  - label: Primary / 6 / feasible
+    baseline: 0.05787037037037037
+    value: 0.8680555555555556
+  - label: Primary / 6 / optimal
+    baseline: 0.004629629629629629
+    value: 0.46296296296296297
+  - label: Primary / 7 / reward
+    baseline: 0.010717500734861845
+    value: 0.7428749378931765
+  - label: Primary / 7 / feasible
+    baseline: 0.011574074074074073
+    value: 0.7731481481481481
+  - label: Primary / 7 / optimal
+    baseline: 0.0023148148148148147
+    value: 0.4375
+  - label: Primary / 8 / reward
+    baseline: 0.012847774862228338
+    value: 0.7498496832251612
+  - label: Primary / 8 / feasible
+    baseline: 0.016203703703703703
+    value: 0.7986111111111112
+  - label: Primary / 8 / optimal
+    baseline: 0.0
+    value: 0.2986111111111111
+  - label: Primary / 9 / reward
+    baseline: 0.0
+    value: 0.6764048256557293
+  - label: Primary / 9 / feasible
+    baseline: 0.0
+    value: 0.7152777777777778
+  - label: Primary / 9 / optimal
+    baseline: 0.0
+    value: 0.2962962962962963
+  - label: Primary / grid / reward
+    baseline: 0.030997571941711644
+    value: 0.8174535988643318
+  - label: Primary / grid / feasible
+    baseline: 0.034722222222222224
+    value: 0.8657407407407407
+  - label: Primary / grid / optimal
+    baseline: 0.005787037037037037
+    value: 0.4027777777777778
+  - label: Primary / long / reward
+    baseline: 0.0049495721606046756
+    value: 0.6398147295562664
+  - label: Primary / long / feasible
+    baseline: 0.006172839506172839
+    value: 0.6867283950617284
+  - label: Primary / long / optimal
+    baseline: 0.0
+    value: 0.2345679012345679
+  - label: Primary / oneway / reward
+    baseline: 0.008430385315873493
+    value: 0.5707279758874054
+  - label: Primary / oneway / feasible
+    baseline: 0.009259259259259259
+    value: 0.6018518518518519
+  - label: Primary / oneway / optimal
+    baseline: 0.0011574074074074073
+    value: 0.3148148148148148
+  - label: Primary / original / reward
+    baseline: 0.033492278054742
+    value: 0.7989500525743458
+  - label: Primary / original / feasible
+    baseline: 0.03819444444444445
+    value: 0.84375
+  - label: Primary / original / optimal
+    baseline: 0.005787037037037037
+    value: 0.3900462962962963
+  - label: Primary / radial / reward
+    baseline: 0.03736447731038516
+    value: 0.8061132015848026
+  - label: Primary / radial / feasible
+    baseline: 0.04282407407407408
+    value: 0.8425925925925926
+  - label: Primary / radial / optimal
+    baseline: 0.005787037037037037
+    value: 0.4050925925925926
+  - label: Primary / rename / reward
+    baseline: 0.035690138853097714
+    value: 0.8246256817609812
+  - label: Primary / rename / feasible
+    baseline: 0.04050925925925926
+    value: 0.8726851851851852
+  - label: Primary / rename / optimal
+    baseline: 0.003472222222222222
+    value: 0.3958333333333333
+  - label: Primary / short / reward
+    baseline: 0.04624538421804219
+    value: 0.8230484546680936
+  - label: Primary / short / feasible
+    baseline: 0.05169753086419753
+    value: 0.8533950617283951
+  - label: Primary / short / optimal
+    baseline: 0.008487654320987654
+    value: 0.5138888888888888
+  - label: Primary / tight / reward
+    baseline: 0.00761001766013058
+    value: 0.5707190420012129
+  - label: Primary / tight / feasible
+    baseline: 0.008101851851851851
+    value: 0.59375
+  - label: Primary / tight / optimal
+    baseline: 0.003472222222222222
+    value: 0.3368055555555556
+  - label: Primary paired count / rename_same
+    baseline: 1
+    value: 423
+  - label: Primary paired count / rename_same_feasible
+    baseline: 1
+    value: 410
+  - label: Primary paired count / both_feasible
+    baseline: 3
+    value: 487
+  - label: Primary paired count / both_optimal
+    baseline: 0
+    value: 154
+  - label: Primary paired count / all_optimal
+    baseline: 0
+    value: 121
+  - label: Primary paired count / forced
+    baseline: 20
+    value: 568
+  - label: Primary paired count / repaired
+    baseline: 0
+    value: 343
+  - label: Primary / repair_when_forced
+    baseline: 0.0
+    value: 0.6038732394366197
+  - label: Primary / excess_time_when_feasible
+    baseline: 0.1455983592654958
+    value: 0.06071698348228872
+  - label: Test / rule nearest vs tuned / reward
+    baseline: 0.33463297985942025
+    value: 0.73143159211218
+  - label: Test / rule nearest vs tuned / feasible
+    baseline: 0.34375
+    value: 0.7700617283950617
+  - label: Test / rule nearest vs tuned / optimal
+    baseline: 0.19444444444444445
+    value: 0.3742283950617284
+  - label: Test / rule earliest vs tuned / reward
+    baseline: 0.5457538253886322
+    value: 0.73143159211218
+  - label: Test / rule earliest vs tuned / feasible
+    baseline: 0.65625
+    value: 0.7700617283950617
+  - label: Test / rule earliest vs tuned / optimal
+    baseline: 0.08333333333333333
+    value: 0.3742283950617284
+  - label: Test / rule lookahead vs tuned / reward
+    baseline: 0.7644835139524905
+    value: 0.73143159211218
+  - label: Test / rule lookahead vs tuned / feasible
+    baseline: 0.7928240740740741
+    value: 0.7700617283950617
+  - label: Test / rule lookahead vs tuned / optimal
+    baseline: 0.41435185185185186
+    value: 0.3742283950617284
+  - label: Test control / plain / reward
+    baseline: 0.025597478189323432
+    value: 0.73143159211218
+  - label: Test control / plain / feasible
+    baseline: 0.028935185185185185
+    value: 0.7700617283950617
+  - label: Test control / plain / optimal
+    baseline: 0.004243827160493827
+    value: 0.3742283950617284
+  - label: Test control / plain / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / plain / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / two_shot / reward
+    baseline: 0.07696005430733932
+    value: 0.2902766826264103
+  - label: Test control / two_shot / feasible
+    baseline: 0.08641975308641975
+    value: 0.3128858024691358
+  - label: Test control / two_shot / optimal
+    baseline: 0.023919753086419752
+    value: 0.10455246913580248
+  - label: Test control / two_shot / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / two_shot / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / hybrid / reward
+    baseline: 0.5514024838359259
+    value: 0.8651865979599848
+  - label: Test control / hybrid / feasible
+    baseline: 0.6261574074074074
+    value: 0.9170524691358025
+  - label: Test control / hybrid / optimal
+    baseline: 0.1396604938271605
+    value: 0.4263117283950617
+  - label: Test control / hybrid / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / hybrid / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / free / reward
+    baseline: 0.0
+    value: 0.7310532089212968
+  - label: Test control / free / feasible
+    baseline: 0.0
+    value: 0.7696759259259259
+  - label: Test control / free / optimal
+    baseline: 0.0
+    value: 0.3742283950617284
+  - label: Test control / free / valid
+    baseline: 0.0
+    value: 0.9949845679012346
+  - label: Test control / free / strict
+    baseline: 0.0
+    value: 0.9949845679012346
+  - label: Test control / misaligned_costs / reward
+    baseline: 0.017609150462891243
+    value: 0.2476616966032484
+  - label: Test control / misaligned_costs / feasible
+    baseline: 0.020061728395061727
+    value: 0.2862654320987654
+  - label: Test control / misaligned_costs / optimal
+    baseline: 0.0030864197530864196
+    value: 0.0470679012345679
+  - label: Test control / misaligned_costs / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / misaligned_costs / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / misaligned_deadlines / reward
+    baseline: 0.008374004828187965
+    value: 0.01645814880042445
+  - label: Test control / misaligned_deadlines / feasible
+    baseline: 0.009645061728395061
+    value: 0.016975308641975308
+  - label: Test control / misaligned_deadlines / optimal
+    baseline: 0.0023148148148148147
+    value: 0.011188271604938271
+  - label: Test control / misaligned_deadlines / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Test control / misaligned_deadlines / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Test / base vs repeat / reward
+    baseline: 0.025597478189323432
+    value: 0.7201859024873127
+  - label: Test / base vs repeat / feasible
+    baseline: 0.028935185185185185
+    value: 0.7399691358024691
+  - label: Test / base vs repeat / optimal
+    baseline: 0.004243827160493827
+    value: 0.4965277777777778
+  - label: Test / base vs scale / reward
+    baseline: 0.025597478189323432
+    value: 0.6875981694396782
+  - label: Test / base vs scale / feasible
+    baseline: 0.028935185185185185
+    value: 0.7141203703703703
+  - label: Test / base vs scale / optimal
+    baseline: 0.004243827160493827
+    value: 0.40625
+  - label: Test / base vs scale-collapse / reward
+    baseline: 0.025597478189323432
+    value: 0.73143159211218
+  - label: Test / base vs scale-collapse / feasible
+    baseline: 0.028935185185185185
+    value: 0.7700617283950617
+  - label: Test / base vs scale-collapse / optimal
+    baseline: 0.004243827160493827
+    value: 0.3742283950617284
+  - label: Test / base vs scale-refreshed / reward
+    baseline: 0.025597478189323432
+    value: 0.729382208705479
+  - label: Test / base vs scale-refreshed / feasible
+    baseline: 0.028935185185185185
+    value: 0.7581018518518519
+  - label: Test / base vs scale-refreshed / optimal
+    baseline: 0.004243827160493827
+    value: 0.42399691358024694
+  - label: Test / base vs scale-stale / reward
+    baseline: 0.025597478189323432
+    value: 0.7391137758500959
+  - label: Test / base vs scale-stale / feasible
+    baseline: 0.028935185185185185
+    value: 0.7777777777777778
+  - label: Test / base vs scale-stale / optimal
+    baseline: 0.004243827160493827
+    value: 0.376929012345679
+  - label: Test / base vs scale-uniform / reward
+    baseline: 0.025597478189323432
+    value: 0.7072486360514368
+  - label: Test / base vs scale-uniform / feasible
+    baseline: 0.028935185185185185
+    value: 0.7368827160493827
+  - label: Test / base vs scale-uniform / optimal
+    baseline: 0.004243827160493827
+    value: 0.39467592592592593
+  - label: Street / base vs tuned / reward
+    baseline: 0.052395633336562636
+    value: 0.6695226507337829
+  - label: Street / base vs tuned / feasible
+    baseline: 0.06597222222222222
+    value: 0.75
+  - label: Street / base vs tuned / optimal
+    baseline: 0.003472222222222222
+    value: 0.2013888888888889
+  - label: Street / nearest vs tuned / reward
+    baseline: 0.19274191624496329
+    value: 0.6695226507337829
+  - label: Street / nearest vs tuned / feasible
+    baseline: 0.203125
+    value: 0.75
+  - label: Street / nearest vs tuned / optimal
+    baseline: 0.1015625
+    value: 0.2013888888888889
+  - label: Street / earliest vs tuned / reward
+    baseline: 0.4332561763000973
+    value: 0.6695226507337829
+  - label: Street / earliest vs tuned / feasible
+    baseline: 0.625
+    value: 0.75
+  - label: Street / earliest vs tuned / optimal
+    baseline: 0.0234375
+    value: 0.2013888888888889
+  - label: Street / lookahead vs tuned / reward
+    baseline: 0.7050061176501514
+    value: 0.6695226507337829
+  - label: Street / lookahead vs tuned / feasible
+    baseline: 0.7708333333333334
+    value: 0.75
+  - label: Street / lookahead vs tuned / optimal
+    baseline: 0.24739583333333334
+    value: 0.2013888888888889
+  - label: Street / mean reward / draw 42
+    baseline: 0.046723610859650704
+    value: 0.6662553169622081
+  - label: Street / mean reward / draw 43
+    baseline: 0.05696715300493505
+    value: 0.6633835266657302
+  - label: Street / mean reward / draw 44
+    baseline: 0.053496136145102145
+    value: 0.6789291085734107
+  - label: MMLU-Pro / 1024 option-logit accuracy
+    baseline: 0.3935546875
+    value: 0.4169921875
+  - label: Dev control / pilot / reward
+    baseline: 0.0
+    value: 0.5597573370129245
+  - label: Dev control / pilot / feasible
+    baseline: 0.0
+    value: 0.5879629629629629
+  - label: Dev control / pilot / optimal
+    baseline: 0.0
+    value: 0.2800925925925926
+  - label: Dev control / pilot / valid
+    baseline: 0.0
+    value: 0.9837962962962963
+  - label: Dev control / pilot / strict
+    baseline: 0.0
+    value: 0.9837962962962963
+  - label: Dev control / expert-free / reward
+    baseline: 0.0
+    value: 0.5755803925417861
+  - label: Dev control / expert-free / feasible
+    baseline: 0.0
+    value: 0.6033950617283951
+  - label: Dev control / expert-free / optimal
+    baseline: 0.0
+    value: 0.2908950617283951
+  - label: Dev control / expert-free / valid
+    baseline: 0.0
+    value: 0.9853395061728395
+  - label: Dev control / expert-free / strict
+    baseline: 0.0
+    value: 0.9853395061728395
+  - label: Dev control / expert-plain / reward
+    baseline: 0.029420984869604077
+    value: 0.5809683543713082
+  - label: Dev control / expert-plain / feasible
+    baseline: 0.033950617283950615
+    value: 0.6103395061728395
+  - label: Dev control / expert-plain / optimal
+    baseline: 0.006172839506172839
+    value: 0.2908950617283951
+  - label: Dev control / expert-plain / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / expert-plain / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / expert-demos / reward
+    baseline: 0.08966783423817033
+    value: 0.5238213431492698
+  - label: Dev control / expert-demos / feasible
+    baseline: 0.10030864197530864
+    value: 0.5686728395061729
+  - label: Dev control / expert-demos / optimal
+    baseline: 0.020833333333333332
+    value: 0.19830246913580246
+  - label: Dev control / expert-demos / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / expert-demos / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-demos / reward
+    baseline: 0.08966783423817033
+    value: 0.5477764521866925
+  - label: Dev control / grpo-demos / feasible
+    baseline: 0.10030864197530864
+    value: 0.6072530864197531
+  - label: Dev control / grpo-demos / optimal
+    baseline: 0.020833333333333332
+    value: 0.1736111111111111
+  - label: Dev control / grpo-demos / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-demos / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-screen / reward
+    baseline: 0.535159247734568
+    value: 0.8250517716797208
+  - label: Dev control / grpo-screen / feasible
+    baseline: 0.6064814814814815
+    value: 0.8912037037037037
+  - label: Dev control / grpo-screen / optimal
+    baseline: 0.13580246913580246
+    value: 0.3055555555555556
+  - label: Dev control / grpo-screen / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-screen / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-free / reward
+    baseline: 0.0
+    value: 0.655501160817618
+  - label: Dev control / grpo-free / feasible
+    baseline: 0.0
+    value: 0.7044753086419753
+  - label: Dev control / grpo-free / optimal
+    baseline: 0.0
+    value: 0.24691358024691357
+  - label: Dev control / grpo-free / valid
+    baseline: 0.0
+    value: 0.9907407407407407
+  - label: Dev control / grpo-free / strict
+    baseline: 0.0
+    value: 0.9907407407407407
+  - label: Dev control / grpo-plain / reward
+    baseline: 0.029420984869604077
+    value: 0.6595218620491985
+  - label: Dev control / grpo-plain / feasible
+    baseline: 0.033950617283950615
+    value: 0.7091049382716049
+  - label: Dev control / grpo-plain / optimal
+    baseline: 0.006172839506172839
+    value: 0.24691358024691357
+  - label: Dev control / grpo-plain / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-plain / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-misaligned_costs / reward
+    baseline: 0.013695564934081495
+    value: 0.172329086901243
+  - label: Dev control / grpo-misaligned_costs / feasible
+    baseline: 0.014660493827160493
+    value: 0.19830246913580246
+  - label: Dev control / grpo-misaligned_costs / optimal
+    baseline: 0.0038580246913580245
+    value: 0.030864197530864196
+  - label: Dev control / grpo-misaligned_costs / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-misaligned_costs / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-misaligned_deadlines / reward
+    baseline: 0.009220711729008471
+    value: 0.020190447194848225
+  - label: Dev control / grpo-misaligned_deadlines / feasible
+    baseline: 0.010030864197530864
+    value: 0.022376543209876542
+  - label: Dev control / grpo-misaligned_deadlines / optimal
+    baseline: 0.0030864197530864196
+    value: 0.004629629629629629
+  - label: Dev control / grpo-misaligned_deadlines / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev control / grpo-misaligned_deadlines / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Dev / base vs expert / reward
+    baseline: 0.029420984869604077
+    value: 0.5809683543713082
+  - label: Dev / base vs expert / feasible
+    baseline: 0.033950617283950615
+    value: 0.6103395061728395
+  - label: Dev / base vs expert / optimal
+    baseline: 0.006172839506172839
+    value: 0.2908950617283951
+  - label: Dev / base vs scale / reward
+    baseline: 0.029420984869604077
+    value: 0.7076546801718157
+  - label: Dev / base vs scale / feasible
+    baseline: 0.033950617283950615
+    value: 0.7345679012345679
+  - label: Dev / base vs scale / optimal
+    baseline: 0.006172839506172839
+    value: 0.4236111111111111
+  - label: Dev / base vs scale.1152 / reward
+    baseline: 0.029420984869604077
+    value: 0.6046319198828566
+  - label: Dev / base vs scale.1152 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6311728395061729
+  - label: Dev / base vs scale.1152 / optimal
+    baseline: 0.006172839506172839
+    value: 0.3248456790123457
+  - label: Dev / base vs scale.2304 / reward
+    baseline: 0.029420984869604077
+    value: 0.6394732479064227
+  - label: Dev / base vs scale.2304 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6628086419753086
+  - label: Dev / base vs scale.2304 / optimal
+    baseline: 0.006172839506172839
+    value: 0.36651234567901236
+  - label: Dev / base vs scale.3456 / reward
+    baseline: 0.029420984869604077
+    value: 0.7001247772102185
+  - label: Dev / base vs scale.3456 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7291666666666666
+  - label: Dev / base vs scale.3456 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4050925925925926
+  - label: Dev / base vs repeat / reward
+    baseline: 0.029420984869604077
+    value: 0.7131521455885178
+  - label: Dev / base vs repeat / feasible
+    baseline: 0.033950617283950615
+    value: 0.7314814814814815
+  - label: Dev / base vs repeat / optimal
+    baseline: 0.006172839506172839
+    value: 0.5023148148148148
+  - label: Dev / base vs repeat.4608 / reward
+    baseline: 0.029420984869604077
+    value: 0.6268140585888817
+  - label: Dev / base vs repeat.4608 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6458333333333334
+  - label: Dev / base vs repeat.4608 / optimal
+    baseline: 0.006172839506172839
+    value: 0.39274691358024694
+  - label: Dev / base vs repeat.9216 / reward
+    baseline: 0.029420984869604077
+    value: 0.7114825830322492
+  - label: Dev / base vs repeat.9216 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7283950617283951
+  - label: Dev / base vs repeat.9216 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4837962962962963
+  - label: Dev / base vs repeat.13824 / reward
+    baseline: 0.029420984869604077
+    value: 0.6970944349121819
+  - label: Dev / base vs repeat.13824 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7129629629629629
+  - label: Dev / base vs repeat.13824 / optimal
+    baseline: 0.006172839506172839
+    value: 0.5023148148148148
+  - label: Dev / base vs distinct / reward
+    baseline: 0.029420984869604077
+    value: 0.6981793277127089
+  - label: Dev / base vs distinct / feasible
+    baseline: 0.033950617283950615
+    value: 0.7145061728395061
+  - label: Dev / base vs distinct / optimal
+    baseline: 0.006172839506172839
+    value: 0.5123456790123457
+  - label: Dev / base vs distinct.4608 / reward
+    baseline: 0.029420984869604077
+    value: 0.6648443335095056
+  - label: Dev / base vs distinct.4608 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6921296296296297
+  - label: Dev / base vs distinct.4608 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4020061728395062
+  - label: Dev / base vs distinct.9216 / reward
+    baseline: 0.029420984869604077
+    value: 0.6535577666516386
+  - label: Dev / base vs distinct.9216 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6697530864197531
+  - label: Dev / base vs distinct.9216 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4583333333333333
+  - label: Dev / base vs distinct.13824 / reward
+    baseline: 0.029420984869604077
+    value: 0.6579388340882927
+  - label: Dev / base vs distinct.13824 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6705246913580247
+  - label: Dev / base vs distinct.13824 / optimal
+    baseline: 0.006172839506172839
+    value: 0.49691358024691357
+  - label: Dev / base vs grpo / reward
+    baseline: 0.029420984869604077
+    value: 0.6595218620491985
+  - label: Dev / base vs grpo / feasible
+    baseline: 0.033950617283950615
+    value: 0.7091049382716049
+  - label: Dev / base vs grpo / optimal
+    baseline: 0.006172839506172839
+    value: 0.24691358024691357
+  - label: Dev / base vs grpo.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.6501249949136125
+  - label: Dev / base vs grpo.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6944444444444444
+  - label: Dev / base vs grpo.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.26697530864197533
+  - label: Dev / base vs grpo.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.6625518362968602
+  - label: Dev / base vs grpo.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7083333333333334
+  - label: Dev / base vs grpo.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.2638888888888889
+  - label: Dev / base vs rejection / reward
+    baseline: 0.029420984869604077
+    value: 0.5895402620653959
+  - label: Dev / base vs rejection / feasible
+    baseline: 0.033950617283950615
+    value: 0.6195987654320988
+  - label: Dev / base vs rejection / optimal
+    baseline: 0.006172839506172839
+    value: 0.2839506172839506
+  - label: Dev / base vs rejection.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.583136783829656
+  - label: Dev / base vs rejection.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6126543209876543
+  - label: Dev / base vs rejection.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.28780864197530864
+  - label: Dev / base vs rejection.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.5729529882968303
+  - label: Dev / base vs rejection.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6033950617283951
+  - label: Dev / base vs rejection.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.2824074074074074
+  - label: Dev / base vs dpo / reward
+    baseline: 0.029420984869604077
+    value: 0.6279274823082118
+  - label: Dev / base vs dpo / feasible
+    baseline: 0.033950617283950615
+    value: 0.6674382716049383
+  - label: Dev / base vs dpo / optimal
+    baseline: 0.006172839506172839
+    value: 0.2854938271604938
+  - label: Dev / base vs oracle / reward
+    baseline: 0.029420984869604077
+    value: 0.5651170888280342
+  - label: Dev / base vs oracle / feasible
+    baseline: 0.033950617283950615
+    value: 0.5895061728395061
+  - label: Dev / base vs oracle / optimal
+    baseline: 0.006172839506172839
+    value: 0.2854938271604938
+  - label: Dev / base vs augmented / reward
+    baseline: 0.029420984869604077
+    value: 0.5770626395962625
+  - label: Dev / base vs augmented / feasible
+    baseline: 0.033950617283950615
+    value: 0.6003086419753086
+  - label: Dev / base vs augmented / optimal
+    baseline: 0.006172839506172839
+    value: 0.3125
+  - label: Dev / base vs fresh / reward
+    baseline: 0.029420984869604077
+    value: 0.5929769230671206
+  - label: Dev / base vs fresh / feasible
+    baseline: 0.033950617283950615
+    value: 0.6203703703703703
+  - label: Dev / base vs fresh / optimal
+    baseline: 0.006172839506172839
+    value: 0.30632716049382713
+  - label: Dev / base vs power / reward
+    baseline: 0.029420984869604077
+    value: 0.6055705759109896
+  - label: Dev / base vs power / feasible
+    baseline: 0.033950617283950615
+    value: 0.6427469135802469
+  - label: Dev / base vs power / optimal
+    baseline: 0.006172839506172839
+    value: 0.2716049382716049
+  - label: Dev / base vs bonus / reward
+    baseline: 0.029420984869604077
+    value: 0.614782071455473
+  - label: Dev / base vs bonus / feasible
+    baseline: 0.033950617283950615
+    value: 0.6512345679012346
+  - label: Dev / base vs bonus / optimal
+    baseline: 0.006172839506172839
+    value: 0.2854938271604938
+  - label: Dev / base vs expert-stale / reward
+    baseline: 0.029420984869604077
+    value: 0.628216851862603
+  - label: Dev / base vs expert-stale / feasible
+    baseline: 0.033950617283950615
+    value: 0.6759259259259259
+  - label: Dev / base vs expert-stale / optimal
+    baseline: 0.006172839506172839
+    value: 0.24228395061728394
+  - label: Dev / base vs expert-stale.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.63475009877136
+  - label: Dev / base vs expert-stale.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6851851851851852
+  - label: Dev / base vs expert-stale.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.23996913580246915
+  - label: Dev / base vs expert-stale.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.6582413706434695
+  - label: Dev / base vs expert-stale.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7091049382716049
+  - label: Dev / base vs expert-stale.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.24459876543209877
+  - label: Dev / base vs expert-refreshed / reward
+    baseline: 0.029420984869604077
+    value: 0.6271276978043961
+  - label: Dev / base vs expert-refreshed / feasible
+    baseline: 0.033950617283950615
+    value: 0.6658950617283951
+  - label: Dev / base vs expert-refreshed / optimal
+    baseline: 0.006172839506172839
+    value: 0.2662037037037037
+  - label: Dev / base vs expert-refreshed.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.6158298801375414
+  - label: Dev / base vs expert-refreshed.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6535493827160493
+  - label: Dev / base vs expert-refreshed.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.25462962962962965
+  - label: Dev / base vs expert-refreshed.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.610392732536367
+  - label: Dev / base vs expert-refreshed.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.6450617283950617
+  - label: Dev / base vs expert-refreshed.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.26774691358024694
+  - label: Dev / base vs scale-stale / reward
+    baseline: 0.029420984869604077
+    value: 0.7834018852225233
+  - label: Dev / base vs scale-stale / feasible
+    baseline: 0.033950617283950615
+    value: 0.8217592592592593
+  - label: Dev / base vs scale-stale / optimal
+    baseline: 0.006172839506172839
+    value: 0.4220679012345679
+  - label: Dev / base vs scale-stale.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.7620782999579436
+  - label: Dev / base vs scale-stale.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.8009259259259259
+  - label: Dev / base vs scale-stale.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4020061728395062
+  - label: Dev / base vs scale-stale.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.7657838582478883
+  - label: Dev / base vs scale-stale.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.8040123456790124
+  - label: Dev / base vs scale-stale.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.41435185185185186
+  - label: Dev / base vs scale-refreshed / reward
+    baseline: 0.029420984869604077
+    value: 0.7392116963734949
+  - label: Dev / base vs scale-refreshed / feasible
+    baseline: 0.033950617283950615
+    value: 0.7708333333333334
+  - label: Dev / base vs scale-refreshed / optimal
+    baseline: 0.006172839506172839
+    value: 0.4050925925925926
+  - label: Dev / base vs scale-refreshed.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.7618250002216631
+  - label: Dev / base vs scale-refreshed.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7932098765432098
+  - label: Dev / base vs scale-refreshed.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4251543209876543
+  - label: Dev / base vs scale-refreshed.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.732059117748763
+  - label: Dev / base vs scale-refreshed.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7592592592592593
+  - label: Dev / base vs scale-refreshed.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.4058641975308642
+  - label: Dev / base vs scale-collapse / reward
+    baseline: 0.029420984869604077
+    value: 0.7854183742599575
+  - label: Dev / base vs scale-collapse / feasible
+    baseline: 0.033950617283950615
+    value: 0.8217592592592593
+  - label: Dev / base vs scale-collapse / optimal
+    baseline: 0.006172839506172839
+    value: 0.42052469135802467
+  - label: Dev / base vs scale-collapse.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.681893871989952
+  - label: Dev / base vs scale-collapse.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7121913580246914
+  - label: Dev / base vs scale-collapse.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.3904320987654321
+  - label: Dev / base vs scale-collapse.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.7715085373243931
+  - label: Dev / base vs scale-collapse.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.8109567901234568
+  - label: Dev / base vs scale-collapse.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.408179012345679
+  - label: Dev / base vs scale-uniform / reward
+    baseline: 0.029420984869604077
+    value: 0.7369714673353409
+  - label: Dev / base vs scale-uniform / feasible
+    baseline: 0.033950617283950615
+    value: 0.7677469135802469
+  - label: Dev / base vs scale-uniform / optimal
+    baseline: 0.006172839506172839
+    value: 0.4212962962962963
+  - label: Dev / base vs scale-uniform.43 / reward
+    baseline: 0.029420984869604077
+    value: 0.7307199742043128
+  - label: Dev / base vs scale-uniform.43 / feasible
+    baseline: 0.033950617283950615
+    value: 0.7608024691358025
+  - label: Dev / base vs scale-uniform.43 / optimal
+    baseline: 0.006172839506172839
+    value: 0.41203703703703703
+  - label: Dev / base vs scale-uniform.44 / reward
+    baseline: 0.029420984869604077
+    value: 0.7678526342448545
+  - label: Dev / base vs scale-uniform.44 / feasible
+    baseline: 0.033950617283950615
+    value: 0.8009259259259259
+  - label: Dev / base vs scale-uniform.44 / optimal
+    baseline: 0.006172839506172839
+    value: 0.42746913580246915
+  - label: Dev / base vs repeat-stale / reward
+    baseline: 0.029420984869604077
+    value: 0.7698528602123698
+  - label: Dev / base vs repeat-stale / feasible
+    baseline: 0.033950617283950615
+    value: 0.7986111111111112
+  - label: Dev / base vs repeat-stale / optimal
+    baseline: 0.006172839506172839
+    value: 0.48148148148148145
+  - label: Dev / base vs repeat-refreshed / reward
+    baseline: 0.029420984869604077
+    value: 0.721614242598556
+  - label: Dev / base vs repeat-refreshed / feasible
+    baseline: 0.033950617283950615
+    value: 0.7430555555555556
+  - label: Dev / base vs repeat-refreshed / optimal
+    baseline: 0.006172839506172839
+    value: 0.49228395061728397
+  - label: Dev / base vs distinct-stale / reward
+    baseline: 0.029420984869604077
+    value: 0.5415203019022383
+  - label: Dev / base vs distinct-stale / feasible
+    baseline: 0.033950617283950615
+    value: 0.5570987654320988
+  - label: Dev / base vs distinct-stale / optimal
+    baseline: 0.006172839506172839
+    value: 0.38271604938271603
+  - label: Dev / base vs distinct-refreshed / reward
+    baseline: 0.029420984869604077
+    value: 0.6794697035498017
+  - label: Dev / base vs distinct-refreshed / feasible
+    baseline: 0.033950617283950615
+    value: 0.6998456790123457
+  - label: Dev / base vs distinct-refreshed / optimal
+    baseline: 0.006172839506172839
+    value: 0.4645061728395062
+  - label: Dev / short answer 256 Q / small GRPO
+    baseline: 0.3203125
+    value: 0.4140625
+  - label: Dev / short answer 256 Q / scale
+    baseline: 0.3203125
+    value: 0.3984375
+  - label: Dev / short answer 256 Q / scale.1152
+    baseline: 0.3203125
+    value: 0.42578125
+  - label: Dev / short answer 256 Q / scale.2304
+    baseline: 0.3203125
+    value: 0.40234375
+  - label: Dev / short answer 256 Q / scale.3456
+    baseline: 0.3203125
+    value: 0.3984375
+  - label: Dev / short answer 256 Q / grpo
+    baseline: 0.3203125
+    value: 0.4140625
+  - label: Dev / short answer 256 Q / rejection
+    baseline: 0.3203125
+    value: 0.421875
+  - label: Dev / short answer 256 Q / dpo
+    baseline: 0.3203125
+    value: 0.41796875
+  - label: Dev / short answer 256 Q / oracle
+    baseline: 0.3203125
+    value: 0.42578125
+  - label: Dev / short answer 256 Q / augmented
+    baseline: 0.3203125
+    value: 0.42578125
+  - label: Dev / short answer 256 Q / fresh
+    baseline: 0.3203125
+    value: 0.4296875
+  - label: Dev / short answer 256 Q / power
+    baseline: 0.3203125
+    value: 0.421875
+  - label: Dev / short answer 256 Q / bonus
+    baseline: 0.3203125
+    value: 0.41015625
+  - label: Dev / short answer 256 Q / scale-stale
+    baseline: 0.3203125
+    value: 0.40234375
+  - label: Dev / short answer 256 Q / scale-refreshed
+    baseline: 0.3203125
+    value: 0.40234375
+  - label: Clean rerun / coldbase / mean reward
+    baseline: 0.025597478189323432
+    value: 0.73143159211218
+  - label: Clean rerun / coldhead / mean reward
+    baseline: 0.025597478189323432
+    value: 0.73143159211218
+  - label: Dev / base vs fresh training replay / reward
+    baseline: 0.029420984869604077
+    value: 0.7586603580044072
+  - label: Dev / base vs fresh training replay / feasible
+    baseline: 0.033950617283950615
+    value: 0.7970679012345679
+  - label: Dev / base vs fresh training replay / optimal
+    baseline: 0.006172839506172839
+    value: 0.4104938271604938
+  - label: Dev / base vs fresh training replay / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Dev / base vs fresh training replay / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Exploratory / 1024-token draft then one final answer / reward
+    baseline: 0.29515614144932023
+    value: 0.7329293891220159
+  - label: Exploratory / 1024-token draft then one final answer / feasible
+    baseline: 0.34375
+    value: 0.7731481481481481
+  - label: Exploratory / 1024-token draft then one final answer / optimal
+    baseline: 0.06404320987654322
+    value: 0.3746141975308642
+  - label: Exploratory / 1024-token draft then one final answer / valid
+    baseline: 1.0
+    value: 1.0
+  - label: Exploratory / 1024-token draft then one final answer / strict
+    baseline: 1.0
+    value: 1.0
+  - label: Draft / draw 42 / reward
+    baseline: 0.31129508822901925
+    value: 0.7315572367694332
+  - label: Draft / draw 42 / feasible
+    baseline: 0.36226851851851855
+    value: 0.7719907407407407
+  - label: Draft / draw 42 / optimal
+    baseline: 0.07060185185185185
+    value: 0.3726851851851852
+  - label: Draft / draw 43 / reward
+    baseline: 0.27371611560060155
+    value: 0.732389427021023
+  - label: Draft / draw 43 / feasible
+    baseline: 0.32060185185185186
+    value: 0.7719907407407407
+  - label: Draft / draw 43 / optimal
+    baseline: 0.04976851851851852
+    value: 0.3761574074074074
+  - label: Draft / draw 44 / reward
+    baseline: 0.3004572205183398
+    value: 0.7348415035755915
+  - label: Draft / draw 44 / feasible
+    baseline: 0.34837962962962965
+    value: 0.7754629629629629
+  - label: Draft / draw 44 / optimal
+    baseline: 0.07175925925925926
+    value: 0.375
+  - label: Draft / mean_tokens
+    baseline: 1024.0
+    value: 7.494984567901234
+  - label: Draft / limit_without_eos
+    baseline: 2592
+    value: 0
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
-
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
+  category: ''
+  dataset: ''
+  subset: ''
+  dataset_reason: ''
+  post: ''
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
-
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
+  checkpoint: Iona401/RouteShift-Qwen3-4B
+  recipe: competition/routeshift/collapse.yaml
+  command: hf download Iona401/RouteShift --repo-type dataset --revision c8efc4d71a94fee734c36305a8a97dba1950c05b --include "scale.jsonl" --include "collapse.jsonl" --local-dir ./routeshift-data && python scripts/training/sft.py competition/routeshift/scale.yaml --report_to=none && python competition/routeshift/merge.py /tmp/route-scale/checkpoint-4608 /tmp/route-warm && python scripts/training/grpo/offline.py competition/routeshift/collapse.yaml --output_dir=/tmp/route-collapse42 --seed=42 --report_to=none
+  dataset: Iona401/RouteShift
+  dataset_code: competition/routeshift/generate.py
+  generated_with:
+  - 'Hugging Face Jobs: Qwen/Qwen3-4B-Instruct-2507 + Iona401/RouteShift-Qwen3-4B/samplers/expert'
+  - 'Hugging Face Jobs: Qwen/Qwen3-4B-Instruct-2507 + Iona401/RouteShift-Qwen3-4B/adapters/stage1'
+  eval_command: bash -c 'hf download Iona401/RouteShift --repo-type dataset --revision c8efc4d71a94fee734c36305a8a97dba1950c05b --include "test.jsonl" --include "reproduce/*.py" --local-dir /tmp/rs-data && hf download Iona401/RouteShift-Qwen3-4B --revision ac04344bac8baf1b63ad1751dbfcef6876369274 --include "adapters/*" --local-dir /tmp/rs-weights && python /tmp/rs-data/reproduce/evaluate.py /tmp/rs-data/test.jsonl /tmp/rs-out --also-base --adapter /tmp/rs-weights/adapters/stage1 /tmp/rs-weights/adapters/stage2 --permutation && python /tmp/rs-data/reproduce/report.py /tmp/rs-data/test.jsonl /tmp/rs-out'
+  eval_data: https://huggingface.co/datasets/Iona401/RouteShift/blob/c8efc4d71a94fee734c36305a8a97dba1950c05b/test.jsonl
+  post: ''
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
+  used: ''
+  url: ''
+  video: ''
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on:
+- https://github.com/whitecircle/halo/tree/b9da225f323f6deb8153d9db6b7fc401abca8b73
+- https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554
+- https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be
+- https://github.com/huggingface/transformers
+- https://github.com/huggingface/peft
+- https://arxiv.org/abs/2106.09685
+- https://arxiv.org/abs/2305.18290
+- https://arxiv.org/abs/2402.03300
+writeup: https://huggingface.co/spaces/Iona401/RouteShift
+artifacts:
+- competition/artifacts/routeshift
+agents:
+- name: Codex
+  model: GPT-6
+- name: Claude Code
+  model: claude-opus-5-5
+notes: Selected scale-collapse. The released model uses 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. The selected training stages took 36.8 H200 minutes, excluding setup, generation and evaluation. The pinned dataset includes the exact inputs. The complete development experiments, recipes, generators, probe code and verification routines are available alongside them. Both anonymous clean checkouts ran the same command. The upstream checkout took 107 seconds and the submission checkout 109 seconds, including downloads. All six response files matched the original primary run byte for byte in both replays. We also reran all 47 development conditions with the base in each of two H200 jobs. All 141 response files across three seeds matched their originals byte for byte. Finally, we ran the published training command from scratch on one H200 in 38.3 minutes, including downloads and the merge. The public inputs match the regenerated files. Both config hashes, logged learning rates and all three base development output files agree. 0 of 2 adapter files had the same hash. The first logged difference in supervised loss was at step 10. The logs do not isolate the cause. On the same development protocol the new fit scored 0.7587 against the original 0.7854. Exactly 918 of 1,296 development answer strings matched at the same generation seed. This check used the original training seed. It did not affect selection or the test result. Primary 95% paired map bootstrap interval for the reward change [0.67346, 0.73760]. Both models are evaluated together by the same command. Direct solver demonstrations are generated by Python. The complete public dataset also includes answers sampled from our 4,608-map and 36,864-map SFT checkpoints of the listed base, using the pinned Qwen tokenizer and Transformers. The two samplers each start directly from Qwen and take one adapter. No external teacher. Entries in development.json and freeze.json record the ranking and hashes fixed before test generation. The dataset includes all three-seed outputs and code for a CPU-only replay. See reruns/transitions.json for exploratory paired changes in outcome class. The original checkpoint and the selected ordered adapters are sufficient for evaluation. The Hub model also contains a merged BF16 checkpoint. A post-selection sensitivity test with an unscored 1024-token draft is in the draft subdirectory of the artifacts. It includes all scored final answers, first-turn lengths and draft hashes. Optional agent trajectory categories were omitted.
+limitations: Small synthetic tours only. A simple one-step lookahead rule scores 0.76448, and exact dynamic programming reaches 1. Primary decoding supplies the permutation format. The 32-token free control often truncates the base. The primary maps require a unique optimum and a consequential deadline change. No real dispatch data, live traffic, capacities, service times or waiting. A fresh fit with the same seed produced different weights and a lower development score. Fixed-weight evaluation replayed exactly. Sampling seeds share a model. The map bootstrap excludes training and selection uncertainty. Some training comparisons change compute or the failure distribution. The separate forced-choice probe is limited to MMLU-Pro option logits. See the full report for all trade-offs.
+extra:
+  model: "Qwen/Qwen3-4B-Instruct-2507"
+  model_revision: "cdbee75f17c01a7cc42f958dc650907174af0554"
+  dataset_revision: "c8efc4d71a94fee734c36305a8a97dba1950c05b"
+  checkpoint_revision: "ac04344bac8baf1b63ad1751dbfcef6876369274"
+  recipe_stack: "scale -> collapse"
+  image: "public.ecr.aws/whitecircle/halo:hopper-1.3.1"

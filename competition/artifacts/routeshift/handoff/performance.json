@@ -1,0 +1,524 @@
+{
+  "plan": "56f111132758db2ff6d5e068471665e1e9d26a57",
+  "units": "Seconds per workload, three repeats. Differences are [estimate, p2.5, p97.5] in percentage points.",
+  "paired": {
+    "workload": 3456,
+    "maps": 1152,
+    "systems": {
+      "cpu.rule": {
+        "requests_per_run": 0,
+        "seconds": [
+          0.1467217930000011,
+          0.14135785799999923,
+          0.14138345299999955
+        ],
+        "median_seconds": 0.14138345299999955,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 3198,
+            "optimal": 1526,
+            "reward": 0.8857460537032695
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 3198,
+            "optimal": 1526,
+            "reward": 0.8857460537032695
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 3198,
+            "optimal": 1526,
+            "reward": 0.8857460537032695
+          }
+        },
+        "attempts": 3456,
+        "on_time": 3198,
+        "optimal": 1526,
+        "reward": 0.8857460537032695
+      },
+      "cpu.retry": {
+        "requests_per_run": 0,
+        "seconds": [
+          0.165948905999997,
+          0.15653516199999729,
+          0.33857262700000135
+        ],
+        "median_seconds": 0.165948905999997,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 3360,
+            "optimal": 1555,
+            "reward": 0.9255685592405791
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 3360,
+            "optimal": 1555,
+            "reward": 0.9255685592405791
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 3360,
+            "optimal": 1555,
+            "reward": 0.9255685592405791
+          }
+        },
+        "attempts": 3456,
+        "on_time": 3360,
+        "optimal": 1555,
+        "reward": 0.9255685592405791
+      },
+      "cpu.exact": {
+        "requests_per_run": 0,
+        "seconds": [
+          2.0694585930000002,
+          2.0580677289999976,
+          2.084304481
+        ],
+        "median_seconds": 2.0694585930000002,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 3456,
+            "optimal": 3456,
+            "reward": 1.0
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 3456,
+            "optimal": 3456,
+            "reward": 1.0
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 3456,
+            "optimal": 3456,
+            "reward": 1.0
+          }
+        },
+        "attempts": 3456,
+        "on_time": 3456,
+        "optimal": 3456,
+        "reward": 1.0
+      },
+      "base.full": {
+        "requests_per_run": 3456,
+        "seconds": [
+          46.987155856,
+          46.161295838,
+          46.256271959
+        ],
+        "median_seconds": 46.256271959,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 2847,
+            "optimal": 577,
+            "reward": 0.7250342890563062
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 2837,
+            "optimal": 585,
+            "reward": 0.7235842221928576
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 2838,
+            "optimal": 555,
+            "reward": 0.7226421247397206
+          }
+        },
+        "attempts": 10368,
+        "on_time": 8522,
+        "optimal": 1717,
+        "reward": 0.7237535453296281
+      },
+      "base.selective": {
+        "requests_per_run": 258,
+        "seconds": [
+          4.060138818000013,
+          3.6963062869999987,
+          3.7525623280000104
+        ],
+        "median_seconds": 3.7525623280000104,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 3297,
+            "optimal": 1554,
+            "reward": 0.9112975527090583
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 3301,
+            "optimal": 1553,
+            "reward": 0.912476318633471
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 3302,
+            "optimal": 1554,
+            "reward": 0.9125260416251971
+          }
+        },
+        "attempts": 10368,
+        "on_time": 9900,
+        "optimal": 4661,
+        "reward": 0.9120999709892422,
+        "full_grid_simulation": {
+          "attempts": 10368,
+          "on_time": 9904,
+          "optimal": 4655,
+          "reward": 0.9123070776655644
+        },
+        "different_from_simulated_routes": 269,
+        "on_time_change_vs_simulation_pp": -0.03858024691357764
+      },
+      "grpo.full": {
+        "requests_per_run": 3456,
+        "seconds": [
+          46.953558430999976,
+          46.562966381000024,
+          46.53329122300005
+        ],
+        "median_seconds": 46.562966381000024,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 3334,
+            "optimal": 1543,
+            "reward": 0.9132818312138835
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 3328,
+            "optimal": 1535,
+            "reward": 0.9116386641202439
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 3333,
+            "optimal": 1530,
+            "reward": 0.9125225861440895
+          }
+        },
+        "attempts": 10368,
+        "on_time": 9995,
+        "optimal": 4608,
+        "reward": 0.9124810271594055
+      },
+      "grpo.selective": {
+        "requests_per_run": 258,
+        "seconds": [
+          3.772360182,
+          3.7452864499999805,
+          3.734937709999997
+        ],
+        "median_seconds": 3.7452864499999805,
+        "by_seed": {
+          "42": {
+            "attempts": 3456,
+            "on_time": 3385,
+            "optimal": 1624,
+            "reward": 0.9371591327056953
+          },
+          "43": {
+            "attempts": 3456,
+            "on_time": 3384,
+            "optimal": 1618,
+            "reward": 0.9364766083587885
+          },
+          "44": {
+            "attempts": 3456,
+            "on_time": 3380,
+            "optimal": 1619,
+            "reward": 0.9356567692473532
+          }
+        },
+        "attempts": 10368,
+        "on_time": 10149,
+        "optimal": 4861,
+        "reward": 0.9364308367706122,
+        "full_grid_simulation": {
+          "attempts": 10368,
+          "on_time": 10153,
+          "optimal": 4854,
+          "reward": 0.9366690554563497
+        },
+        "different_from_simulated_routes": 75,
+        "on_time_change_vs_simulation_pp": -0.038580246913588745
+      }
+    },
+    "actual_grpo_minus_retry_pp": [
+      0.6655092592592593,
+      0.01929012345679008,
+      1.3117283950617284
+    ],
+    "newly_on_time": 164,
+    "newly_late": 95
+  },
+  "street": {
+    "workload": 768,
+    "maps": 768,
+    "systems": {
+      "cpu.rule": {
+        "requests_per_run": 0,
+        "seconds": [
+          0.03621683699999778,
+          0.034289971999999835,
+          0.03458936499999865
+        ],
+        "median_seconds": 0.03458936499999865,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 713,
+            "optimal": 228,
+            "reward": 0.8571711062913353
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 713,
+            "optimal": 228,
+            "reward": 0.8571711062913353
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 713,
+            "optimal": 228,
+            "reward": 0.8571711062913353
+          }
+        },
+        "attempts": 768,
+        "on_time": 713,
+        "optimal": 228,
+        "reward": 0.8571711062913353
+      },
+      "cpu.retry": {
+        "requests_per_run": 0,
+        "seconds": [
+          0.03931234499999903,
+          0.03822950900000066,
+          0.03860082499999962
+        ],
+        "median_seconds": 0.03860082499999962,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 765,
+            "optimal": 234,
+            "reward": 0.9100972413369949
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 765,
+            "optimal": 234,
+            "reward": 0.9100972413369949
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 765,
+            "optimal": 234,
+            "reward": 0.9100972413369949
+          }
+        },
+        "attempts": 768,
+        "on_time": 765,
+        "optimal": 234,
+        "reward": 0.9100972413369949
+      },
+      "cpu.exact": {
+        "requests_per_run": 0,
+        "seconds": [
+          0.7711654400000008,
+          0.7721048920000015,
+          0.7815973029999981
+        ],
+        "median_seconds": 0.7721048920000015,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 768,
+            "optimal": 768,
+            "reward": 1.0
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 768,
+            "optimal": 768,
+            "reward": 1.0
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 768,
+            "optimal": 768,
+            "reward": 1.0
+          }
+        },
+        "attempts": 768,
+        "on_time": 768,
+        "optimal": 768,
+        "reward": 1.0
+      },
+      "base.full": {
+        "requests_per_run": 768,
+        "seconds": [
+          10.481738412999988,
+          9.993641085999997,
+          11.126386361000016
+        ],
+        "median_seconds": 10.481738412999988,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 694,
+            "optimal": 54,
+            "reward": 0.7052463828278613
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 696,
+            "optimal": 54,
+            "reward": 0.7083874192250518
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 697,
+            "optimal": 54,
+            "reward": 0.7097263665775625
+          }
+        },
+        "attempts": 2304,
+        "on_time": 2087,
+        "optimal": 162,
+        "reward": 0.7077867228768252
+      },
+      "base.selective": {
+        "requests_per_run": 55,
+        "seconds": [
+          1.2061978540000098,
+          0.85763866100001,
+          1.0412696270000197
+        ],
+        "median_seconds": 1.0412696270000197,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 746,
+            "optimal": 231,
+            "reward": 0.8923858520257103
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 746,
+            "optimal": 231,
+            "reward": 0.8917154752326626
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 748,
+            "optimal": 233,
+            "reward": 0.8949218100309606
+          }
+        },
+        "attempts": 2304,
+        "on_time": 2240,
+        "optimal": 695,
+        "reward": 0.8930077124297777,
+        "full_grid_simulation": {
+          "attempts": 2304,
+          "on_time": 2237,
+          "optimal": 694,
+          "reward": 0.8916691032740819
+        },
+        "different_from_simulated_routes": 79,
+        "on_time_change_vs_simulation_pp": 0.13020833333333703
+      },
+      "grpo.full": {
+        "requests_per_run": 768,
+        "seconds": [
+          10.094347854000034,
+          10.130881224000007,
+          10.099110246999999
+        ],
+        "median_seconds": 10.099110246999999,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 745,
+            "optimal": 160,
+            "reward": 0.8577155421773868
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 744,
+            "optimal": 165,
+            "reward": 0.8567276343474775
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 747,
+            "optimal": 162,
+            "reward": 0.8593097797159928
+          }
+        },
+        "attempts": 2304,
+        "on_time": 2236,
+        "optimal": 487,
+        "reward": 0.8579176520802857
+      },
+      "grpo.selective": {
+        "requests_per_run": 55,
+        "seconds": [
+          0.8638207649999572,
+          0.8629626289999806,
+          0.8673734889999878
+        ],
+        "median_seconds": 0.8638207649999572,
+        "by_seed": {
+          "42": {
+            "attempts": 768,
+            "on_time": 761,
+            "optimal": 240,
+            "reward": 0.9124107270095513
+          },
+          "43": {
+            "attempts": 768,
+            "on_time": 759,
+            "optimal": 241,
+            "reward": 0.9107461621224182
+          },
+          "44": {
+            "attempts": 768,
+            "on_time": 760,
+            "optimal": 241,
+            "reward": 0.9113680364350457
+          }
+        },
+        "attempts": 2304,
+        "on_time": 2280,
+        "optimal": 722,
+        "reward": 0.9115083085223384,
+        "full_grid_simulation": {
+          "attempts": 2304,
+          "on_time": 2281,
+          "optimal": 724,
+          "reward": 0.9117597903675426
+        },
+        "different_from_simulated_routes": 31,
+        "on_time_change_vs_simulation_pp": -0.04340277777777901
+      }
+    },
+    "actual_grpo_minus_retry_pp": [
+      -0.6510416666666666,
+      -1.3020833333333333,
+      -0.04340277777777777
+    ],
+    "newly_on_time": 3,
+    "newly_late": 18
+  }
+}

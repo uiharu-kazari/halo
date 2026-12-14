@@ -1,6 +1,6 @@
 schema: 1
 track: "ft-hf"
-partner_tracks: ["lovable"]
+partner_tracks: ["lovable", "modal"]
 title: 'RouteShift: can a language model replan when one deadline changes?'
 description: We compared supervised scaling, preference learning and offline GRPO on synthetic delivery problems with exact solutions. The best development score came from 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. We tested Qwen3-4B on new maps, changed deadlines, renamed stops and a separate street generator.
 base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
@@ -17,7 +17,7 @@ result:
   value: 0.73143159211218
   repeats: 3
   seed: 42
-  conditions: Training seed 42. Same-job base and tuned comparison, one H200 per job, Halo 1.3.1, BF16, SDPA, 288 unseen maps with 5-10 stops, three related problems per map (original, relabeled, one tighter deadline). 864 problems per draw. Generation seeds 42, 43, 44, one sample each, batch 96, temperature 0.25, top_p 0.98, top_k disabled. No examples. Same unused-letter grammar on each side with no deadline or feasibility access. One late delivery earns zero, otherwise reward is optimal time divided by actual time including the return leg. Primary estimate averages all 2,592 replies per policy. Secondary screens and free-form checks are separate.
+  conditions: Training seed 42. Same-job base and tuned comparison, one H200 per job, Halo 1.3.1, BF16, SDPA, 288 unseen maps with 5-10 stops, three related problems per map (original, relabeled, one tighter deadline). 864 problems per draw. Generation seeds 42, 43, 44, one sample each, batch 96, temperature 0.25, top_p 0.98, top_k disabled. No examples. Same unused-letter grammar on each side with no deadline or feasibility access. One late delivery earns zero, otherwise reward is optimal time divided by actual time including the return leg. Primary estimate averages all 2,592 replies per policy. Secondary screens and free-form checks are separate. Handoff and Timed rows are follow-up workloads on fresh draws with pinned weights and the same seeds, one H200 per job. Each row names its comparator and unit. Old exploratory rows are derived replays only. The separate artifacts give all draws, counts, size slices, intervals and timings.
   points:
   - label: Primary / all / reward
     baseline: 0.025597478189323432
@@ -1120,6 +1120,2760 @@ result:
   - label: Draft / limit_without_eos
     baseline: 2592
     value: 0
+  - label: Handoff paired / rule.pair to grpo.pair / all / on_time
+    baseline: 0.9253472222222222
+    value: 0.9640239197530864
+  - label: Handoff paired / rule.pair to grpo.pair / all / optimal
+    baseline: 0.44155092592592593
+    value: 0.4444444444444444
+  - label: Handoff paired / rule.pair to grpo.pair / all / reward
+    baseline: 0.8857460537032695
+    value: 0.9124810271594055
+  - label: Handoff paired / rule.pair to grpo.pair / 42 / on_time
+    baseline: 0.9253472222222222
+    value: 0.9646990740740741
+  - label: Handoff paired / rule.pair to grpo.pair / 42 / optimal
+    baseline: 0.44155092592592593
+    value: 0.4464699074074074
+  - label: Handoff paired / rule.pair to grpo.pair / 42 / reward
+    baseline: 0.8857460537032695
+    value: 0.9132818312138835
+  - label: Handoff paired / rule.pair to grpo.pair / 43 / on_time
+    baseline: 0.9253472222222222
+    value: 0.9629629629629629
+  - label: Handoff paired / rule.pair to grpo.pair / 43 / optimal
+    baseline: 0.44155092592592593
+    value: 0.4441550925925926
+  - label: Handoff paired / rule.pair to grpo.pair / 43 / reward
+    baseline: 0.8857460537032695
+    value: 0.9116386641202439
+  - label: Handoff paired / rule.pair to grpo.pair / 44 / on_time
+    baseline: 0.9253472222222222
+    value: 0.9644097222222222
+  - label: Handoff paired / rule.pair to grpo.pair / 44 / optimal
+    baseline: 0.44155092592592593
+    value: 0.4427083333333333
+  - label: Handoff paired / rule.pair to grpo.pair / 44 / reward
+    baseline: 0.8857460537032695
+    value: 0.9125225861440895
+  - label: Handoff paired / rule.direct to rule.pair / all / on_time
+    baseline: 0.8113425925925926
+    value: 0.9253472222222222
+  - label: Handoff paired / rule.direct to rule.pair / all / optimal
+    baseline: 0.3845486111111111
+    value: 0.44155092592592593
+  - label: Handoff paired / rule.direct to rule.pair / all / reward
+    baseline: 0.777003185735846
+    value: 0.8857460537032695
+  - label: Handoff paired / rule.pair to rule.urgent / all / on_time
+    baseline: 0.9253472222222222
+    value: 0.8981481481481481
+  - label: Handoff paired / rule.pair to rule.urgent / all / optimal
+    baseline: 0.44155092592592593
+    value: 0.12268518518518519
+  - label: Handoff paired / rule.pair to rule.urgent / all / reward
+    baseline: 0.8857460537032695
+    value: 0.7566634951342166
+  - label: Handoff paired / rule.pair to rule.retry / all / on_time
+    baseline: 0.9253472222222222
+    value: 0.9722222222222222
+  - label: Handoff paired / rule.pair to rule.retry / all / optimal
+    baseline: 0.44155092592592593
+    value: 0.44994212962962965
+  - label: Handoff paired / rule.pair to rule.retry / all / reward
+    baseline: 0.8857460537032695
+    value: 0.9255685592405791
+  - label: Handoff paired / rule.pair to base.plain / all / on_time
+    baseline: 0.9253472222222222
+    value: 0.034047067901234566
+  - label: Handoff paired / rule.pair to base.plain / all / optimal
+    baseline: 0.44155092592592593
+    value: 0.006751543209876543
+  - label: Handoff paired / rule.pair to base.plain / all / reward
+    baseline: 0.8857460537032695
+    value: 0.029941669303474697
+  - label: Handoff paired / rule.pair to base.plain / 42 / on_time
+    baseline: 0.9253472222222222
+    value: 0.03443287037037037
+  - label: Handoff paired / rule.pair to base.plain / 42 / optimal
+    baseline: 0.44155092592592593
+    value: 0.006944444444444444
+  - label: Handoff paired / rule.pair to base.plain / 42 / reward
+    baseline: 0.8857460537032695
+    value: 0.030086325511230055
+  - label: Handoff paired / rule.pair to base.plain / 43 / on_time
+    baseline: 0.9253472222222222
+    value: 0.03587962962962963
+  - label: Handoff paired / rule.pair to base.plain / 43 / optimal
+    baseline: 0.44155092592592593
+    value: 0.007523148148148148
+  - label: Handoff paired / rule.pair to base.plain / 43 / reward
+    baseline: 0.8857460537032695
+    value: 0.03152094030719863
+  - label: Handoff paired / rule.pair to base.plain / 44 / on_time
+    baseline: 0.9253472222222222
+    value: 0.031828703703703706
+  - label: Handoff paired / rule.pair to base.plain / 44 / optimal
+    baseline: 0.44155092592592593
+    value: 0.005787037037037037
+  - label: Handoff paired / rule.pair to base.plain / 44 / reward
+    baseline: 0.8857460537032695
+    value: 0.028217742091995398
+  - label: Handoff paired / base.plain to base.direct / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.6032986111111112
+  - label: Handoff paired / base.plain to base.direct / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.11766975308641975
+  - label: Handoff paired / base.plain to base.direct / all / reward
+    baseline: 0.029941669303474697
+    value: 0.530835629689476
+  - label: Handoff paired / base.plain to base.direct / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.6024305555555556
+  - label: Handoff paired / base.plain to base.direct / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.11516203703703703
+  - label: Handoff paired / base.plain to base.direct / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.5295343305420854
+  - label: Handoff paired / base.plain to base.direct / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.5995370370370371
+  - label: Handoff paired / base.plain to base.direct / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.12181712962962964
+  - label: Handoff paired / base.plain to base.direct / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.5282299642198285
+  - label: Handoff paired / base.plain to base.direct / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.6079282407407407
+  - label: Handoff paired / base.plain to base.direct / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.11603009259259259
+  - label: Handoff paired / base.plain to base.direct / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.5347425943065138
+  - label: Handoff paired / base.plain to base.pair / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.8219521604938271
+  - label: Handoff paired / base.plain to base.pair / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.16560570987654322
+  - label: Handoff paired / base.plain to base.pair / all / reward
+    baseline: 0.029941669303474697
+    value: 0.7237535453296281
+  - label: Handoff paired / base.plain to base.pair / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.8237847222222222
+  - label: Handoff paired / base.plain to base.pair / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.16695601851851852
+  - label: Handoff paired / base.plain to base.pair / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.7250342890563062
+  - label: Handoff paired / base.plain to base.pair / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.8208912037037037
+  - label: Handoff paired / base.plain to base.pair / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.16927083333333334
+  - label: Handoff paired / base.plain to base.pair / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.7235842221928576
+  - label: Handoff paired / base.plain to base.pair / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.8211805555555556
+  - label: Handoff paired / base.plain to base.pair / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.1605902777777778
+  - label: Handoff paired / base.plain to base.pair / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.7226421247397206
+  - label: Handoff paired / base.plain to base.handoff1 / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.7643711419753086
+  - label: Handoff paired / base.plain to base.handoff1 / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.32764274691358025
+  - label: Handoff paired / base.plain to base.handoff1 / all / reward
+    baseline: 0.029941669303474697
+    value: 0.7223921404184038
+  - label: Handoff paired / base.plain to base.handoff1 / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.7664930555555556
+  - label: Handoff paired / base.plain to base.handoff1 / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.33015046296296297
+  - label: Handoff paired / base.plain to base.handoff1 / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.724292625785253
+  - label: Handoff paired / base.plain to base.handoff1 / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.7653356481481481
+  - label: Handoff paired / base.plain to base.handoff1 / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.32957175925925924
+  - label: Handoff paired / base.plain to base.handoff1 / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.7231018733029155
+  - label: Handoff paired / base.plain to base.handoff1 / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.7612847222222222
+  - label: Handoff paired / base.plain to base.handoff1 / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.32320601851851855
+  - label: Handoff paired / base.plain to base.handoff1 / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.7197819221670428
+  - label: Handoff paired / base.plain to base.handoff2 / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.904320987654321
+  - label: Handoff paired / base.plain to base.handoff2 / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.392554012345679
+  - label: Handoff paired / base.plain to base.handoff2 / all / reward
+    baseline: 0.029941669303474697
+    value: 0.8550545953260561
+  - label: Handoff paired / base.plain to base.handoff2 / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.9021990740740741
+  - label: Handoff paired / base.plain to base.handoff2 / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.3932291666666667
+  - label: Handoff paired / base.plain to base.handoff2 / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.8530548298286943
+  - label: Handoff paired / base.plain to base.handoff2 / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.90625
+  - label: Handoff paired / base.plain to base.handoff2 / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.39554398148148145
+  - label: Handoff paired / base.plain to base.handoff2 / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.8567723952265304
+  - label: Handoff paired / base.plain to base.handoff2 / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.9045138888888888
+  - label: Handoff paired / base.plain to base.handoff2 / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.3888888888888889
+  - label: Handoff paired / base.plain to base.handoff2 / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.8553365609229437
+  - label: Handoff paired / base.plain to base.selective / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.9552469135802469
+  - label: Handoff paired / base.plain to base.selective / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.4489776234567901
+  - label: Handoff paired / base.plain to base.selective / all / reward
+    baseline: 0.029941669303474697
+    value: 0.9123070776655644
+  - label: Handoff paired / base.plain to base.selective / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.9560185185185185
+  - label: Handoff paired / base.plain to base.selective / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.44907407407407407
+  - label: Handoff paired / base.plain to base.selective / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.9129689936153698
+  - label: Handoff paired / base.plain to base.selective / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.9548611111111112
+  - label: Handoff paired / base.plain to base.selective / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.44907407407407407
+  - label: Handoff paired / base.plain to base.selective / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.9120170261605047
+  - label: Handoff paired / base.plain to base.selective / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.9548611111111112
+  - label: Handoff paired / base.plain to base.selective / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.4487847222222222
+  - label: Handoff paired / base.plain to base.selective / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.9119352132208186
+  - label: Handoff paired / base.plain to sft.plain / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.7273341049382716
+  - label: Handoff paired / base.plain to sft.plain / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.4129050925925926
+  - label: Handoff paired / base.plain to sft.plain / all / reward
+    baseline: 0.029941669303474697
+    value: 0.7011971740327047
+  - label: Handoff paired / base.plain to sft.plain / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.7294560185185185
+  - label: Handoff paired / base.plain to sft.plain / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.4163773148148148
+  - label: Handoff paired / base.plain to sft.plain / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.7037728966624756
+  - label: Handoff paired / base.plain to sft.plain / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.7265625
+  - label: Handoff paired / base.plain to sft.plain / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.4074074074074074
+  - label: Handoff paired / base.plain to sft.plain / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.6999566846803396
+  - label: Handoff paired / base.plain to sft.plain / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.7259837962962963
+  - label: Handoff paired / base.plain to sft.plain / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.4149305555555556
+  - label: Handoff paired / base.plain to sft.plain / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.699861940755299
+  - label: Handoff paired / base.direct to sft.direct / all / on_time
+    baseline: 0.6032986111111112
+    value: 0.90625
+  - label: Handoff paired / base.direct to sft.direct / all / optimal
+    baseline: 0.11766975308641975
+    value: 0.48726851851851855
+  - label: Handoff paired / base.direct to sft.direct / all / reward
+    baseline: 0.530835629689476
+    value: 0.8685714052203122
+  - label: Handoff paired / base.direct to sft.direct / 42 / on_time
+    baseline: 0.6024305555555556
+    value: 0.9059606481481481
+  - label: Handoff paired / base.direct to sft.direct / 42 / optimal
+    baseline: 0.11516203703703703
+    value: 0.4898726851851852
+  - label: Handoff paired / base.direct to sft.direct / 42 / reward
+    baseline: 0.5295343305420854
+    value: 0.8687312911546372
+  - label: Handoff paired / base.direct to sft.direct / 43 / on_time
+    baseline: 0.5995370370370371
+    value: 0.9045138888888888
+  - label: Handoff paired / base.direct to sft.direct / 43 / optimal
+    baseline: 0.12181712962962964
+    value: 0.48119212962962965
+  - label: Handoff paired / base.direct to sft.direct / 43 / reward
+    baseline: 0.5282299642198285
+    value: 0.8666449203856499
+  - label: Handoff paired / base.direct to sft.direct / 44 / on_time
+    baseline: 0.6079282407407407
+    value: 0.9082754629629629
+  - label: Handoff paired / base.direct to sft.direct / 44 / optimal
+    baseline: 0.11603009259259259
+    value: 0.49074074074074076
+  - label: Handoff paired / base.direct to sft.direct / 44 / reward
+    baseline: 0.5347425943065138
+    value: 0.8703380041206495
+  - label: Handoff paired / base.pair to sft.pair / all / on_time
+    baseline: 0.8219521604938271
+    value: 0.9625771604938271
+  - label: Handoff paired / base.pair to sft.pair / all / optimal
+    baseline: 0.16560570987654322
+    value: 0.5144675925925926
+  - label: Handoff paired / base.pair to sft.pair / all / reward
+    baseline: 0.7237535453296281
+    value: 0.921587113445028
+  - label: Handoff paired / base.pair to sft.pair / 42 / on_time
+    baseline: 0.8237847222222222
+    value: 0.9618055555555556
+  - label: Handoff paired / base.pair to sft.pair / 42 / optimal
+    baseline: 0.16695601851851852
+    value: 0.5164930555555556
+  - label: Handoff paired / base.pair to sft.pair / 42 / reward
+    baseline: 0.7250342890563062
+    value: 0.9214360047478883
+  - label: Handoff paired / base.pair to sft.pair / 43 / on_time
+    baseline: 0.8208912037037037
+    value: 0.9629629629629629
+  - label: Handoff paired / base.pair to sft.pair / 43 / optimal
+    baseline: 0.16927083333333334
+    value: 0.5089699074074074
+  - label: Handoff paired / base.pair to sft.pair / 43 / reward
+    baseline: 0.7235842221928576
+    value: 0.9214623953526162
+  - label: Handoff paired / base.pair to sft.pair / 44 / on_time
+    baseline: 0.8211805555555556
+    value: 0.9629629629629629
+  - label: Handoff paired / base.pair to sft.pair / 44 / optimal
+    baseline: 0.1605902777777778
+    value: 0.5179398148148148
+  - label: Handoff paired / base.pair to sft.pair / 44 / reward
+    baseline: 0.7226421247397206
+    value: 0.9218629402345795
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / all / on_time
+    baseline: 0.7643711419753086
+    value: 0.9060570987654321
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / all / optimal
+    baseline: 0.32764274691358025
+    value: 0.4904513888888889
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / all / reward
+    baseline: 0.7223921404184038
+    value: 0.8685623044275608
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 42 / on_time
+    baseline: 0.7664930555555556
+    value: 0.9048032407407407
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 42 / optimal
+    baseline: 0.33015046296296297
+    value: 0.4933449074074074
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 42 / reward
+    baseline: 0.724292625785253
+    value: 0.8680970097045851
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 43 / on_time
+    baseline: 0.7653356481481481
+    value: 0.9053819444444444
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 43 / optimal
+    baseline: 0.32957175925925924
+    value: 0.4849537037037037
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 43 / reward
+    baseline: 0.7231018733029155
+    value: 0.8674576673031337
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 44 / on_time
+    baseline: 0.7612847222222222
+    value: 0.9079861111111112
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 44 / optimal
+    baseline: 0.32320601851851855
+    value: 0.4930555555555556
+  - label: Handoff paired / base.handoff1 to sft.handoff1 / 44 / reward
+    baseline: 0.7197819221670428
+    value: 0.8701322362749635
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / all / on_time
+    baseline: 0.904320987654321
+    value: 0.9635416666666666
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / all / optimal
+    baseline: 0.392554012345679
+    value: 0.5223765432098766
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / all / reward
+    baseline: 0.8550545953260561
+    value: 0.9236183785997213
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 42 / on_time
+    baseline: 0.9021990740740741
+    value: 0.9632523148148148
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 42 / optimal
+    baseline: 0.3932291666666667
+    value: 0.5263310185185185
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 42 / reward
+    baseline: 0.8530548298286943
+    value: 0.9242708520486483
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 43 / on_time
+    baseline: 0.90625
+    value: 0.9635416666666666
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 43 / optimal
+    baseline: 0.39554398148148145
+    value: 0.5164930555555556
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 43 / reward
+    baseline: 0.8567723952265304
+    value: 0.9230201819283012
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 44 / on_time
+    baseline: 0.9045138888888888
+    value: 0.9638310185185185
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 44 / optimal
+    baseline: 0.3888888888888889
+    value: 0.5243055555555556
+  - label: Handoff paired / base.handoff2 to sft.handoff2 / 44 / reward
+    baseline: 0.8553365609229437
+    value: 0.9235641018222144
+  - label: Handoff paired / base.selective to sft.selective / all / on_time
+    baseline: 0.9552469135802469
+    value: 0.9785879629629629
+  - label: Handoff paired / base.selective to sft.selective / all / optimal
+    baseline: 0.4489776234567901
+    value: 0.47183641975308643
+  - label: Handoff paired / base.selective to sft.selective / all / reward
+    baseline: 0.9123070776655644
+    value: 0.9366919462089445
+  - label: Handoff paired / base.selective to sft.selective / 42 / on_time
+    baseline: 0.9560185185185185
+    value: 0.9780092592592593
+  - label: Handoff paired / base.selective to sft.selective / 42 / optimal
+    baseline: 0.44907407407407407
+    value: 0.4713541666666667
+  - label: Handoff paired / base.selective to sft.selective / 42 / reward
+    baseline: 0.9129689936153698
+    value: 0.9361105206020052
+  - label: Handoff paired / base.selective to sft.selective / 43 / on_time
+    baseline: 0.9548611111111112
+    value: 0.9782986111111112
+  - label: Handoff paired / base.selective to sft.selective / 43 / optimal
+    baseline: 0.44907407407407407
+    value: 0.47251157407407407
+  - label: Handoff paired / base.selective to sft.selective / 43 / reward
+    baseline: 0.9120170261605047
+    value: 0.9366052847748186
+  - label: Handoff paired / base.selective to sft.selective / 44 / on_time
+    baseline: 0.9548611111111112
+    value: 0.9794560185185185
+  - label: Handoff paired / base.selective to sft.selective / 44 / optimal
+    baseline: 0.4487847222222222
+    value: 0.47164351851851855
+  - label: Handoff paired / base.selective to sft.selective / 44 / reward
+    baseline: 0.9119352132208186
+    value: 0.9373600332500095
+  - label: Handoff paired / base.plain to grpo.plain / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.7837577160493827
+  - label: Handoff paired / base.plain to grpo.plain / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.3716242283950617
+  - label: Handoff paired / base.plain to grpo.plain / all / reward
+    baseline: 0.029941669303474697
+    value: 0.745483757234208
+  - label: Handoff paired / base.plain to grpo.plain / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.7844328703703703
+  - label: Handoff paired / base.plain to grpo.plain / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.37471064814814814
+  - label: Handoff paired / base.plain to grpo.plain / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.7465188611630779
+  - label: Handoff paired / base.plain to grpo.plain / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.7821180555555556
+  - label: Handoff paired / base.plain to grpo.plain / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.37037037037037035
+  - label: Handoff paired / base.plain to grpo.plain / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.7438939399654869
+  - label: Handoff paired / base.plain to grpo.plain / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.7847222222222222
+  - label: Handoff paired / base.plain to grpo.plain / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.3697916666666667
+  - label: Handoff paired / base.plain to grpo.plain / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.7460384705740593
+  - label: Handoff paired / base.direct to grpo.direct / all / on_time
+    baseline: 0.6032986111111112
+    value: 0.9168595679012346
+  - label: Handoff paired / base.direct to grpo.direct / all / optimal
+    baseline: 0.11766975308641975
+    value: 0.42197145061728397
+  - label: Handoff paired / base.direct to grpo.direct / all / reward
+    baseline: 0.530835629689476
+    value: 0.8685858184251128
+  - label: Handoff paired / base.direct to grpo.direct / 42 / on_time
+    baseline: 0.6024305555555556
+    value: 0.9160879629629629
+  - label: Handoff paired / base.direct to grpo.direct / 42 / optimal
+    baseline: 0.11516203703703703
+    value: 0.4244791666666667
+  - label: Handoff paired / base.direct to grpo.direct / 42 / reward
+    baseline: 0.5295343305420854
+    value: 0.868209053865089
+  - label: Handoff paired / base.direct to grpo.direct / 43 / on_time
+    baseline: 0.5995370370370371
+    value: 0.9163773148148148
+  - label: Handoff paired / base.direct to grpo.direct / 43 / optimal
+    baseline: 0.12181712962962964
+    value: 0.42158564814814814
+  - label: Handoff paired / base.direct to grpo.direct / 43 / reward
+    baseline: 0.5282299642198285
+    value: 0.868137015859971
+  - label: Handoff paired / base.direct to grpo.direct / 44 / on_time
+    baseline: 0.6079282407407407
+    value: 0.9181134259259259
+  - label: Handoff paired / base.direct to grpo.direct / 44 / optimal
+    baseline: 0.11603009259259259
+    value: 0.41984953703703703
+  - label: Handoff paired / base.direct to grpo.direct / 44 / reward
+    baseline: 0.5347425943065138
+    value: 0.8694113855502783
+  - label: Handoff paired / base.pair to grpo.pair / all / on_time
+    baseline: 0.8219521604938271
+    value: 0.9640239197530864
+  - label: Handoff paired / base.pair to grpo.pair / all / optimal
+    baseline: 0.16560570987654322
+    value: 0.4444444444444444
+  - label: Handoff paired / base.pair to grpo.pair / all / reward
+    baseline: 0.7237535453296281
+    value: 0.9124810271594055
+  - label: Handoff paired / base.pair to grpo.pair / 42 / on_time
+    baseline: 0.8237847222222222
+    value: 0.9646990740740741
+  - label: Handoff paired / base.pair to grpo.pair / 42 / optimal
+    baseline: 0.16695601851851852
+    value: 0.4464699074074074
+  - label: Handoff paired / base.pair to grpo.pair / 42 / reward
+    baseline: 0.7250342890563062
+    value: 0.9132818312138835
+  - label: Handoff paired / base.pair to grpo.pair / 43 / on_time
+    baseline: 0.8208912037037037
+    value: 0.9629629629629629
+  - label: Handoff paired / base.pair to grpo.pair / 43 / optimal
+    baseline: 0.16927083333333334
+    value: 0.4441550925925926
+  - label: Handoff paired / base.pair to grpo.pair / 43 / reward
+    baseline: 0.7235842221928576
+    value: 0.9116386641202439
+  - label: Handoff paired / base.pair to grpo.pair / 44 / on_time
+    baseline: 0.8211805555555556
+    value: 0.9644097222222222
+  - label: Handoff paired / base.pair to grpo.pair / 44 / optimal
+    baseline: 0.1605902777777778
+    value: 0.4427083333333333
+  - label: Handoff paired / base.pair to grpo.pair / 44 / reward
+    baseline: 0.7226421247397206
+    value: 0.9125225861440895
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / all / on_time
+    baseline: 0.7643711419753086
+    value: 0.9158950617283951
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / all / optimal
+    baseline: 0.32764274691358025
+    value: 0.42746913580246915
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / all / reward
+    baseline: 0.7223921404184038
+    value: 0.8685044848423601
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 42 / on_time
+    baseline: 0.7664930555555556
+    value: 0.9155092592592593
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 42 / optimal
+    baseline: 0.33015046296296297
+    value: 0.4302662037037037
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 42 / reward
+    baseline: 0.724292625785253
+    value: 0.8684695233895708
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 43 / on_time
+    baseline: 0.7653356481481481
+    value: 0.9146412037037037
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 43 / optimal
+    baseline: 0.32957175925925924
+    value: 0.4262152777777778
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 43 / reward
+    baseline: 0.7231018733029155
+    value: 0.8674185263432934
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 44 / on_time
+    baseline: 0.7612847222222222
+    value: 0.9175347222222222
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 44 / optimal
+    baseline: 0.32320601851851855
+    value: 0.42592592592592593
+  - label: Handoff paired / base.handoff1 to grpo.handoff1 / 44 / reward
+    baseline: 0.7197819221670428
+    value: 0.8696254047942161
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / all / on_time
+    baseline: 0.904320987654321
+    value: 0.9650848765432098
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / all / optimal
+    baseline: 0.392554012345679
+    value: 0.4549575617283951
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / all / reward
+    baseline: 0.8550545953260561
+    value: 0.9152940177883737
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 42 / on_time
+    baseline: 0.9021990740740741
+    value: 0.9649884259259259
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 42 / optimal
+    baseline: 0.3932291666666667
+    value: 0.4574652777777778
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 42 / reward
+    baseline: 0.8530548298286943
+    value: 0.9153963534303792
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 43 / on_time
+    baseline: 0.90625
+    value: 0.9644097222222222
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 43 / optimal
+    baseline: 0.39554398148148145
+    value: 0.45457175925925924
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 43 / reward
+    baseline: 0.8567723952265304
+    value: 0.9148503660921052
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 44 / on_time
+    baseline: 0.9045138888888888
+    value: 0.9658564814814815
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 44 / optimal
+    baseline: 0.3888888888888889
+    value: 0.45283564814814814
+  - label: Handoff paired / base.handoff2 to grpo.handoff2 / 44 / reward
+    baseline: 0.8553365609229437
+    value: 0.9156353338426365
+  - label: Handoff paired / base.selective to grpo.selective / all / on_time
+    baseline: 0.9552469135802469
+    value: 0.9792631172839507
+  - label: Handoff paired / base.selective to grpo.selective / all / optimal
+    baseline: 0.4489776234567901
+    value: 0.4681712962962963
+  - label: Handoff paired / base.selective to grpo.selective / all / reward
+    baseline: 0.9123070776655644
+    value: 0.9366690554563497
+  - label: Handoff paired / base.selective to grpo.selective / 42 / on_time
+    baseline: 0.9560185185185185
+    value: 0.9791666666666666
+  - label: Handoff paired / base.selective to grpo.selective / 42 / optimal
+    baseline: 0.44907407407407407
+    value: 0.4675925925925926
+  - label: Handoff paired / base.selective to grpo.selective / 42 / reward
+    baseline: 0.9129689936153698
+    value: 0.936553266372224
+  - label: Handoff paired / base.selective to grpo.selective / 43 / on_time
+    baseline: 0.9548611111111112
+    value: 0.9788773148148148
+  - label: Handoff paired / base.selective to grpo.selective / 43 / optimal
+    baseline: 0.44907407407407407
+    value: 0.4681712962962963
+  - label: Handoff paired / base.selective to grpo.selective / 43 / reward
+    baseline: 0.9120170261605047
+    value: 0.936343383163547
+  - label: Handoff paired / base.selective to grpo.selective / 44 / on_time
+    baseline: 0.9548611111111112
+    value: 0.9797453703703703
+  - label: Handoff paired / base.selective to grpo.selective / 44 / optimal
+    baseline: 0.4487847222222222
+    value: 0.46875
+  - label: Handoff paired / base.selective to grpo.selective / 44 / reward
+    baseline: 0.9119352132208186
+    value: 0.9371105168332783
+  - label: Handoff paired / base.plain to repeat.plain / all / on_time
+    baseline: 0.034047067901234566
+    value: 0.7313850308641975
+  - label: Handoff paired / base.plain to repeat.plain / all / optimal
+    baseline: 0.006751543209876543
+    value: 0.5061728395061729
+  - label: Handoff paired / base.plain to repeat.plain / all / reward
+    baseline: 0.029941669303474697
+    value: 0.7135724945232315
+  - label: Handoff paired / base.plain to repeat.plain / 42 / on_time
+    baseline: 0.03443287037037037
+    value: 0.7303240740740741
+  - label: Handoff paired / base.plain to repeat.plain / 42 / optimal
+    baseline: 0.006944444444444444
+    value: 0.5086805555555556
+  - label: Handoff paired / base.plain to repeat.plain / 42 / reward
+    baseline: 0.030086325511230055
+    value: 0.7127207924097424
+  - label: Handoff paired / base.plain to repeat.plain / 43 / on_time
+    baseline: 0.03587962962962963
+    value: 0.7335069444444444
+  - label: Handoff paired / base.plain to repeat.plain / 43 / optimal
+    baseline: 0.007523148148148148
+    value: 0.5023148148148148
+  - label: Handoff paired / base.plain to repeat.plain / 43 / reward
+    baseline: 0.03152094030719863
+    value: 0.7153232434180288
+  - label: Handoff paired / base.plain to repeat.plain / 44 / on_time
+    baseline: 0.031828703703703706
+    value: 0.7303240740740741
+  - label: Handoff paired / base.plain to repeat.plain / 44 / optimal
+    baseline: 0.005787037037037037
+    value: 0.5075231481481481
+  - label: Handoff paired / base.plain to repeat.plain / 44 / reward
+    baseline: 0.028217742091995398
+    value: 0.7126734477419233
+  - label: Handoff paired / base.direct to repeat.direct / all / on_time
+    baseline: 0.6032986111111112
+    value: 0.9126157407407407
+  - label: Handoff paired / base.direct to repeat.direct / all / optimal
+    baseline: 0.11766975308641975
+    value: 0.5850694444444444
+  - label: Handoff paired / base.direct to repeat.direct / all / reward
+    baseline: 0.530835629689476
+    value: 0.884513035045112
+  - label: Handoff paired / base.direct to repeat.direct / 42 / on_time
+    baseline: 0.6024305555555556
+    value: 0.9131944444444444
+  - label: Handoff paired / base.direct to repeat.direct / 42 / optimal
+    baseline: 0.11516203703703703
+    value: 0.5873842592592593
+  - label: Handoff paired / base.direct to repeat.direct / 42 / reward
+    baseline: 0.5295343305420854
+    value: 0.8849844473971663
+  - label: Handoff paired / base.direct to repeat.direct / 43 / on_time
+    baseline: 0.5995370370370371
+    value: 0.9108796296296297
+  - label: Handoff paired / base.direct to repeat.direct / 43 / optimal
+    baseline: 0.12181712962962964
+    value: 0.5813078703703703
+  - label: Handoff paired / base.direct to repeat.direct / 43 / reward
+    baseline: 0.5282299642198285
+    value: 0.8829311231696345
+  - label: Handoff paired / base.direct to repeat.direct / 44 / on_time
+    baseline: 0.6079282407407407
+    value: 0.9137731481481481
+  - label: Handoff paired / base.direct to repeat.direct / 44 / optimal
+    baseline: 0.11603009259259259
+    value: 0.5865162037037037
+  - label: Handoff paired / base.direct to repeat.direct / 44 / reward
+    baseline: 0.5347425943065138
+    value: 0.8856235345685356
+  - label: Handoff paired / base.pair to repeat.pair / all / on_time
+    baseline: 0.8219521604938271
+    value: 0.9682677469135802
+  - label: Handoff paired / base.pair to repeat.pair / all / optimal
+    baseline: 0.16560570987654322
+    value: 0.6122685185185185
+  - label: Handoff paired / base.pair to repeat.pair / all / reward
+    baseline: 0.7237535453296281
+    value: 0.9366424035225456
+  - label: Handoff paired / base.pair to repeat.pair / 42 / on_time
+    baseline: 0.8237847222222222
+    value: 0.9696180555555556
+  - label: Handoff paired / base.pair to repeat.pair / 42 / optimal
+    baseline: 0.16695601851851852
+    value: 0.6145833333333334
+  - label: Handoff paired / base.pair to repeat.pair / 42 / reward
+    baseline: 0.7250342890563062
+    value: 0.9378600423970457
+  - label: Handoff paired / base.pair to repeat.pair / 43 / on_time
+    baseline: 0.8208912037037037
+    value: 0.9673032407407407
+  - label: Handoff paired / base.pair to repeat.pair / 43 / optimal
+    baseline: 0.16927083333333334
+    value: 0.6085069444444444
+  - label: Handoff paired / base.pair to repeat.pair / 43 / reward
+    baseline: 0.7235842221928576
+    value: 0.9357247452868215
+  - label: Handoff paired / base.pair to repeat.pair / 44 / on_time
+    baseline: 0.8211805555555556
+    value: 0.9678819444444444
+  - label: Handoff paired / base.pair to repeat.pair / 44 / optimal
+    baseline: 0.1605902777777778
+    value: 0.6137152777777778
+  - label: Handoff paired / base.pair to repeat.pair / 44 / reward
+    baseline: 0.7226421247397206
+    value: 0.9363424228837696
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / all / on_time
+    baseline: 0.7643711419753086
+    value: 0.9135802469135802
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / all / optimal
+    baseline: 0.32764274691358025
+    value: 0.5807291666666666
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / all / reward
+    baseline: 0.7223921404184038
+    value: 0.8850754596511212
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 42 / on_time
+    baseline: 0.7664930555555556
+    value: 0.9137731481481481
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 42 / optimal
+    baseline: 0.33015046296296297
+    value: 0.5821759259259259
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 42 / reward
+    baseline: 0.724292625785253
+    value: 0.8852383592715816
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 43 / on_time
+    baseline: 0.7653356481481481
+    value: 0.9120370370370371
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 43 / optimal
+    baseline: 0.32957175925925924
+    value: 0.5772569444444444
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 43 / reward
+    baseline: 0.7231018733029155
+    value: 0.883504970304333
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 44 / on_time
+    baseline: 0.7612847222222222
+    value: 0.9149305555555556
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 44 / optimal
+    baseline: 0.32320601851851855
+    value: 0.5827546296296297
+  - label: Handoff paired / base.handoff1 to repeat.handoff1 / 44 / reward
+    baseline: 0.7197819221670428
+    value: 0.8864830493774492
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / all / on_time
+    baseline: 0.904320987654321
+    value: 0.9677854938271605
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / all / optimal
+    baseline: 0.392554012345679
+    value: 0.6102430555555556
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / all / reward
+    baseline: 0.8550545953260561
+    value: 0.9368988244744256
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 42 / on_time
+    baseline: 0.9021990740740741
+    value: 0.9681712962962963
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 42 / optimal
+    baseline: 0.3932291666666667
+    value: 0.6114004629629629
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 42 / reward
+    baseline: 0.8530548298286943
+    value: 0.9372128076679724
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 43 / on_time
+    baseline: 0.90625
+    value: 0.9670138888888888
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 43 / optimal
+    baseline: 0.39554398148148145
+    value: 0.6073495370370371
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 43 / reward
+    baseline: 0.8567723952265304
+    value: 0.9361632383628993
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 44 / on_time
+    baseline: 0.9045138888888888
+    value: 0.9681712962962963
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 44 / optimal
+    baseline: 0.3888888888888889
+    value: 0.6119791666666666
+  - label: Handoff paired / base.handoff2 to repeat.handoff2 / 44 / reward
+    baseline: 0.8553365609229437
+    value: 0.9373204273924053
+  - label: Handoff paired / base.selective to repeat.selective / all / on_time
+    baseline: 0.9552469135802469
+    value: 0.982445987654321
+  - label: Handoff paired / base.selective to repeat.selective / all / optimal
+    baseline: 0.4489776234567901
+    value: 0.478491512345679
+  - label: Handoff paired / base.selective to repeat.selective / all / reward
+    baseline: 0.9123070776655644
+    value: 0.9411131697265775
+  - label: Handoff paired / base.selective to repeat.selective / 42 / on_time
+    baseline: 0.9560185185185185
+    value: 0.9826388888888888
+  - label: Handoff paired / base.selective to repeat.selective / 42 / optimal
+    baseline: 0.44907407407407407
+    value: 0.47858796296296297
+  - label: Handoff paired / base.selective to repeat.selective / 42 / reward
+    baseline: 0.9129689936153698
+    value: 0.9413513815322292
+  - label: Handoff paired / base.selective to repeat.selective / 43 / on_time
+    baseline: 0.9548611111111112
+    value: 0.9820601851851852
+  - label: Handoff paired / base.selective to repeat.selective / 43 / optimal
+    baseline: 0.44907407407407407
+    value: 0.47858796296296297
+  - label: Handoff paired / base.selective to repeat.selective / 43 / reward
+    baseline: 0.9120170261605047
+    value: 0.9407722544814775
+  - label: Handoff paired / base.selective to repeat.selective / 44 / on_time
+    baseline: 0.9548611111111112
+    value: 0.9826388888888888
+  - label: Handoff paired / base.selective to repeat.selective / 44 / optimal
+    baseline: 0.4487847222222222
+    value: 0.4782986111111111
+  - label: Handoff paired / base.selective to repeat.selective / 44 / reward
+    baseline: 0.9119352132208186
+    value: 0.9412158731660258
+  - label: Timed paired / cpu.rule to cpu.retry / all / on_time
+    baseline: 0.9253472222222222
+    value: 0.9722222222222222
+  - label: Timed paired / cpu.rule to cpu.retry / all / optimal
+    baseline: 0.44155092592592593
+    value: 0.44994212962962965
+  - label: Timed paired / cpu.rule to cpu.retry / all / reward
+    baseline: 0.8857460537032695
+    value: 0.9255685592405791
+  - label: Timed paired / cpu.rule to cpu.retry / 42 / on_time
+    baseline: 0.9253472222222222
+    value: 0.9722222222222222
+  - label: Timed paired / cpu.rule to cpu.retry / 42 / optimal
+    baseline: 0.44155092592592593
+    value: 0.44994212962962965
+  - label: Timed paired / cpu.rule to cpu.retry / 42 / reward
+    baseline: 0.8857460537032695
+    value: 0.9255685592405791
+  - label: Timed paired / cpu.rule to cpu.retry / 43 / on_time
+    baseline: 0.9253472222222222
+    value: 0.9722222222222222
+  - label: Timed paired / cpu.rule to cpu.retry / 43 / optimal
+    baseline: 0.44155092592592593
+    value: 0.44994212962962965
+  - label: Timed paired / cpu.rule to cpu.retry / 43 / reward
+    baseline: 0.8857460537032695
+    value: 0.9255685592405791
+  - label: Timed paired / cpu.rule to cpu.retry / 44 / on_time
+    baseline: 0.9253472222222222
+    value: 0.9722222222222222
+  - label: Timed paired / cpu.rule to cpu.retry / 44 / optimal
+    baseline: 0.44155092592592593
+    value: 0.44994212962962965
+  - label: Timed paired / cpu.rule to cpu.retry / 44 / reward
+    baseline: 0.8857460537032695
+    value: 0.9255685592405791
+  - label: Timed paired / cpu.rule to cpu.retry / model requests
+    baseline: 0
+    value: 0
+  - label: Timed paired / cpu.rule to cpu.retry / 42 / workload seconds
+    baseline: 0.1467217930000011
+    value: 0.165948905999997
+  - label: Timed paired / cpu.rule to cpu.retry / 43 / workload seconds
+    baseline: 0.14135785799999923
+    value: 0.15653516199999729
+  - label: Timed paired / cpu.rule to cpu.retry / 44 / workload seconds
+    baseline: 0.14138345299999955
+    value: 0.33857262700000135
+  - label: Timed paired / cpu.rule to cpu.retry / median workload seconds
+    baseline: 0.14138345299999955
+    value: 0.165948905999997
+  - label: Timed paired / cpu.rule to cpu.exact / all / on_time
+    baseline: 0.9253472222222222
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / all / optimal
+    baseline: 0.44155092592592593
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / all / reward
+    baseline: 0.8857460537032695
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 42 / on_time
+    baseline: 0.9253472222222222
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 42 / optimal
+    baseline: 0.44155092592592593
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 42 / reward
+    baseline: 0.8857460537032695
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 43 / on_time
+    baseline: 0.9253472222222222
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 43 / optimal
+    baseline: 0.44155092592592593
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 43 / reward
+    baseline: 0.8857460537032695
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 44 / on_time
+    baseline: 0.9253472222222222
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 44 / optimal
+    baseline: 0.44155092592592593
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / 44 / reward
+    baseline: 0.8857460537032695
+    value: 1.0
+  - label: Timed paired / cpu.rule to cpu.exact / model requests
+    baseline: 0
+    value: 0
+  - label: Timed paired / cpu.rule to cpu.exact / 42 / workload seconds
+    baseline: 0.1467217930000011
+    value: 2.0694585930000002
+  - label: Timed paired / cpu.rule to cpu.exact / 43 / workload seconds
+    baseline: 0.14135785799999923
+    value: 2.0580677289999976
+  - label: Timed paired / cpu.rule to cpu.exact / 44 / workload seconds
+    baseline: 0.14138345299999955
+    value: 2.084304481
+  - label: Timed paired / cpu.rule to cpu.exact / median workload seconds
+    baseline: 0.14138345299999955
+    value: 2.0694585930000002
+  - label: Timed paired / cpu.rule to base.full / all / on_time
+    baseline: 0.9253472222222222
+    value: 0.8219521604938271
+  - label: Timed paired / cpu.rule to base.full / all / optimal
+    baseline: 0.44155092592592593
+    value: 0.16560570987654322
+  - label: Timed paired / cpu.rule to base.full / all / reward
+    baseline: 0.8857460537032695
+    value: 0.7237535453296281
+  - label: Timed paired / cpu.rule to base.full / 42 / on_time
+    baseline: 0.9253472222222222
+    value: 0.8237847222222222
+  - label: Timed paired / cpu.rule to base.full / 42 / optimal
+    baseline: 0.44155092592592593
+    value: 0.16695601851851852
+  - label: Timed paired / cpu.rule to base.full / 42 / reward
+    baseline: 0.8857460537032695
+    value: 0.7250342890563062
+  - label: Timed paired / cpu.rule to base.full / 43 / on_time
+    baseline: 0.9253472222222222
+    value: 0.8208912037037037
+  - label: Timed paired / cpu.rule to base.full / 43 / optimal
+    baseline: 0.44155092592592593
+    value: 0.16927083333333334
+  - label: Timed paired / cpu.rule to base.full / 43 / reward
+    baseline: 0.8857460537032695
+    value: 0.7235842221928576
+  - label: Timed paired / cpu.rule to base.full / 44 / on_time
+    baseline: 0.9253472222222222
+    value: 0.8211805555555556
+  - label: Timed paired / cpu.rule to base.full / 44 / optimal
+    baseline: 0.44155092592592593
+    value: 0.1605902777777778
+  - label: Timed paired / cpu.rule to base.full / 44 / reward
+    baseline: 0.8857460537032695
+    value: 0.7226421247397206
+  - label: Timed paired / cpu.rule to base.full / model requests
+    baseline: 0
+    value: 3456
+  - label: Timed paired / cpu.rule to base.full / 42 / workload seconds
+    baseline: 0.1467217930000011
+    value: 46.987155856
+  - label: Timed paired / cpu.rule to base.full / 43 / workload seconds
+    baseline: 0.14135785799999923
+    value: 46.161295838
+  - label: Timed paired / cpu.rule to base.full / 44 / workload seconds
+    baseline: 0.14138345299999955
+    value: 46.256271959
+  - label: Timed paired / cpu.rule to base.full / median workload seconds
+    baseline: 0.14138345299999955
+    value: 46.256271959
+  - label: Timed paired / base.full to base.selective / all / on_time
+    baseline: 0.8219521604938271
+    value: 0.9548611111111112
+  - label: Timed paired / base.full to base.selective / all / optimal
+    baseline: 0.16560570987654322
+    value: 0.4495563271604938
+  - label: Timed paired / base.full to base.selective / all / reward
+    baseline: 0.7237535453296281
+    value: 0.9120999709892422
+  - label: Timed paired / base.full to base.selective / 42 / on_time
+    baseline: 0.8237847222222222
+    value: 0.9539930555555556
+  - label: Timed paired / base.full to base.selective / 42 / optimal
+    baseline: 0.16695601851851852
+    value: 0.4496527777777778
+  - label: Timed paired / base.full to base.selective / 42 / reward
+    baseline: 0.7250342890563062
+    value: 0.9112975527090583
+  - label: Timed paired / base.full to base.selective / 43 / on_time
+    baseline: 0.8208912037037037
+    value: 0.9551504629629629
+  - label: Timed paired / base.full to base.selective / 43 / optimal
+    baseline: 0.16927083333333334
+    value: 0.44936342592592593
+  - label: Timed paired / base.full to base.selective / 43 / reward
+    baseline: 0.7235842221928576
+    value: 0.912476318633471
+  - label: Timed paired / base.full to base.selective / 44 / on_time
+    baseline: 0.8211805555555556
+    value: 0.9554398148148148
+  - label: Timed paired / base.full to base.selective / 44 / optimal
+    baseline: 0.1605902777777778
+    value: 0.4496527777777778
+  - label: Timed paired / base.full to base.selective / 44 / reward
+    baseline: 0.7226421247397206
+    value: 0.9125260416251971
+  - label: Timed paired / base.full to base.selective / model requests
+    baseline: 3456
+    value: 258
+  - label: Timed paired / base.full to base.selective / 42 / workload seconds
+    baseline: 46.987155856
+    value: 4.060138818000013
+  - label: Timed paired / base.full to base.selective / 43 / workload seconds
+    baseline: 46.161295838
+    value: 3.6963062869999987
+  - label: Timed paired / base.full to base.selective / 44 / workload seconds
+    baseline: 46.256271959
+    value: 3.7525623280000104
+  - label: Timed paired / base.full to base.selective / median workload seconds
+    baseline: 46.256271959
+    value: 3.7525623280000104
+  - label: Timed paired / base.full to grpo.full / all / on_time
+    baseline: 0.8219521604938271
+    value: 0.9640239197530864
+  - label: Timed paired / base.full to grpo.full / all / optimal
+    baseline: 0.16560570987654322
+    value: 0.4444444444444444
+  - label: Timed paired / base.full to grpo.full / all / reward
+    baseline: 0.7237535453296281
+    value: 0.9124810271594055
+  - label: Timed paired / base.full to grpo.full / 42 / on_time
+    baseline: 0.8237847222222222
+    value: 0.9646990740740741
+  - label: Timed paired / base.full to grpo.full / 42 / optimal
+    baseline: 0.16695601851851852
+    value: 0.4464699074074074
+  - label: Timed paired / base.full to grpo.full / 42 / reward
+    baseline: 0.7250342890563062
+    value: 0.9132818312138835
+  - label: Timed paired / base.full to grpo.full / 43 / on_time
+    baseline: 0.8208912037037037
+    value: 0.9629629629629629
+  - label: Timed paired / base.full to grpo.full / 43 / optimal
+    baseline: 0.16927083333333334
+    value: 0.4441550925925926
+  - label: Timed paired / base.full to grpo.full / 43 / reward
+    baseline: 0.7235842221928576
+    value: 0.9116386641202439
+  - label: Timed paired / base.full to grpo.full / 44 / on_time
+    baseline: 0.8211805555555556
+    value: 0.9644097222222222
+  - label: Timed paired / base.full to grpo.full / 44 / optimal
+    baseline: 0.1605902777777778
+    value: 0.4427083333333333
+  - label: Timed paired / base.full to grpo.full / 44 / reward
+    baseline: 0.7226421247397206
+    value: 0.9125225861440895
+  - label: Timed paired / base.full to grpo.full / model requests
+    baseline: 3456
+    value: 3456
+  - label: Timed paired / base.full to grpo.full / 42 / workload seconds
+    baseline: 46.987155856
+    value: 46.953558430999976
+  - label: Timed paired / base.full to grpo.full / 43 / workload seconds
+    baseline: 46.161295838
+    value: 46.562966381000024
+  - label: Timed paired / base.full to grpo.full / 44 / workload seconds
+    baseline: 46.256271959
+    value: 46.53329122300005
+  - label: Timed paired / base.full to grpo.full / median workload seconds
+    baseline: 46.256271959
+    value: 46.562966381000024
+  - label: Timed paired / grpo.full to grpo.selective / all / on_time
+    baseline: 0.9640239197530864
+    value: 0.9788773148148148
+  - label: Timed paired / grpo.full to grpo.selective / all / optimal
+    baseline: 0.4444444444444444
+    value: 0.46884645061728397
+  - label: Timed paired / grpo.full to grpo.selective / all / reward
+    baseline: 0.9124810271594055
+    value: 0.9364308367706122
+  - label: Timed paired / grpo.full to grpo.selective / 42 / on_time
+    baseline: 0.9646990740740741
+    value: 0.9794560185185185
+  - label: Timed paired / grpo.full to grpo.selective / 42 / optimal
+    baseline: 0.4464699074074074
+    value: 0.4699074074074074
+  - label: Timed paired / grpo.full to grpo.selective / 42 / reward
+    baseline: 0.9132818312138835
+    value: 0.9371591327056953
+  - label: Timed paired / grpo.full to grpo.selective / 43 / on_time
+    baseline: 0.9629629629629629
+    value: 0.9791666666666666
+  - label: Timed paired / grpo.full to grpo.selective / 43 / optimal
+    baseline: 0.4441550925925926
+    value: 0.4681712962962963
+  - label: Timed paired / grpo.full to grpo.selective / 43 / reward
+    baseline: 0.9116386641202439
+    value: 0.9364766083587885
+  - label: Timed paired / grpo.full to grpo.selective / 44 / on_time
+    baseline: 0.9644097222222222
+    value: 0.9780092592592593
+  - label: Timed paired / grpo.full to grpo.selective / 44 / optimal
+    baseline: 0.4427083333333333
+    value: 0.46846064814814814
+  - label: Timed paired / grpo.full to grpo.selective / 44 / reward
+    baseline: 0.9125225861440895
+    value: 0.9356567692473532
+  - label: Timed paired / grpo.full to grpo.selective / model requests
+    baseline: 3456
+    value: 258
+  - label: Timed paired / grpo.full to grpo.selective / 42 / workload seconds
+    baseline: 46.953558430999976
+    value: 3.772360182
+  - label: Timed paired / grpo.full to grpo.selective / 43 / workload seconds
+    baseline: 46.562966381000024
+    value: 3.7452864499999805
+  - label: Timed paired / grpo.full to grpo.selective / 44 / workload seconds
+    baseline: 46.53329122300005
+    value: 3.734937709999997
+  - label: Timed paired / grpo.full to grpo.selective / median workload seconds
+    baseline: 46.562966381000024
+    value: 3.7452864499999805
+  - label: Timed paired / cpu.retry to grpo.selective / all / on_time
+    baseline: 0.9722222222222222
+    value: 0.9788773148148148
+  - label: Timed paired / cpu.retry to grpo.selective / all / optimal
+    baseline: 0.44994212962962965
+    value: 0.46884645061728397
+  - label: Timed paired / cpu.retry to grpo.selective / all / reward
+    baseline: 0.9255685592405791
+    value: 0.9364308367706122
+  - label: Timed paired / cpu.retry to grpo.selective / 42 / on_time
+    baseline: 0.9722222222222222
+    value: 0.9794560185185185
+  - label: Timed paired / cpu.retry to grpo.selective / 42 / optimal
+    baseline: 0.44994212962962965
+    value: 0.4699074074074074
+  - label: Timed paired / cpu.retry to grpo.selective / 42 / reward
+    baseline: 0.9255685592405791
+    value: 0.9371591327056953
+  - label: Timed paired / cpu.retry to grpo.selective / 43 / on_time
+    baseline: 0.9722222222222222
+    value: 0.9791666666666666
+  - label: Timed paired / cpu.retry to grpo.selective / 43 / optimal
+    baseline: 0.44994212962962965
+    value: 0.4681712962962963
+  - label: Timed paired / cpu.retry to grpo.selective / 43 / reward
+    baseline: 0.9255685592405791
+    value: 0.9364766083587885
+  - label: Timed paired / cpu.retry to grpo.selective / 44 / on_time
+    baseline: 0.9722222222222222
+    value: 0.9780092592592593
+  - label: Timed paired / cpu.retry to grpo.selective / 44 / optimal
+    baseline: 0.44994212962962965
+    value: 0.46846064814814814
+  - label: Timed paired / cpu.retry to grpo.selective / 44 / reward
+    baseline: 0.9255685592405791
+    value: 0.9356567692473532
+  - label: Handoff street / rule.pair to grpo.pair / all / on_time
+    baseline: 0.9283854166666666
+    value: 0.9713541666666666
+  - label: Handoff street / rule.pair to grpo.pair / all / optimal
+    baseline: 0.296875
+    value: 0.21571180555555555
+  - label: Handoff street / rule.pair to grpo.pair / all / reward
+    baseline: 0.8571711062913353
+    value: 0.8589899433426553
+  - label: Handoff street / rule.pair to grpo.pair / 42 / on_time
+    baseline: 0.9283854166666666
+    value: 0.97265625
+  - label: Handoff street / rule.pair to grpo.pair / 42 / optimal
+    baseline: 0.296875
+    value: 0.21875
+  - label: Handoff street / rule.pair to grpo.pair / 42 / reward
+    baseline: 0.8571711062913353
+    value: 0.8611126555996592
+  - label: Handoff street / rule.pair to grpo.pair / 43 / on_time
+    baseline: 0.9283854166666666
+    value: 0.9700520833333334
+  - label: Handoff street / rule.pair to grpo.pair / 43 / optimal
+    baseline: 0.296875
+    value: 0.21484375
+  - label: Handoff street / rule.pair to grpo.pair / 43 / reward
+    baseline: 0.8571711062913353
+    value: 0.8575046994696494
+  - label: Handoff street / rule.pair to grpo.pair / 44 / on_time
+    baseline: 0.9283854166666666
+    value: 0.9713541666666666
+  - label: Handoff street / rule.pair to grpo.pair / 44 / optimal
+    baseline: 0.296875
+    value: 0.21354166666666666
+  - label: Handoff street / rule.pair to grpo.pair / 44 / reward
+    baseline: 0.8571711062913353
+    value: 0.8583524749586574
+  - label: Handoff street / rule.direct to rule.pair / all / on_time
+    baseline: 0.80078125
+    value: 0.9283854166666666
+  - label: Handoff street / rule.direct to rule.pair / all / optimal
+    baseline: 0.24348958333333334
+    value: 0.296875
+  - label: Handoff street / rule.direct to rule.pair / all / reward
+    baseline: 0.7393830130474218
+    value: 0.8571711062913353
+  - label: Handoff street / rule.pair to rule.urgent / all / on_time
+    baseline: 0.9283854166666666
+    value: 0.9765625
+  - label: Handoff street / rule.pair to rule.urgent / all / optimal
+    baseline: 0.296875
+    value: 0.055989583333333336
+  - label: Handoff street / rule.pair to rule.urgent / all / reward
+    baseline: 0.8571711062913353
+    value: 0.7220786836601193
+  - label: Handoff street / rule.pair to rule.retry / all / on_time
+    baseline: 0.9283854166666666
+    value: 0.99609375
+  - label: Handoff street / rule.pair to rule.retry / all / optimal
+    baseline: 0.296875
+    value: 0.3046875
+  - label: Handoff street / rule.pair to rule.retry / all / reward
+    baseline: 0.8571711062913353
+    value: 0.9100972413369949
+  - label: Handoff street / rule.pair to base.plain / all / on_time
+    baseline: 0.9283854166666666
+    value: 0.06770833333333333
+  - label: Handoff street / rule.pair to base.plain / all / optimal
+    baseline: 0.296875
+    value: 0.0078125
+  - label: Handoff street / rule.pair to base.plain / all / reward
+    baseline: 0.8571711062913353
+    value: 0.05546071807767226
+  - label: Handoff street / rule.pair to base.plain / 42 / on_time
+    baseline: 0.9283854166666666
+    value: 0.07161458333333333
+  - label: Handoff street / rule.pair to base.plain / 42 / optimal
+    baseline: 0.296875
+    value: 0.01171875
+  - label: Handoff street / rule.pair to base.plain / 42 / reward
+    baseline: 0.8571711062913353
+    value: 0.05933319029565325
+  - label: Handoff street / rule.pair to base.plain / 43 / on_time
+    baseline: 0.9283854166666666
+    value: 0.06380208333333333
+  - label: Handoff street / rule.pair to base.plain / 43 / optimal
+    baseline: 0.296875
+    value: 0.006510416666666667
+  - label: Handoff street / rule.pair to base.plain / 43 / reward
+    baseline: 0.8571711062913353
+    value: 0.051709441071406785
+  - label: Handoff street / rule.pair to base.plain / 44 / on_time
+    baseline: 0.9283854166666666
+    value: 0.06770833333333333
+  - label: Handoff street / rule.pair to base.plain / 44 / optimal
+    baseline: 0.296875
+    value: 0.005208333333333333
+  - label: Handoff street / rule.pair to base.plain / 44 / reward
+    baseline: 0.8571711062913353
+    value: 0.05533952286595673
+  - label: Handoff street / base.plain to base.direct / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.6189236111111112
+  - label: Handoff street / base.plain to base.direct / all / optimal
+    baseline: 0.0078125
+    value: 0.048177083333333336
+  - label: Handoff street / base.plain to base.direct / all / reward
+    baseline: 0.05546071807767226
+    value: 0.48543350289533005
+  - label: Handoff street / base.plain to base.direct / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.6236979166666666
+  - label: Handoff street / base.plain to base.direct / 42 / optimal
+    baseline: 0.01171875
+    value: 0.046875
+  - label: Handoff street / base.plain to base.direct / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.4904197255367082
+  - label: Handoff street / base.plain to base.direct / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.6276041666666666
+  - label: Handoff street / base.plain to base.direct / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.045572916666666664
+  - label: Handoff street / base.plain to base.direct / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.49026078131402656
+  - label: Handoff street / base.plain to base.direct / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.60546875
+  - label: Handoff street / base.plain to base.direct / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.052083333333333336
+  - label: Handoff street / base.plain to base.direct / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.4756200018352556
+  - label: Handoff street / base.plain to base.pair / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.9088541666666666
+  - label: Handoff street / base.plain to base.pair / all / optimal
+    baseline: 0.0078125
+    value: 0.07335069444444445
+  - label: Handoff street / base.plain to base.pair / all / reward
+    baseline: 0.05546071807767226
+    value: 0.7115886669060415
+  - label: Handoff street / base.plain to base.pair / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.9127604166666666
+  - label: Handoff street / base.plain to base.pair / 42 / optimal
+    baseline: 0.01171875
+    value: 0.06901041666666667
+  - label: Handoff street / base.plain to base.pair / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.7126001432679588
+  - label: Handoff street / base.plain to base.pair / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.91015625
+  - label: Handoff street / base.plain to base.pair / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.07291666666666667
+  - label: Handoff street / base.plain to base.pair / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.7114552182785827
+  - label: Handoff street / base.plain to base.pair / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.9036458333333334
+  - label: Handoff street / base.plain to base.pair / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.078125
+  - label: Handoff street / base.plain to base.pair / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.7107106391715831
+  - label: Handoff street / base.plain to base.handoff1 / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.7313368055555556
+  - label: Handoff street / base.plain to base.handoff1 / all / optimal
+    baseline: 0.0078125
+    value: 0.1796875
+  - label: Handoff street / base.plain to base.handoff1 / all / reward
+    baseline: 0.05546071807767226
+    value: 0.6484394230634771
+  - label: Handoff street / base.plain to base.handoff1 / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.7434895833333334
+  - label: Handoff street / base.plain to base.handoff1 / 42 / optimal
+    baseline: 0.01171875
+    value: 0.19010416666666666
+  - label: Handoff street / base.plain to base.handoff1 / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.6608329063792474
+  - label: Handoff street / base.plain to base.handoff1 / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.71484375
+  - label: Handoff street / base.plain to base.handoff1 / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.16796875
+  - label: Handoff street / base.plain to base.handoff1 / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.6325437483927062
+  - label: Handoff street / base.plain to base.handoff1 / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.7356770833333334
+  - label: Handoff street / base.plain to base.handoff1 / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.18098958333333334
+  - label: Handoff street / base.plain to base.handoff1 / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.6519416144184779
+  - label: Handoff street / base.plain to base.handoff2 / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.9197048611111112
+  - label: Handoff street / base.plain to base.handoff2 / all / optimal
+    baseline: 0.0078125
+    value: 0.23741319444444445
+  - label: Handoff street / base.plain to base.handoff2 / all / reward
+    baseline: 0.05546071807767226
+    value: 0.8175537590068148
+  - label: Handoff street / base.plain to base.handoff2 / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.921875
+  - label: Handoff street / base.plain to base.handoff2 / 42 / optimal
+    baseline: 0.01171875
+    value: 0.24088541666666666
+  - label: Handoff street / base.plain to base.handoff2 / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.8206609598906938
+  - label: Handoff street / base.plain to base.handoff2 / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.9153645833333334
+  - label: Handoff street / base.plain to base.handoff2 / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.23046875
+  - label: Handoff street / base.plain to base.handoff2 / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.8115464723569176
+  - label: Handoff street / base.plain to base.handoff2 / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.921875
+  - label: Handoff street / base.plain to base.handoff2 / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.24088541666666666
+  - label: Handoff street / base.plain to base.handoff2 / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.8204538447728331
+  - label: Handoff street / base.plain to base.selective / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.9709201388888888
+  - label: Handoff street / base.plain to base.selective / all / optimal
+    baseline: 0.0078125
+    value: 0.3012152777777778
+  - label: Handoff street / base.plain to base.selective / all / reward
+    baseline: 0.05546071807767226
+    value: 0.8916691032740819
+  - label: Handoff street / base.plain to base.selective / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.9739583333333334
+  - label: Handoff street / base.plain to base.selective / 42 / optimal
+    baseline: 0.01171875
+    value: 0.30078125
+  - label: Handoff street / base.plain to base.selective / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.8938743986027218
+  - label: Handoff street / base.plain to base.selective / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.96875
+  - label: Handoff street / base.plain to base.selective / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.30078125
+  - label: Handoff street / base.plain to base.selective / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.8899625621971455
+  - label: Handoff street / base.plain to base.selective / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.9700520833333334
+  - label: Handoff street / base.plain to base.selective / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.3020833333333333
+  - label: Handoff street / base.plain to base.selective / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.8911703490223787
+  - label: Handoff street / base.plain to sft.plain / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.6449652777777778
+  - label: Handoff street / base.plain to sft.plain / all / optimal
+    baseline: 0.0078125
+    value: 0.22569444444444445
+  - label: Handoff street / base.plain to sft.plain / all / reward
+    baseline: 0.05546071807767226
+    value: 0.597473422588139
+  - label: Handoff street / base.plain to sft.plain / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.640625
+  - label: Handoff street / base.plain to sft.plain / 42 / optimal
+    baseline: 0.01171875
+    value: 0.22526041666666666
+  - label: Handoff street / base.plain to sft.plain / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.5941756523350913
+  - label: Handoff street / base.plain to sft.plain / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.65234375
+  - label: Handoff street / base.plain to sft.plain / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.234375
+  - label: Handoff street / base.plain to sft.plain / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.6045951263753327
+  - label: Handoff street / base.plain to sft.plain / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.6419270833333334
+  - label: Handoff street / base.plain to sft.plain / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.21744791666666666
+  - label: Handoff street / base.plain to sft.plain / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.5936494890539928
+  - label: Handoff street / base.direct to sft.direct / all / on_time
+    baseline: 0.6189236111111112
+    value: 0.8875868055555556
+  - label: Handoff street / base.direct to sft.direct / all / optimal
+    baseline: 0.048177083333333336
+    value: 0.2703993055555556
+  - label: Handoff street / base.direct to sft.direct / all / reward
+    baseline: 0.48543350289533005
+    value: 0.8100309021322016
+  - label: Handoff street / base.direct to sft.direct / 42 / on_time
+    baseline: 0.6236979166666666
+    value: 0.8854166666666666
+  - label: Handoff street / base.direct to sft.direct / 42 / optimal
+    baseline: 0.046875
+    value: 0.2643229166666667
+  - label: Handoff street / base.direct to sft.direct / 42 / reward
+    baseline: 0.4904197255367082
+    value: 0.8075387547855543
+  - label: Handoff street / base.direct to sft.direct / 43 / on_time
+    baseline: 0.6276041666666666
+    value: 0.8919270833333334
+  - label: Handoff street / base.direct to sft.direct / 43 / optimal
+    baseline: 0.045572916666666664
+    value: 0.2786458333333333
+  - label: Handoff street / base.direct to sft.direct / 43 / reward
+    baseline: 0.49026078131402656
+    value: 0.8142336444200513
+  - label: Handoff street / base.direct to sft.direct / 44 / on_time
+    baseline: 0.60546875
+    value: 0.8854166666666666
+  - label: Handoff street / base.direct to sft.direct / 44 / optimal
+    baseline: 0.052083333333333336
+    value: 0.2682291666666667
+  - label: Handoff street / base.direct to sft.direct / 44 / reward
+    baseline: 0.4756200018352556
+    value: 0.8083203071909995
+  - label: Handoff street / base.pair to sft.pair / all / on_time
+    baseline: 0.9088541666666666
+    value: 0.9592013888888888
+  - label: Handoff street / base.pair to sft.pair / all / optimal
+    baseline: 0.07335069444444445
+    value: 0.2786458333333333
+  - label: Handoff street / base.pair to sft.pair / all / reward
+    baseline: 0.7115886669060415
+    value: 0.8709271936525935
+  - label: Handoff street / base.pair to sft.pair / 42 / on_time
+    baseline: 0.9127604166666666
+    value: 0.9557291666666666
+  - label: Handoff street / base.pair to sft.pair / 42 / optimal
+    baseline: 0.06901041666666667
+    value: 0.2708333333333333
+  - label: Handoff street / base.pair to sft.pair / 42 / reward
+    baseline: 0.7126001432679588
+    value: 0.8669922709695072
+  - label: Handoff street / base.pair to sft.pair / 43 / on_time
+    baseline: 0.91015625
+    value: 0.9635416666666666
+  - label: Handoff street / base.pair to sft.pair / 43 / optimal
+    baseline: 0.07291666666666667
+    value: 0.2864583333333333
+  - label: Handoff street / base.pair to sft.pair / 43 / reward
+    baseline: 0.7114552182785827
+    value: 0.8751289589849459
+  - label: Handoff street / base.pair to sft.pair / 44 / on_time
+    baseline: 0.9036458333333334
+    value: 0.9583333333333334
+  - label: Handoff street / base.pair to sft.pair / 44 / optimal
+    baseline: 0.078125
+    value: 0.2786458333333333
+  - label: Handoff street / base.pair to sft.pair / 44 / reward
+    baseline: 0.7107106391715831
+    value: 0.8706603510033273
+  - label: Handoff street / base.handoff1 to sft.handoff1 / all / on_time
+    baseline: 0.7313368055555556
+    value: 0.8862847222222222
+  - label: Handoff street / base.handoff1 to sft.handoff1 / all / optimal
+    baseline: 0.1796875
+    value: 0.2747395833333333
+  - label: Handoff street / base.handoff1 to sft.handoff1 / all / reward
+    baseline: 0.6484394230634771
+    value: 0.8115015336086473
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 42 / on_time
+    baseline: 0.7434895833333334
+    value: 0.87890625
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 42 / optimal
+    baseline: 0.19010416666666666
+    value: 0.2734375
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 42 / reward
+    baseline: 0.6608329063792474
+    value: 0.805400950515791
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 43 / on_time
+    baseline: 0.71484375
+    value: 0.8958333333333334
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 43 / optimal
+    baseline: 0.16796875
+    value: 0.2825520833333333
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 43 / reward
+    baseline: 0.6325437483927062
+    value: 0.8203718781208679
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 44 / on_time
+    baseline: 0.7356770833333334
+    value: 0.8841145833333334
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 44 / optimal
+    baseline: 0.18098958333333334
+    value: 0.2682291666666667
+  - label: Handoff street / base.handoff1 to sft.handoff1 / 44 / reward
+    baseline: 0.6519416144184779
+    value: 0.8087317721892829
+  - label: Handoff street / base.handoff2 to sft.handoff2 / all / on_time
+    baseline: 0.9197048611111112
+    value: 0.9600694444444444
+  - label: Handoff street / base.handoff2 to sft.handoff2 / all / optimal
+    baseline: 0.23741319444444445
+    value: 0.3016493055555556
+  - label: Handoff street / base.handoff2 to sft.handoff2 / all / reward
+    baseline: 0.8175537590068148
+    value: 0.8791385597552116
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 42 / on_time
+    baseline: 0.921875
+    value: 0.953125
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 42 / optimal
+    baseline: 0.24088541666666666
+    value: 0.30078125
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 42 / reward
+    baseline: 0.8206609598906938
+    value: 0.8734547366781067
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 43 / on_time
+    baseline: 0.9153645833333334
+    value: 0.9661458333333334
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 43 / optimal
+    baseline: 0.23046875
+    value: 0.3072916666666667
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 43 / reward
+    baseline: 0.8115464723569176
+    value: 0.8843973428474453
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 44 / on_time
+    baseline: 0.921875
+    value: 0.9609375
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 44 / optimal
+    baseline: 0.24088541666666666
+    value: 0.296875
+  - label: Handoff street / base.handoff2 to sft.handoff2 / 44 / reward
+    baseline: 0.8204538447728331
+    value: 0.8795635997400829
+  - label: Handoff street / base.selective to sft.selective / all / on_time
+    baseline: 0.9709201388888888
+    value: 0.9839409722222222
+  - label: Handoff street / base.selective to sft.selective / all / optimal
+    baseline: 0.3012152777777778
+    value: 0.3168402777777778
+  - label: Handoff street / base.selective to sft.selective / all / reward
+    baseline: 0.8916691032740819
+    value: 0.9079333778758484
+  - label: Handoff street / base.selective to sft.selective / 42 / on_time
+    baseline: 0.9739583333333334
+    value: 0.9817708333333334
+  - label: Handoff street / base.selective to sft.selective / 42 / optimal
+    baseline: 0.30078125
+    value: 0.31640625
+  - label: Handoff street / base.selective to sft.selective / 42 / reward
+    baseline: 0.8938743986027218
+    value: 0.9059364517968959
+  - label: Handoff street / base.selective to sft.selective / 43 / on_time
+    baseline: 0.96875
+    value: 0.9856770833333334
+  - label: Handoff street / base.selective to sft.selective / 43 / optimal
+    baseline: 0.30078125
+    value: 0.3177083333333333
+  - label: Handoff street / base.selective to sft.selective / 43 / reward
+    baseline: 0.8899625621971455
+    value: 0.9097068022460176
+  - label: Handoff street / base.selective to sft.selective / 44 / on_time
+    baseline: 0.9700520833333334
+    value: 0.984375
+  - label: Handoff street / base.selective to sft.selective / 44 / optimal
+    baseline: 0.3020833333333333
+    value: 0.31640625
+  - label: Handoff street / base.selective to sft.selective / 44 / reward
+    baseline: 0.8911703490223787
+    value: 0.9081568795846314
+  - label: Handoff street / base.plain to grpo.plain / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.7534722222222222
+  - label: Handoff street / base.plain to grpo.plain / all / optimal
+    baseline: 0.0078125
+    value: 0.19227430555555555
+  - label: Handoff street / base.plain to grpo.plain / all / reward
+    baseline: 0.05546071807767226
+    value: 0.6777385976214537
+  - label: Handoff street / base.plain to grpo.plain / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.7513020833333334
+  - label: Handoff street / base.plain to grpo.plain / 42 / optimal
+    baseline: 0.01171875
+    value: 0.1953125
+  - label: Handoff street / base.plain to grpo.plain / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.6767672502632324
+  - label: Handoff street / base.plain to grpo.plain / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.7473958333333334
+  - label: Handoff street / base.plain to grpo.plain / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.19140625
+  - label: Handoff street / base.plain to grpo.plain / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.67330097176658
+  - label: Handoff street / base.plain to grpo.plain / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.76171875
+  - label: Handoff street / base.plain to grpo.plain / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.19010416666666666
+  - label: Handoff street / base.plain to grpo.plain / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.6831475708345488
+  - label: Handoff street / base.direct to grpo.direct / all / on_time
+    baseline: 0.6189236111111112
+    value: 0.9175347222222222
+  - label: Handoff street / base.direct to grpo.direct / all / optimal
+    baseline: 0.048177083333333336
+    value: 0.20963541666666666
+  - label: Handoff street / base.direct to grpo.direct / all / reward
+    baseline: 0.48543350289533005
+    value: 0.8139594421887377
+  - label: Handoff street / base.direct to grpo.direct / 42 / on_time
+    baseline: 0.6236979166666666
+    value: 0.91796875
+  - label: Handoff street / base.direct to grpo.direct / 42 / optimal
+    baseline: 0.046875
+    value: 0.21223958333333334
+  - label: Handoff street / base.direct to grpo.direct / 42 / reward
+    baseline: 0.4904197255367082
+    value: 0.8153711605655444
+  - label: Handoff street / base.direct to grpo.direct / 43 / on_time
+    baseline: 0.6276041666666666
+    value: 0.9153645833333334
+  - label: Handoff street / base.direct to grpo.direct / 43 / optimal
+    baseline: 0.045572916666666664
+    value: 0.20963541666666666
+  - label: Handoff street / base.direct to grpo.direct / 43 / reward
+    baseline: 0.49026078131402656
+    value: 0.8123370814999427
+  - label: Handoff street / base.direct to grpo.direct / 44 / on_time
+    baseline: 0.60546875
+    value: 0.9192708333333334
+  - label: Handoff street / base.direct to grpo.direct / 44 / optimal
+    baseline: 0.052083333333333336
+    value: 0.20703125
+  - label: Handoff street / base.direct to grpo.direct / 44 / reward
+    baseline: 0.4756200018352556
+    value: 0.8141700845007261
+  - label: Handoff street / base.pair to grpo.pair / all / on_time
+    baseline: 0.9088541666666666
+    value: 0.9713541666666666
+  - label: Handoff street / base.pair to grpo.pair / all / optimal
+    baseline: 0.07335069444444445
+    value: 0.21571180555555555
+  - label: Handoff street / base.pair to grpo.pair / all / reward
+    baseline: 0.7115886669060415
+    value: 0.8589899433426553
+  - label: Handoff street / base.pair to grpo.pair / 42 / on_time
+    baseline: 0.9127604166666666
+    value: 0.97265625
+  - label: Handoff street / base.pair to grpo.pair / 42 / optimal
+    baseline: 0.06901041666666667
+    value: 0.21875
+  - label: Handoff street / base.pair to grpo.pair / 42 / reward
+    baseline: 0.7126001432679588
+    value: 0.8611126555996592
+  - label: Handoff street / base.pair to grpo.pair / 43 / on_time
+    baseline: 0.91015625
+    value: 0.9700520833333334
+  - label: Handoff street / base.pair to grpo.pair / 43 / optimal
+    baseline: 0.07291666666666667
+    value: 0.21484375
+  - label: Handoff street / base.pair to grpo.pair / 43 / reward
+    baseline: 0.7114552182785827
+    value: 0.8575046994696494
+  - label: Handoff street / base.pair to grpo.pair / 44 / on_time
+    baseline: 0.9036458333333334
+    value: 0.9713541666666666
+  - label: Handoff street / base.pair to grpo.pair / 44 / optimal
+    baseline: 0.078125
+    value: 0.21354166666666666
+  - label: Handoff street / base.pair to grpo.pair / 44 / reward
+    baseline: 0.7107106391715831
+    value: 0.8583524749586574
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / all / on_time
+    baseline: 0.7313368055555556
+    value: 0.9045138888888888
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / all / optimal
+    baseline: 0.1796875
+    value: 0.2222222222222222
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / all / reward
+    baseline: 0.6484394230634771
+    value: 0.8083711457337872
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 42 / on_time
+    baseline: 0.7434895833333334
+    value: 0.90625
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 42 / optimal
+    baseline: 0.19010416666666666
+    value: 0.22786458333333334
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 42 / reward
+    baseline: 0.6608329063792474
+    value: 0.811313394124021
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 43 / on_time
+    baseline: 0.71484375
+    value: 0.9010416666666666
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 43 / optimal
+    baseline: 0.16796875
+    value: 0.22265625
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 43 / reward
+    baseline: 0.6325437483927062
+    value: 0.805818071205146
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 44 / on_time
+    baseline: 0.7356770833333334
+    value: 0.90625
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 44 / optimal
+    baseline: 0.18098958333333334
+    value: 0.21614583333333334
+  - label: Handoff street / base.handoff1 to grpo.handoff1 / 44 / reward
+    baseline: 0.6519416144184779
+    value: 0.8079819718721946
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / all / on_time
+    baseline: 0.9197048611111112
+    value: 0.9704861111111112
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / all / optimal
+    baseline: 0.23741319444444445
+    value: 0.24348958333333334
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / all / reward
+    baseline: 0.8175537590068148
+    value: 0.8665808585706436
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 42 / on_time
+    baseline: 0.921875
+    value: 0.9700520833333334
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 42 / optimal
+    baseline: 0.24088541666666666
+    value: 0.24869791666666666
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 42 / reward
+    baseline: 0.8206609598906938
+    value: 0.8673633977461125
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 43 / on_time
+    baseline: 0.9153645833333334
+    value: 0.96875
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 43 / optimal
+    baseline: 0.23046875
+    value: 0.24479166666666666
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 43 / reward
+    baseline: 0.8115464723569176
+    value: 0.8654909908319475
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 44 / on_time
+    baseline: 0.921875
+    value: 0.97265625
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 44 / optimal
+    baseline: 0.24088541666666666
+    value: 0.23697916666666666
+  - label: Handoff street / base.handoff2 to grpo.handoff2 / 44 / reward
+    baseline: 0.8204538447728331
+    value: 0.8668881871338711
+  - label: Handoff street / base.selective to grpo.selective / all / on_time
+    baseline: 0.9709201388888888
+    value: 0.9900173611111112
+  - label: Handoff street / base.selective to grpo.selective / all / optimal
+    baseline: 0.3012152777777778
+    value: 0.3142361111111111
+  - label: Handoff street / base.selective to grpo.selective / all / reward
+    baseline: 0.8916691032740819
+    value: 0.9117597903675426
+  - label: Handoff street / base.selective to grpo.selective / 42 / on_time
+    baseline: 0.9739583333333334
+    value: 0.9895833333333334
+  - label: Handoff street / base.selective to grpo.selective / 42 / optimal
+    baseline: 0.30078125
+    value: 0.3138020833333333
+  - label: Handoff street / base.selective to grpo.selective / 42 / reward
+    baseline: 0.8938743986027218
+    value: 0.9110731168439704
+  - label: Handoff street / base.selective to grpo.selective / 43 / on_time
+    baseline: 0.96875
+    value: 0.98828125
+  - label: Handoff street / base.selective to grpo.selective / 43 / optimal
+    baseline: 0.30078125
+    value: 0.3138020833333333
+  - label: Handoff street / base.selective to grpo.selective / 43 / reward
+    baseline: 0.8899625621971455
+    value: 0.9103855928227927
+  - label: Handoff street / base.selective to grpo.selective / 44 / on_time
+    baseline: 0.9700520833333334
+    value: 0.9921875
+  - label: Handoff street / base.selective to grpo.selective / 44 / optimal
+    baseline: 0.3020833333333333
+    value: 0.3151041666666667
+  - label: Handoff street / base.selective to grpo.selective / 44 / reward
+    baseline: 0.8911703490223787
+    value: 0.913820661435865
+  - label: Handoff street / base.plain to repeat.plain / all / on_time
+    baseline: 0.06770833333333333
+    value: 0.6597222222222222
+  - label: Handoff street / base.plain to repeat.plain / all / optimal
+    baseline: 0.0078125
+    value: 0.2482638888888889
+  - label: Handoff street / base.plain to repeat.plain / all / reward
+    baseline: 0.05546071807767226
+    value: 0.6179471864090423
+  - label: Handoff street / base.plain to repeat.plain / 42 / on_time
+    baseline: 0.07161458333333333
+    value: 0.6588541666666666
+  - label: Handoff street / base.plain to repeat.plain / 42 / optimal
+    baseline: 0.01171875
+    value: 0.2526041666666667
+  - label: Handoff street / base.plain to repeat.plain / 42 / reward
+    baseline: 0.05933319029565325
+    value: 0.617152881398586
+  - label: Handoff street / base.plain to repeat.plain / 43 / on_time
+    baseline: 0.06380208333333333
+    value: 0.6614583333333334
+  - label: Handoff street / base.plain to repeat.plain / 43 / optimal
+    baseline: 0.006510416666666667
+    value: 0.24869791666666666
+  - label: Handoff street / base.plain to repeat.plain / 43 / reward
+    baseline: 0.051709441071406785
+    value: 0.620398849764774
+  - label: Handoff street / base.plain to repeat.plain / 44 / on_time
+    baseline: 0.06770833333333333
+    value: 0.6588541666666666
+  - label: Handoff street / base.plain to repeat.plain / 44 / optimal
+    baseline: 0.005208333333333333
+    value: 0.24348958333333334
+  - label: Handoff street / base.plain to repeat.plain / 44 / reward
+    baseline: 0.05533952286595673
+    value: 0.6162898280637669
+  - label: Handoff street / base.direct to repeat.direct / all / on_time
+    baseline: 0.6189236111111112
+    value: 0.8910590277777778
+  - label: Handoff street / base.direct to repeat.direct / all / optimal
+    baseline: 0.048177083333333336
+    value: 0.2868923611111111
+  - label: Handoff street / base.direct to repeat.direct / all / reward
+    baseline: 0.48543350289533005
+    value: 0.8204050858735921
+  - label: Handoff street / base.direct to repeat.direct / 42 / on_time
+    baseline: 0.6236979166666666
+    value: 0.890625
+  - label: Handoff street / base.direct to repeat.direct / 42 / optimal
+    baseline: 0.046875
+    value: 0.29296875
+  - label: Handoff street / base.direct to repeat.direct / 42 / reward
+    baseline: 0.4904197255367082
+    value: 0.819176798016305
+  - label: Handoff street / base.direct to repeat.direct / 43 / on_time
+    baseline: 0.6276041666666666
+    value: 0.8893229166666666
+  - label: Handoff street / base.direct to repeat.direct / 43 / optimal
+    baseline: 0.045572916666666664
+    value: 0.2864583333333333
+  - label: Handoff street / base.direct to repeat.direct / 43 / reward
+    baseline: 0.49026078131402656
+    value: 0.8199170707520474
+  - label: Handoff street / base.direct to repeat.direct / 44 / on_time
+    baseline: 0.60546875
+    value: 0.8932291666666666
+  - label: Handoff street / base.direct to repeat.direct / 44 / optimal
+    baseline: 0.052083333333333336
+    value: 0.28125
+  - label: Handoff street / base.direct to repeat.direct / 44 / reward
+    baseline: 0.4756200018352556
+    value: 0.8221213888524238
+  - label: Handoff street / base.pair to repeat.pair / all / on_time
+    baseline: 0.9088541666666666
+    value: 0.9587673611111112
+  - label: Handoff street / base.pair to repeat.pair / all / optimal
+    baseline: 0.07335069444444445
+    value: 0.2964409722222222
+  - label: Handoff street / base.pair to repeat.pair / all / reward
+    baseline: 0.7115886669060415
+    value: 0.877506110152234
+  - label: Handoff street / base.pair to repeat.pair / 42 / on_time
+    baseline: 0.9127604166666666
+    value: 0.9583333333333334
+  - label: Handoff street / base.pair to repeat.pair / 42 / optimal
+    baseline: 0.06901041666666667
+    value: 0.30078125
+  - label: Handoff street / base.pair to repeat.pair / 42 / reward
+    baseline: 0.7126001432679588
+    value: 0.8761368689042438
+  - label: Handoff street / base.pair to repeat.pair / 43 / on_time
+    baseline: 0.91015625
+    value: 0.9596354166666666
+  - label: Handoff street / base.pair to repeat.pair / 43 / optimal
+    baseline: 0.07291666666666667
+    value: 0.2981770833333333
+  - label: Handoff street / base.pair to repeat.pair / 43 / reward
+    baseline: 0.7114552182785827
+    value: 0.8796398455942877
+  - label: Handoff street / base.pair to repeat.pair / 44 / on_time
+    baseline: 0.9036458333333334
+    value: 0.9583333333333334
+  - label: Handoff street / base.pair to repeat.pair / 44 / optimal
+    baseline: 0.078125
+    value: 0.2903645833333333
+  - label: Handoff street / base.pair to repeat.pair / 44 / reward
+    baseline: 0.7107106391715831
+    value: 0.8767416159581706
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / all / on_time
+    baseline: 0.7313368055555556
+    value: 0.8884548611111112
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / all / optimal
+    baseline: 0.1796875
+    value: 0.2934027777777778
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / all / reward
+    baseline: 0.6484394230634771
+    value: 0.8189805371963401
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 42 / on_time
+    baseline: 0.7434895833333334
+    value: 0.8880208333333334
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 42 / optimal
+    baseline: 0.19010416666666666
+    value: 0.296875
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 42 / reward
+    baseline: 0.6608329063792474
+    value: 0.8178399495321576
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 43 / on_time
+    baseline: 0.71484375
+    value: 0.8932291666666666
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 43 / optimal
+    baseline: 0.16796875
+    value: 0.2955729166666667
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 43 / reward
+    baseline: 0.6325437483927062
+    value: 0.8240638128498192
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 44 / on_time
+    baseline: 0.7356770833333334
+    value: 0.8841145833333334
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 44 / optimal
+    baseline: 0.18098958333333334
+    value: 0.2877604166666667
+  - label: Handoff street / base.handoff1 to repeat.handoff1 / 44 / reward
+    baseline: 0.6519416144184779
+    value: 0.8150378492070433
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / all / on_time
+    baseline: 0.9197048611111112
+    value: 0.9539930555555556
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / all / optimal
+    baseline: 0.23741319444444445
+    value: 0.3177083333333333
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / all / reward
+    baseline: 0.8175537590068148
+    value: 0.879512892746014
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 42 / on_time
+    baseline: 0.921875
+    value: 0.9544270833333334
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 42 / optimal
+    baseline: 0.24088541666666666
+    value: 0.3190104166666667
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 42 / reward
+    baseline: 0.8206609598906938
+    value: 0.87864832921326
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 43 / on_time
+    baseline: 0.9153645833333334
+    value: 0.9557291666666666
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 43 / optimal
+    baseline: 0.23046875
+    value: 0.3216145833333333
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 43 / reward
+    baseline: 0.8115464723569176
+    value: 0.882040299568594
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 44 / on_time
+    baseline: 0.921875
+    value: 0.9518229166666666
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 44 / optimal
+    baseline: 0.24088541666666666
+    value: 0.3125
+  - label: Handoff street / base.handoff2 to repeat.handoff2 / 44 / reward
+    baseline: 0.8204538447728331
+    value: 0.8778500494561877
+  - label: Handoff street / base.selective to repeat.selective / all / on_time
+    baseline: 0.9709201388888888
+    value: 0.9861111111111112
+  - label: Handoff street / base.selective to repeat.selective / all / optimal
+    baseline: 0.3012152777777778
+    value: 0.3190104166666667
+  - label: Handoff street / base.selective to repeat.selective / all / reward
+    baseline: 0.8916691032740819
+    value: 0.911079804656493
+  - label: Handoff street / base.selective to repeat.selective / 42 / on_time
+    baseline: 0.9739583333333334
+    value: 0.9856770833333334
+  - label: Handoff street / base.selective to repeat.selective / 42 / optimal
+    baseline: 0.30078125
+    value: 0.3177083333333333
+  - label: Handoff street / base.selective to repeat.selective / 42 / reward
+    baseline: 0.8938743986027218
+    value: 0.9106378820384601
+  - label: Handoff street / base.selective to repeat.selective / 43 / on_time
+    baseline: 0.96875
+    value: 0.9856770833333334
+  - label: Handoff street / base.selective to repeat.selective / 43 / optimal
+    baseline: 0.30078125
+    value: 0.3190104166666667
+  - label: Handoff street / base.selective to repeat.selective / 43 / reward
+    baseline: 0.8899625621971455
+    value: 0.9106739403317895
+  - label: Handoff street / base.selective to repeat.selective / 44 / on_time
+    baseline: 0.9700520833333334
+    value: 0.9869791666666666
+  - label: Handoff street / base.selective to repeat.selective / 44 / optimal
+    baseline: 0.3020833333333333
+    value: 0.3203125
+  - label: Handoff street / base.selective to repeat.selective / 44 / reward
+    baseline: 0.8911703490223787
+    value: 0.9119275915992295
+  - label: Timed street / cpu.rule to cpu.retry / all / on_time
+    baseline: 0.9283854166666666
+    value: 0.99609375
+  - label: Timed street / cpu.rule to cpu.retry / all / optimal
+    baseline: 0.296875
+    value: 0.3046875
+  - label: Timed street / cpu.rule to cpu.retry / all / reward
+    baseline: 0.8571711062913353
+    value: 0.9100972413369949
+  - label: Timed street / cpu.rule to cpu.retry / 42 / on_time
+    baseline: 0.9283854166666666
+    value: 0.99609375
+  - label: Timed street / cpu.rule to cpu.retry / 42 / optimal
+    baseline: 0.296875
+    value: 0.3046875
+  - label: Timed street / cpu.rule to cpu.retry / 42 / reward
+    baseline: 0.8571711062913353
+    value: 0.9100972413369949
+  - label: Timed street / cpu.rule to cpu.retry / 43 / on_time
+    baseline: 0.9283854166666666
+    value: 0.99609375
+  - label: Timed street / cpu.rule to cpu.retry / 43 / optimal
+    baseline: 0.296875
+    value: 0.3046875
+  - label: Timed street / cpu.rule to cpu.retry / 43 / reward
+    baseline: 0.8571711062913353
+    value: 0.9100972413369949
+  - label: Timed street / cpu.rule to cpu.retry / 44 / on_time
+    baseline: 0.9283854166666666
+    value: 0.99609375
+  - label: Timed street / cpu.rule to cpu.retry / 44 / optimal
+    baseline: 0.296875
+    value: 0.3046875
+  - label: Timed street / cpu.rule to cpu.retry / 44 / reward
+    baseline: 0.8571711062913353
+    value: 0.9100972413369949
+  - label: Timed street / cpu.rule to cpu.retry / model requests
+    baseline: 0
+    value: 0
+  - label: Timed street / cpu.rule to cpu.retry / 42 / workload seconds
+    baseline: 0.03621683699999778
+    value: 0.03931234499999903
+  - label: Timed street / cpu.rule to cpu.retry / 43 / workload seconds
+    baseline: 0.034289971999999835
+    value: 0.03822950900000066
+  - label: Timed street / cpu.rule to cpu.retry / 44 / workload seconds
+    baseline: 0.03458936499999865
+    value: 0.03860082499999962
+  - label: Timed street / cpu.rule to cpu.retry / median workload seconds
+    baseline: 0.03458936499999865
+    value: 0.03860082499999962
+  - label: Timed street / cpu.rule to cpu.exact / all / on_time
+    baseline: 0.9283854166666666
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / all / optimal
+    baseline: 0.296875
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / all / reward
+    baseline: 0.8571711062913353
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 42 / on_time
+    baseline: 0.9283854166666666
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 42 / optimal
+    baseline: 0.296875
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 42 / reward
+    baseline: 0.8571711062913353
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 43 / on_time
+    baseline: 0.9283854166666666
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 43 / optimal
+    baseline: 0.296875
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 43 / reward
+    baseline: 0.8571711062913353
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 44 / on_time
+    baseline: 0.9283854166666666
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 44 / optimal
+    baseline: 0.296875
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / 44 / reward
+    baseline: 0.8571711062913353
+    value: 1.0
+  - label: Timed street / cpu.rule to cpu.exact / model requests
+    baseline: 0
+    value: 0
+  - label: Timed street / cpu.rule to cpu.exact / 42 / workload seconds
+    baseline: 0.03621683699999778
+    value: 0.7711654400000008
+  - label: Timed street / cpu.rule to cpu.exact / 43 / workload seconds
+    baseline: 0.034289971999999835
+    value: 0.7721048920000015
+  - label: Timed street / cpu.rule to cpu.exact / 44 / workload seconds
+    baseline: 0.03458936499999865
+    value: 0.7815973029999981
+  - label: Timed street / cpu.rule to cpu.exact / median workload seconds
+    baseline: 0.03458936499999865
+    value: 0.7721048920000015
+  - label: Timed street / cpu.rule to base.full / all / on_time
+    baseline: 0.9283854166666666
+    value: 0.9058159722222222
+  - label: Timed street / cpu.rule to base.full / all / optimal
+    baseline: 0.296875
+    value: 0.0703125
+  - label: Timed street / cpu.rule to base.full / all / reward
+    baseline: 0.8571711062913353
+    value: 0.7077867228768252
+  - label: Timed street / cpu.rule to base.full / 42 / on_time
+    baseline: 0.9283854166666666
+    value: 0.9036458333333334
+  - label: Timed street / cpu.rule to base.full / 42 / optimal
+    baseline: 0.296875
+    value: 0.0703125
+  - label: Timed street / cpu.rule to base.full / 42 / reward
+    baseline: 0.8571711062913353
+    value: 0.7052463828278613
+  - label: Timed street / cpu.rule to base.full / 43 / on_time
+    baseline: 0.9283854166666666
+    value: 0.90625
+  - label: Timed street / cpu.rule to base.full / 43 / optimal
+    baseline: 0.296875
+    value: 0.0703125
+  - label: Timed street / cpu.rule to base.full / 43 / reward
+    baseline: 0.8571711062913353
+    value: 0.7083874192250518
+  - label: Timed street / cpu.rule to base.full / 44 / on_time
+    baseline: 0.9283854166666666
+    value: 0.9075520833333334
+  - label: Timed street / cpu.rule to base.full / 44 / optimal
+    baseline: 0.296875
+    value: 0.0703125
+  - label: Timed street / cpu.rule to base.full / 44 / reward
+    baseline: 0.8571711062913353
+    value: 0.7097263665775625
+  - label: Timed street / cpu.rule to base.full / model requests
+    baseline: 0
+    value: 768
+  - label: Timed street / cpu.rule to base.full / 42 / workload seconds
+    baseline: 0.03621683699999778
+    value: 10.481738412999988
+  - label: Timed street / cpu.rule to base.full / 43 / workload seconds
+    baseline: 0.034289971999999835
+    value: 9.993641085999997
+  - label: Timed street / cpu.rule to base.full / 44 / workload seconds
+    baseline: 0.03458936499999865
+    value: 11.126386361000016
+  - label: Timed street / cpu.rule to base.full / median workload seconds
+    baseline: 0.03458936499999865
+    value: 10.481738412999988
+  - label: Timed street / base.full to base.selective / all / on_time
+    baseline: 0.9058159722222222
+    value: 0.9722222222222222
+  - label: Timed street / base.full to base.selective / all / optimal
+    baseline: 0.0703125
+    value: 0.3016493055555556
+  - label: Timed street / base.full to base.selective / all / reward
+    baseline: 0.7077867228768252
+    value: 0.8930077124297777
+  - label: Timed street / base.full to base.selective / 42 / on_time
+    baseline: 0.9036458333333334
+    value: 0.9713541666666666
+  - label: Timed street / base.full to base.selective / 42 / optimal
+    baseline: 0.0703125
+    value: 0.30078125
+  - label: Timed street / base.full to base.selective / 42 / reward
+    baseline: 0.7052463828278613
+    value: 0.8923858520257103
+  - label: Timed street / base.full to base.selective / 43 / on_time
+    baseline: 0.90625
+    value: 0.9713541666666666
+  - label: Timed street / base.full to base.selective / 43 / optimal
+    baseline: 0.0703125
+    value: 0.30078125
+  - label: Timed street / base.full to base.selective / 43 / reward
+    baseline: 0.7083874192250518
+    value: 0.8917154752326626
+  - label: Timed street / base.full to base.selective / 44 / on_time
+    baseline: 0.9075520833333334
+    value: 0.9739583333333334
+  - label: Timed street / base.full to base.selective / 44 / optimal
+    baseline: 0.0703125
+    value: 0.3033854166666667
+  - label: Timed street / base.full to base.selective / 44 / reward
+    baseline: 0.7097263665775625
+    value: 0.8949218100309606
+  - label: Timed street / base.full to base.selective / model requests
+    baseline: 768
+    value: 55
+  - label: Timed street / base.full to base.selective / 42 / workload seconds
+    baseline: 10.481738412999988
+    value: 1.2061978540000098
+  - label: Timed street / base.full to base.selective / 43 / workload seconds
+    baseline: 9.993641085999997
+    value: 0.85763866100001
+  - label: Timed street / base.full to base.selective / 44 / workload seconds
+    baseline: 11.126386361000016
+    value: 1.0412696270000197
+  - label: Timed street / base.full to base.selective / median workload seconds
+    baseline: 10.481738412999988
+    value: 1.0412696270000197
+  - label: Timed street / base.full to grpo.full / all / on_time
+    baseline: 0.9058159722222222
+    value: 0.9704861111111112
+  - label: Timed street / base.full to grpo.full / all / optimal
+    baseline: 0.0703125
+    value: 0.2113715277777778
+  - label: Timed street / base.full to grpo.full / all / reward
+    baseline: 0.7077867228768252
+    value: 0.8579176520802857
+  - label: Timed street / base.full to grpo.full / 42 / on_time
+    baseline: 0.9036458333333334
+    value: 0.9700520833333334
+  - label: Timed street / base.full to grpo.full / 42 / optimal
+    baseline: 0.0703125
+    value: 0.20833333333333334
+  - label: Timed street / base.full to grpo.full / 42 / reward
+    baseline: 0.7052463828278613
+    value: 0.8577155421773868
+  - label: Timed street / base.full to grpo.full / 43 / on_time
+    baseline: 0.90625
+    value: 0.96875
+  - label: Timed street / base.full to grpo.full / 43 / optimal
+    baseline: 0.0703125
+    value: 0.21484375
+  - label: Timed street / base.full to grpo.full / 43 / reward
+    baseline: 0.7083874192250518
+    value: 0.8567276343474775
+  - label: Timed street / base.full to grpo.full / 44 / on_time
+    baseline: 0.9075520833333334
+    value: 0.97265625
+  - label: Timed street / base.full to grpo.full / 44 / optimal
+    baseline: 0.0703125
+    value: 0.2109375
+  - label: Timed street / base.full to grpo.full / 44 / reward
+    baseline: 0.7097263665775625
+    value: 0.8593097797159928
+  - label: Timed street / base.full to grpo.full / model requests
+    baseline: 768
+    value: 768
+  - label: Timed street / base.full to grpo.full / 42 / workload seconds
+    baseline: 10.481738412999988
+    value: 10.094347854000034
+  - label: Timed street / base.full to grpo.full / 43 / workload seconds
+    baseline: 9.993641085999997
+    value: 10.130881224000007
+  - label: Timed street / base.full to grpo.full / 44 / workload seconds
+    baseline: 11.126386361000016
+    value: 10.099110246999999
+  - label: Timed street / base.full to grpo.full / median workload seconds
+    baseline: 10.481738412999988
+    value: 10.099110246999999
+  - label: Timed street / grpo.full to grpo.selective / all / on_time
+    baseline: 0.9704861111111112
+    value: 0.9895833333333334
+  - label: Timed street / grpo.full to grpo.selective / all / optimal
+    baseline: 0.2113715277777778
+    value: 0.3133680555555556
+  - label: Timed street / grpo.full to grpo.selective / all / reward
+    baseline: 0.8579176520802857
+    value: 0.9115083085223384
+  - label: Timed street / grpo.full to grpo.selective / 42 / on_time
+    baseline: 0.9700520833333334
+    value: 0.9908854166666666
+  - label: Timed street / grpo.full to grpo.selective / 42 / optimal
+    baseline: 0.20833333333333334
+    value: 0.3125
+  - label: Timed street / grpo.full to grpo.selective / 42 / reward
+    baseline: 0.8577155421773868
+    value: 0.9124107270095513
+  - label: Timed street / grpo.full to grpo.selective / 43 / on_time
+    baseline: 0.96875
+    value: 0.98828125
+  - label: Timed street / grpo.full to grpo.selective / 43 / optimal
+    baseline: 0.21484375
+    value: 0.3138020833333333
+  - label: Timed street / grpo.full to grpo.selective / 43 / reward
+    baseline: 0.8567276343474775
+    value: 0.9107461621224182
+  - label: Timed street / grpo.full to grpo.selective / 44 / on_time
+    baseline: 0.97265625
+    value: 0.9895833333333334
+  - label: Timed street / grpo.full to grpo.selective / 44 / optimal
+    baseline: 0.2109375
+    value: 0.3138020833333333
+  - label: Timed street / grpo.full to grpo.selective / 44 / reward
+    baseline: 0.8593097797159928
+    value: 0.9113680364350457
+  - label: Timed street / grpo.full to grpo.selective / model requests
+    baseline: 768
+    value: 55
+  - label: Timed street / grpo.full to grpo.selective / 42 / workload seconds
+    baseline: 10.094347854000034
+    value: 0.8638207649999572
+  - label: Timed street / grpo.full to grpo.selective / 43 / workload seconds
+    baseline: 10.130881224000007
+    value: 0.8629626289999806
+  - label: Timed street / grpo.full to grpo.selective / 44 / workload seconds
+    baseline: 10.099110246999999
+    value: 0.8673734889999878
+  - label: Timed street / grpo.full to grpo.selective / median workload seconds
+    baseline: 10.099110246999999
+    value: 0.8638207649999572
+  - label: Timed street / cpu.retry to grpo.selective / all / on_time
+    baseline: 0.99609375
+    value: 0.9895833333333334
+  - label: Timed street / cpu.retry to grpo.selective / all / optimal
+    baseline: 0.3046875
+    value: 0.3133680555555556
+  - label: Timed street / cpu.retry to grpo.selective / all / reward
+    baseline: 0.9100972413369949
+    value: 0.9115083085223384
+  - label: Timed street / cpu.retry to grpo.selective / 42 / on_time
+    baseline: 0.99609375
+    value: 0.9908854166666666
+  - label: Timed street / cpu.retry to grpo.selective / 42 / optimal
+    baseline: 0.3046875
+    value: 0.3125
+  - label: Timed street / cpu.retry to grpo.selective / 42 / reward
+    baseline: 0.9100972413369949
+    value: 0.9124107270095513
+  - label: Timed street / cpu.retry to grpo.selective / 43 / on_time
+    baseline: 0.99609375
+    value: 0.98828125
+  - label: Timed street / cpu.retry to grpo.selective / 43 / optimal
+    baseline: 0.3046875
+    value: 0.3138020833333333
+  - label: Timed street / cpu.retry to grpo.selective / 43 / reward
+    baseline: 0.9100972413369949
+    value: 0.9107461621224182
+  - label: Timed street / cpu.retry to grpo.selective / 44 / on_time
+    baseline: 0.99609375
+    value: 0.9895833333333334
+  - label: Timed street / cpu.retry to grpo.selective / 44 / optimal
+    baseline: 0.3046875
+    value: 0.3138020833333333
+  - label: Timed street / cpu.retry to grpo.selective / 44 / reward
+    baseline: 0.9100972413369949
+    value: 0.9113680364350457
+  - label: Old exploratory replay test / rule.pair to base.plain / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.028935185185185185
+  - label: Old exploratory replay test / rule.pair to base.plain / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.004243827160493827
+  - label: Old exploratory replay test / rule.pair to base.plain / all / reward
+    baseline: 0.8907353090518403
+    value: 0.025597478189323432
+  - label: Old exploratory replay test / rule.pair to base.handoff1 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.7546296296296297
+  - label: Old exploratory replay test / rule.pair to base.handoff1 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.3645833333333333
+  - label: Old exploratory replay test / rule.pair to base.handoff1 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.7214119244666286
+  - label: Old exploratory replay test / rule.pair to base.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.8977623456790124
+  - label: Old exploratory replay test / rule.pair to base.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.4263117283950617
+  - label: Old exploratory replay test / rule.pair to base.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8569767664795411
+  - label: Old exploratory replay test / rule.pair to sft.plain / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.7141203703703703
+  - label: Old exploratory replay test / rule.pair to sft.plain / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.40625
+  - label: Old exploratory replay test / rule.pair to sft.plain / all / reward
+    baseline: 0.8907353090518403
+    value: 0.6875981694396782
+  - label: Old exploratory replay test / rule.pair to sft.handoff1 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9039351851851852
+  - label: Old exploratory replay test / rule.pair to sft.handoff1 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.4849537037037037
+  - label: Old exploratory replay test / rule.pair to sft.handoff1 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8647367055599011
+  - label: Old exploratory replay test / rule.pair to sft.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9448302469135802
+  - label: Old exploratory replay test / rule.pair to sft.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.5023148148148148
+  - label: Old exploratory replay test / rule.pair to sft.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.903241222859289
+  - label: Old exploratory replay test / rule.pair to grpo.plain / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.7700617283950617
+  - label: Old exploratory replay test / rule.pair to grpo.plain / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.3742283950617284
+  - label: Old exploratory replay test / rule.pair to grpo.plain / all / reward
+    baseline: 0.8907353090518403
+    value: 0.73143159211218
+  - label: Old exploratory replay test / rule.pair to grpo.handoff1 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9182098765432098
+  - label: Old exploratory replay test / rule.pair to grpo.handoff1 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.42978395061728397
+  - label: Old exploratory replay test / rule.pair to grpo.handoff1 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8674240602500652
+  - label: Old exploratory replay test / rule.pair to grpo.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9490740740740741
+  - label: Old exploratory replay test / rule.pair to grpo.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.4444444444444444
+  - label: Old exploratory replay test / rule.pair to grpo.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8969546003417559
+  - label: Old exploratory replay test / rule.pair to repeat.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9463734567901234
+  - label: Old exploratory replay test / rule.pair to repeat.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.5902777777777778
+  - label: Old exploratory replay test / rule.pair to repeat.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.9147900314073572
+  - label: Old exploratory replay test / rule.pair to direct_grpo.plain / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9170524691358025
+  - label: Old exploratory replay test / rule.pair to direct_grpo.plain / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.4263117283950617
+  - label: Old exploratory replay test / rule.pair to direct_grpo.plain / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8651865979599848
+  - label: Old exploratory replay test / rule.pair to direct_grpo.handoff1 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9170524691358025
+  - label: Old exploratory replay test / rule.pair to direct_grpo.handoff1 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.4263117283950617
+  - label: Old exploratory replay test / rule.pair to direct_grpo.handoff1 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8651865979599848
+  - label: Old exploratory replay test / rule.pair to direct_grpo.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9498456790123457
+  - label: Old exploratory replay test / rule.pair to direct_grpo.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.44058641975308643
+  - label: Old exploratory replay test / rule.pair to direct_grpo.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8961734752877633
+  - label: Old exploratory replay test / rule.pair to stale.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9510030864197531
+  - label: Old exploratory replay test / rule.pair to stale.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.44367283950617287
+  - label: Old exploratory replay test / rule.pair to stale.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.8995215915020905
+  - label: Old exploratory replay test / rule.pair to refreshed.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9494598765432098
+  - label: Old exploratory replay test / rule.pair to refreshed.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.5092592592592593
+  - label: Old exploratory replay test / rule.pair to refreshed.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.9080690037626836
+  - label: Old exploratory replay test / rule.pair to uniform.handoff2 / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.9540895061728395
+  - label: Old exploratory replay test / rule.pair to uniform.handoff2 / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.4880401234567901
+  - label: Old exploratory replay test / rule.pair to uniform.handoff2 / all / reward
+    baseline: 0.8907353090518403
+    value: 0.9087696218286042
+  - label: Old exploratory replay test / rule.pair to rule.direct / all / on_time
+    baseline: 0.9236111111111112
+    value: 0.7928240740740741
+  - label: Old exploratory replay test / rule.pair to rule.direct / all / optimal
+    baseline: 0.4722222222222222
+    value: 0.41435185185185186
+  - label: Old exploratory replay test / rule.pair to rule.direct / all / reward
+    baseline: 0.8907353090518403
+    value: 0.7644835139524905
+  - label: Old exploratory replay street / rule.pair to base.plain / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.06597222222222222
+  - label: Old exploratory replay street / rule.pair to base.plain / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.003472222222222222
+  - label: Old exploratory replay street / rule.pair to base.plain / all / reward
+    baseline: 0.8644114475254029
+    value: 0.052395633336562636
+  - label: Old exploratory replay street / rule.pair to base.handoff1 / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.7248263888888888
+  - label: Old exploratory replay street / rule.pair to base.handoff1 / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.17708333333333334
+  - label: Old exploratory replay street / rule.pair to base.handoff1 / all / reward
+    baseline: 0.8644114475254029
+    value: 0.6416134408282124
+  - label: Old exploratory replay street / rule.pair to base.handoff2 / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.9244791666666666
+  - label: Old exploratory replay street / rule.pair to base.handoff2 / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.2456597222222222
+  - label: Old exploratory replay street / rule.pair to base.handoff2 / all / reward
+    baseline: 0.8644114475254029
+    value: 0.8243990952607138
+  - label: Old exploratory replay street / rule.pair to grpo.plain / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.75
+  - label: Old exploratory replay street / rule.pair to grpo.plain / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.2013888888888889
+  - label: Old exploratory replay street / rule.pair to grpo.plain / all / reward
+    baseline: 0.8644114475254029
+    value: 0.6695226507337829
+  - label: Old exploratory replay street / rule.pair to grpo.handoff1 / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.9097222222222222
+  - label: Old exploratory replay street / rule.pair to grpo.handoff1 / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.2421875
+  - label: Old exploratory replay street / rule.pair to grpo.handoff1 / all / reward
+    baseline: 0.8644114475254029
+    value: 0.8106244814607515
+  - label: Old exploratory replay street / rule.pair to grpo.handoff2 / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.9730902777777778
+  - label: Old exploratory replay street / rule.pair to grpo.handoff2 / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.2526041666666667
+  - label: Old exploratory replay street / rule.pair to grpo.handoff2 / all / reward
+    baseline: 0.8644114475254029
+    value: 0.8673755899017339
+  - label: Old exploratory replay street / rule.pair to rule.direct / all / on_time
+    baseline: 0.9401041666666666
+    value: 0.7708333333333334
+  - label: Old exploratory replay street / rule.pair to rule.direct / all / optimal
+    baseline: 0.3098958333333333
+    value: 0.24739583333333334
+  - label: Old exploratory replay street / rule.pair to rule.direct / all / reward
+    baseline: 0.8644114475254029
+    value: 0.7050061176501514
 optimization:
   category: ''
   dataset: ''
@@ -1139,7 +3893,7 @@ finetune:
   eval_data: https://huggingface.co/datasets/Iona401/RouteShift/blob/c8efc4d71a94fee734c36305a8a97dba1950c05b/test.jsonl
   post: https://x.com/auracanvas/status/2132190593837305968
 partner:
-  used: "We built Dispatch Lab on Lovable in two builds using 4.40 free build credits. The app hides model names and test scores until you choose among six RouteShift policies using development scores. It can also compare runs from a local CSV."
+  used: "We built Dispatch Lab on Lovable in two builds using 4.40 free build credits. The app hides model names and test scores until you choose among six RouteShift policies using development scores. It can also compare runs from a local CSV. Modal CPU workers built 32 shards, checked overlap with earlier maps, repeated the build, certified route labels by branch and bound and scored the replies. One Modal H200 generated 152,064 tours with four checkpoints, three decoders and three seeds. The GPU function ran for 36.64 minutes, including 35.58 minutes inside the generation loops. A separate timed service check used another single H200 function for 7.49 minutes. These are elapsed times for the experiment. They exclude separate environment checks. Handoff Lab is at https://iona401-routeshift.static.hf.space/handoff.html"
   url: "https://routeshift-lab.lovable.app/"
   video: ''
 final_review: true
@@ -1153,6 +3907,8 @@ builds_on:
 - https://arxiv.org/abs/2106.09685
 - https://arxiv.org/abs/2305.18290
 - https://arxiv.org/abs/2402.03300
+- https://github.com/modal-labs/modal-client
+- https://github.com/numpy/numpy
 writeup: https://huggingface.co/spaces/Iona401/RouteShift
 artifacts:
 - competition/artifacts/routeshift
@@ -1163,8 +3919,8 @@ agents:
   model: claude-opus-5-5
 - name: Lovable
   model: "Lovable Build mode (underlying model version not shown)"
-notes: Selected scale-collapse. The released model uses 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. The selected training stages took 36.8 H200 minutes, excluding setup, generation and evaluation. The pinned dataset includes the exact inputs. The complete development experiments, recipes, generators, probe code and verification routines are available alongside them. Both anonymous clean checkouts ran the same command. The upstream checkout took 107 seconds and the submission checkout 109 seconds, including downloads. All six response files matched the original primary run byte for byte in both replays. We also reran all 47 development conditions with the base in each of two H200 jobs. All 141 response files across three seeds matched their originals byte for byte. Finally, we ran the published training command from scratch on one H200 in 38.3 minutes, including downloads and the merge. The public inputs match the regenerated files. Both config hashes, logged learning rates and all three base development output files agree. 0 of 2 adapter files had the same hash. The first logged difference in supervised loss was at step 10. The logs do not isolate the cause. On the same development protocol the new fit scored 0.7587 against the original 0.7854. Exactly 918 of 1,296 development answer strings matched at the same generation seed. This check used the original training seed. It did not affect selection or the test result. Primary 95% paired map bootstrap interval for the reward change [0.67346, 0.73760]. Both models are evaluated together by the same command. Direct solver demonstrations are generated by Python. The complete public dataset also includes answers sampled from our 4,608-map and 36,864-map SFT checkpoints of the listed base, using the pinned Qwen tokenizer and Transformers. The two samplers each start directly from Qwen and take one adapter. No external teacher. Entries in development.json and freeze.json record the ranking and hashes fixed before test generation. The dataset includes all three-seed outputs and code for a CPU-only replay. See reruns/transitions.json for exploratory paired changes in outcome class. The original checkpoint and the selected ordered adapters are sufficient for evaluation. The Hub model also contains a merged BF16 checkpoint. A post-selection sensitivity test with an unscored 1024-token draft is in the draft subdirectory of the artifacts. It includes all scored final answers, first-turn lengths and draft hashes. Optional agent trajectory categories were omitted.
-limitations: Small synthetic tours only. A simple one-step lookahead rule scores 0.76448, and exact dynamic programming reaches 1. Primary decoding supplies the permutation format. The 32-token free control often truncates the base. The primary maps require a unique optimum and a consequential deadline change. No real dispatch data, live traffic, capacities, service times or waiting. A fresh fit with the same seed produced different weights and a lower development score. Fixed-weight evaluation replayed exactly. Sampling seeds share a model. The map bootstrap excludes training and selection uncertainty. Some training comparisons change compute or the failure distribution. The separate forced-choice probe is limited to MMLU-Pro option logits. See the full report for all trade-offs.
+notes: Selected scale-collapse. The released model uses 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. The selected training stages took 36.8 H200 minutes, excluding setup, generation and evaluation. The pinned dataset includes the exact inputs. The complete development experiments, recipes, generators, probe code and verification routines are available alongside them. Both anonymous clean checkouts ran the same command. The upstream checkout took 107 seconds and the submission checkout 109 seconds, including downloads. All six response files matched the original primary run byte for byte in both replays. We also reran all 47 development conditions with the base in each of two H200 jobs. All 141 response files across three seeds matched their originals byte for byte. Finally, we ran the published training command from scratch on one H200 in 38.3 minutes, including downloads and the merge. The public inputs match the regenerated files. Both config hashes, logged learning rates and all three base development output files agree. 0 of 2 adapter files had the same hash. The first logged difference in supervised loss was at step 10. The logs do not isolate the cause. On the same development protocol the new fit scored 0.7587 against the original 0.7854. Exactly 918 of 1,296 development answer strings matched at the same generation seed. This check used the original training seed. It did not affect selection or the test result. Primary 95% paired map bootstrap interval for the reward change [0.67346, 0.73760]. Both models are evaluated together by the same command. Direct solver demonstrations are generated by Python. The complete public dataset also includes answers sampled from our 4,608-map and 36,864-map SFT checkpoints of the listed base, using the pinned Qwen tokenizer and Transformers. The two samplers each start directly from Qwen and take one adapter. No external teacher. Entries in development.json and freeze.json record the ranking and hashes fixed before test generation. The dataset includes all three-seed outputs and code for a CPU-only replay. See reruns/transitions.json for exploratory paired changes in outcome class. The original checkpoint and the selected ordered adapters are sufficient for evaluation. The Hub model also contains a merged BF16 checkpoint. A post-selection sensitivity test with an unscored 1024-token draft is in the draft subdirectory of the artifacts. It includes all scored final answers, first-turn lengths and draft hashes. Optional agent trajectory categories were omitted. On 1,152 fresh paired maps, GRPO with a two-stop check met every deadline on 96.40% of tours. A greedy rule with the same check reached 92.53%. The gap was +3.87 percentage points (95% map bootstrap interval +2.72 to +5.05). Compared with its SFT parent, GRPO gained 5.64 points on time with letters alone. With the two-stop check the gap shrank to +0.14 points (95% interval -0.20 to +0.48) and the share of shortest feasible tours fell by 7.00 points. In a separate timed run, sending only the 258 rule misses out of 3,456 prompts to GRPO took 3.75 s for the whole workload versus 46.56 s for all prompts. The selective policy finished 97.89% on time. Against a second rule on the same misses, GRPO changed the on-time rate by +0.67 percentage points on paired maps and -0.65 points on directed streets. Exact search solved all 3,456 paired prompts optimally on CPU in 2.07 s. Times are medians of three runs after warm-up. These supplemental checks leave the original result intact. See competition/routeshift/handoff.md and competition/artifacts/routeshift/handoff for the full follow-up.
+limitations: Small synthetic tours only. A simple one-step lookahead rule scores 0.76448, and exact dynamic programming reaches 1. Primary decoding supplies the permutation format. The 32-token free control often truncates the base. The primary maps require a unique optimum and a consequential deadline change. No real dispatch data, live traffic, capacities, service times or waiting. A fresh fit with the same seed produced different weights and a lower development score. Fixed-weight evaluation replayed exactly. Sampling seeds share a model. The map bootstrap excludes training and selection uncertainty. Some training comparisons change compute or the failure distribution. The separate forced-choice probe is limited to MMLU-Pro option logits. See the full report for all trade-offs. Handoff uses fresh draws from the same synthetic generators. Bulk elapsed times depend on the environment and exclude loading. The timed selective model can differ from simulated calls because its batch composition changes.
 extra:
   model: "Qwen/Qwen3-4B-Instruct-2507"
   model_revision: "cdbee75f17c01a7cc42f958dc650907174af0554"
@@ -1172,3 +3928,13 @@ extra:
   checkpoint_revision: "ac04344bac8baf1b63ad1751dbfcef6876369274"
   recipe_stack: "scale -> collapse"
   image: "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
+  handoff_report: "https://iona401-routeshift.static.hf.space/handoff.html"
+  handoff_dataset: "https://huggingface.co/datasets/Iona401/RouteShift-Handoff/tree/baffdd9974d17b3fd035c54c5002976f095347ac"
+  handoff_revision: "baffdd9974d17b3fd035c54c5002976f095347ac"
+  handoff_replay: "hf download Iona401/RouteShift-Handoff --repo-type dataset --revision baffdd9974d17b3fd035c54c5002976f095347ac --local-dir /tmp/rs-handoff && python competition/routeshift/handoff_score.py /tmp/rs-handoff /tmp/rs-replay.json && python competition/routeshift/handoff_timing_score.py /tmp/rs-handoff /tmp/rs-timing.json"
+  handoff_plan: "c65166674e8dcd1040c8ef8bc661f751b54bacec"
+  handoff_timing_plan: "56f111132758db2ff6d5e068471665e1e9d26a57"
+  handoff_repeat_model: "https://huggingface.co/Iona401/RouteShift-Repeat-SFT/tree/3c805b9a21c6ad23a4a561fcd2fdd0e3b8b3cf80"
+  handoff_instructions: "competition/routeshift/handoff.md"
+  handoff_maps: "1920"
+  handoff_checks: "Routing tests passed. The separate Halo CPU conventions run passed 804 of 805. The GPT-OSS gradient assertion reproduced on the unmodified base."

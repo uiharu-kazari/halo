@@ -5,13 +5,13 @@
 - Team lead: @uiharu-kazari
 - Public branch: ft-hf
 - [Competition post](https://x.com/auracanvas/status/2132190593837305968)
-- Best use of Lovable · [Dispatch Lab](https://routeshift-lab.lovable.app/)
+- [Dispatch Lab](https://routeshift-lab.lovable.app/) on Lovable · [Handoff Lab](https://iona401-routeshift.static.hf.space/handoff.html) with Modal
 
 ## What changed
 
 We compared supervised scaling, preference learning and offline GRPO on synthetic delivery problems with exact solutions. The best development score came from 36,864-map SFT followed by offline GRPO with one repeated mistake per prompt. We tested Qwen3-4B on new maps, changed deadlines, renamed stops and a separate street generator.
 
-In Dispatch Lab, choose a policy using development scores before revealing the test results. Compare mean reward, on-time delivery or shortest tours. You can also try your own runs from a local CSV.
+In Dispatch Lab, choose a checkpoint before revealing test results. In Handoff Lab, try the next stop and check the consequences. We tested a two-stop decoding check on 1,920 new maps using Modal. On the paired maps, GRPO completed 96.40% of tours on time versus 92.53% for a greedy rule with the same check. Exact search was faster than selective model calls and found a shortest tour for every case. [Follow-up results and replay](routeshift/handoff.md)
 
 ## Result and reproduction
 

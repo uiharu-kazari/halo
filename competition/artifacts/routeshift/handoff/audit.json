@@ -1,0 +1,28 @@
+{
+  "plan": "c65166674e8dcd1040c8ef8bc661f751b54bacec",
+  "archive": "c8efc4d71a94fee734c36305a8a97dba1950c05b",
+  "archive_sha256": {
+    "distinct.jsonl": "4f0733216a8a364cadb21adc75685b77f3232fd59ae836bb7715618ff95683dd",
+    "rollout.jsonl": "6c076bb145b98227b2fffaa688bc67c8a75f81e4ebbec04bef15292a533859ed",
+    "fresh.jsonl": "86523a23220ca81127f5b748c727a1ee92fa73a8d1a99be9d896d23e66bdf734",
+    "augmented.jsonl": "9e0ae1b45d74e2f89d538b3e5ac5967a1e7a9233e7a72e16e3b905b253dc1c9c",
+    "dev.jsonl": "c2f0d1bb8c986b51472ddd91ba190a7dbeacfc863c971a652bd2211a2e65ba2b",
+    "test.jsonl": "2ad802ee9fb3feeb3d5c110831bbc0fa7640c499022d38d1e538a59335831485",
+    "street.jsonl": "459c3f869b85534ce1f7e37c269527e0b8629d1b8460048164d7487760f41e8f"
+  },
+  "old_unique_matrices_in_scan_order": {
+    "distinct": 147456,
+    "rollout": 3072,
+    "fresh": 14336,
+    "dev": 144,
+    "test": 288,
+    "street": 384
+  },
+  "training_matrices": 164864,
+  "prior_evaluation_matrices": 816,
+  "new_matrices": 1920,
+  "prompts": 4224,
+  "cases_sha256": "fd43855b5e3c401f4a4a8879c3ae1fb09ba0fd2868d7ac123947d095783e62cb",
+  "exact_matches": 0,
+  "possible_one_edge_matches": 0
+}

@@ -1,0 +1,9 @@
+{
+  "main_plan": "c65166674e8dcd1040c8ef8bc661f751b54bacec",
+  "timing_plan": "56f111132758db2ff6d5e068471665e1e9d26a57",
+  "primary_pre_study_commit": "90369a4317c9361b42f17d34debbda3b48fc147e",
+  "dataset_revision": "baffdd9974d17b3fd035c54c5002976f095347ac",
+  "repeat_sft_revision": "3c805b9a21c6ad23a4a561fcd2fdd0e3b8b3cf80",
+  "replay": "hf download Iona401/RouteShift-Handoff --repo-type dataset --revision baffdd9974d17b3fd035c54c5002976f095347ac --local-dir /tmp/rs-handoff && python competition/routeshift/handoff_score.py /tmp/rs-handoff /tmp/rs-replay.json && python competition/routeshift/handoff_timing_score.py /tmp/rs-handoff /tmp/rs-timing.json",
+  "workloads": "Modal CPU workers built 32 shards, checked overlap with earlier maps, repeated the build, certified route labels by branch and bound and scored the replies. One Modal H200 generated 152,064 tours with four checkpoints, three decoders and three seeds. The GPU function ran for 36.64 minutes, including 35.58 minutes inside the generation loops. A separate timed service check used another single H200 function for 7.49 minutes. These are elapsed times for the experiment. They exclude separate environment checks."
+}

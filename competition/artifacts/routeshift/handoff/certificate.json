@@ -1,0 +1,12 @@
+{
+  "unique_prompts": 4224,
+  "rows": 4224,
+  "files": {
+    "cases": {
+      "rows": 4224,
+      "new_prompts": 4224,
+      "tied_rows": 367,
+      "cost_digest": "526225519943b7cd5ff332b0aa7bf56cfabf79ac0bdd60415919ee6d00828284"
+    }
+  }
+}
